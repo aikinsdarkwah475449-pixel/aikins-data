@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Data Connect - By Aikins Darkwah</title>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f1f18;color:#fff;padding:16px}
+.top{background:#15221c;border-radius:16px;padding:20px;text-align:center;border:1px solid #2a4a38}
+.top h1{font-size:28px;color:#4ade80}
+.top p{color:#cbd5e1;margin-top:8px}
+.badge{display:inline-block;background:#4ade80;color:#000;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:13px;margin-top:10px}
+.nav{display:flex;gap:10px;margin:16px 0}
+.nav button{flex:1;background:#1a2e24;color:#fff;border:1px solid #2a4a38}
+.nav button.active{background:#4ade80;color:#000}
+.search input{width:100%;padding:14px;border-radius:12px;border:none;font-size:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1a2e24;border:1px solid #2a4a38;border-radius:16px;padding:16px;text-align:center}
+.card h3{font-size:22px}
+.card p{color:#94a3b8;font-size:13px;margin:6px 0}
+.price{font-size:22px;font-weight:bold;color:#4ade80;margin:8px 0}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#4ade80;font-weight:bold;font-size:15px;cursor:pointer}
+.box{background:#fff;color:#000;border-radius:16px;padding:16px;margin-top:16px}
+.box input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px}
+.pay{background:#facc15}
+.footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px;line-height:1.6}
+.wa{display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left}
+th{background:#0f1f18;color:#fff}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.stat div{background:#0f1f18;color:#fff;padding:14px;border-radius:12px;text-align:center}
+.stat b{font-size:20px;color:#4ade80;display:block}
+.del{background:#ef4444;color:#fff;padding:6px 10px;font-size:12px;width:auto}
+.done{background:#22c55e;color:#fff;padding:6px 10px;font-size:12px;width:auto}
+</style>
+</head>
+<body>
+
+<div class="top">
+<h1>DATA CONNECT 📶</h1>
+<p>More Data. Less Drama.</p>
+<p>Affordable MTN Data For Ghana. Fast Delivery, Non-Expiry, Secure MoMo.</p>
+<span class="badge">✅ Trusted By Aikins Darkwah</span>
+</div>
+
+<div class="nav">
+<button id="btnShop" class="active" onclick="showPage('shop')">🛒 Shop</button>
+<button id="btnAdmin" onclick="showPage('adminLogin')">🔐 Admin</button>
+</div>
+
+<div id="shopPage">
+<div class="search"><input id="search" placeholder="Search bundle... e.g. 10GB" onkeyup="filterBundles()" /></div>
+<div class="grid" id="bundles"></div>
+<div class="box">
+<h2>🛒 Your Order</h2>
+<p id="selected">No bundle selected yet.</p>
+<input id="phone" placeholder="MTN Number e.g. 0531234567" />
+<input id="name" placeholder="Your Name" />
+<button class="pay" onclick="goToPayment()">Proceed to Payment ➡️</button>
+<p style="font-size:12px;color:#666;text-align:center;margin-top:8px">Automatic Delivery - No WhatsApp needed!</p>
+<a class="wa" href="https://wa.me/233530806153?text=Hello%20Aikins%20I%20want%20to%20buy%20data" target="_blank">Order On WhatsApp</a>
+</div>
+</div>
+
+<div id="paymentPage" class="hidden">
+<div class="box">
+<h2>💳 Payment</h2>
+<p id="payDetails" style="font-size:16px;line-height:1.6"></p>
+<p id="payStatus" style="font-size:14px;color:#666;margin:10px 0"></p>
+<button class="pay" onclick="payWithPaystack()">Pay With MoMo / Card</button>
+<button style="background:#333;color:#fff;margin-top:8px" onclick="showPage('shop')">⬅ Back to Shop</button>
+</div>
+</div>
+
+<div id="adminLoginPage" class="hidden">
+<div class="box">
+<h2>🔐 Admin Login</h2>
+<p>Password is <b>Aikins123</b></p>
+<input id="adminPass" type="password" placeholder="Enter Admin Password" />
+<button onclick="adminLogin()">Login To Dashboard</button>
+</div>
+</div>
+
+<div id="adminPage" class="hidden">
+<div class="box">
+<h2>📊 Admin Dashboard — Aikins</h2>
+<div class="stat">
+<div><b id="totalOrders">0</b>Total Orders</div>
+<div><b id="totalSales">GH₵ 0</b>Total Sales</div>
+<div><b id="pendingOrders">0</b>Pending</div>
+</div>
+<h3 style="margin-top:16px">All Orders</h3>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Bundle</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="ordersTable"></tbody>
+</table>
+</div>
+<button style="background:#ef4444;color:#fff;margin-top:14px" onclick="clearOrders()">Clear All Orders</button>
+<button style="background:#333;color:#fff;margin-top:8px" onclick="showPage('shop')">Back To Shop</button>
+</div>
+</div>
+
+<div class="footer">Built by Aikins Darkwah — Kumasi, Ghana<br>Cyber Security Student | White Hat<br>© 2026 Data Connect By Aikins</div>
+
+<script>
+// ===== STEP 1 - NO SECRET KEYS HERE! ONLY PUBLIC KEY! =====
+// Paystack PUBLIC key is safe to show - it starts with pk_
+const PAYSTACK_KEY = "pk_test_31e4afcb8ec047abfbe4de77a915ba41ed85d42d";
+// We DO NOT put PadodataGH key here! Waiter will handle it!
+// We DO NOT put Gemini key here! Waiter will handle it!
+// ============================================
+
+const bundles = [
+  {gb:"1GB", price:4.50, desc:"Non-Expiry • Fast", pado_code:"MTN_1GB"},
+  {gb:"2GB", price:8.50, desc:"Non-Expiry • Fast", pado_code:"MTN_2GB"},
+  {gb:"5GB", price:21, desc:"Non-Expiry • Best Seller", pado_code:"MTN_5GB"},
+  {gb:"10GB", price:41, desc:"Non-Expiry • Fast", pado_code:"MTN_10GB"},
+  {gb:"15GB", price:60, desc:"Non-Expiry • Fast", pado_code:"MTN_15GB"},
+  {gb:"20GB", price:79, desc:"Non-Expiry • Fast", pado_code:"MTN_20GB"},
+  {gb:"30GB", price:115, desc:"Non-Expiry • Fast", pado_code:"MTN_30GB"},
+  {gb:"50GB", price:185, desc:"Non-Expiry • Bulk", pado_code:"MTN_50GB"},
+];
+let selected = null;
+let pendingName = "";
+let pendingPhone = "";
+let orders = JSON.parse(localStorage.getItem('aikin_orders') || '[]');
+
+function showPage(p){
+  document.getElementById('shopPage').classList.toggle('hidden', p!=='shop');
+  document.getElementById('paymentPage').classList.toggle('hidden', p!=='payment');
+  document.getElementById('adminLoginPage').classList.toggle('hidden', p!=='adminLogin');
+  document.getElementById('adminPage').classList.toggle('hidden', p!=='admin');
+  document.getElementById('btnShop').classList.toggle('active', p==='shop');
+  document.getElementById('btnAdmin').classList.toggle('active', p!=='shop');
+  if(p==='admin') renderOrders();
+}
+function render(list){
+  document.getElementById('bundles').innerHTML = list.map(b=>`
+    <div class="card"><h3>${b.gb} MTN</h3><p>${b.desc}</p><div class="price">GH₵ ${b.price}</div><button onclick="selectBundle('${b.gb}', ${b.price}, '${b.pado_code}')">BUY NOW</button></div>
+  `).join('');
+}
+function selectBundle(gb,price,pado_code){ selected={gb,price,pado_code}; document.getElementById('selected').innerHTML=`Selected: <b>${gb} MTN — GH₵ ${price}</b>`; window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); }
+function filterBundles(){ const q=document.getElementById('search').value.toLowerCase(); render(bundles.filter(b=>b.gb.toLowerCase().includes(q))); }
+
+function goToPayment(){
+  const phone=document.getElementById('phone').value.trim();
+  const name=document.getElementById('name').value.trim();
+  if(!selected) return alert("Select a bundle first!");
+  if(phone.length<10) return alert("Enter valid MTN number!");
+  if(!name) return alert("Enter your name!");
+  pendingName = name; pendingPhone = phone;
+  document.getElementById('payDetails').innerHTML = `Name: <b>${name}</b><br>Number: <b>${phone}</b><br>Bundle: <b>${selected.gb} MTN — GH₵ ${selected.price}</b>`;
+  document.getElementById('payStatus').innerText = "";
+  showPage('payment');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function payWithPaystack(){
+  if(PAYSTACK_KEY.includes("PUT YOUR")){ alert("Put your Paystack Public Key (pk_...) at top first!"); return; }
+  let handler = PaystackPop.setup({
+    key: PAYSTACK_KEY,
+    email: "customer@gmail.com",
+    amount: Math.round(selected.price * 100),
+    currency: "GHS",
+    ref: 'DC-' + Date.now(),
+    callback: function(response){
+      handlePayment(response);
+    },
+    onClose: function(){ alert("Payment cancelled."); }
+  });
+  handler.openIframe();
+}
+
+// Customer talks to Waiter, Waiter talks to Kitchen!
+async function handlePayment(response){
+  document.getElementById('payStatus').innerText = "Payment Successful! Asking Waiter to send data... Please wait... 📶";
+  let delivered = await sendDataViaWaiter(pendingPhone, selected, response.reference);
+  if(delivered){
+    saveOrder("Delivered - " + response.reference);
+    alert("SUCCESS! " + selected.gb + " sent automatically to " + pendingPhone + "!");
+  } else {
+    saveOrder("Paid - Data Pending - " + response.reference);
+    alert("Payment received! But auto-delivery failed. Aikins will send it manually in 2-5 mins.");
+  }
+  showPage('shop');
+}
+
+// This calls the WAITER - /api/deliver - NOT PadodataGH directly!
+async function sendDataViaWaiter(phone, bundle, reference){
+  try{
+    let res = await fetch("/api/deliver", {
+      method: "POST",
+      headers: { "Content-Type":"application/json" },
+      body: JSON.stringify({ phone: phone, bundle: bundle.pado_code, bundle_name: bundle.gb, network: "MTN", amount: bundle.price, reference: reference })
+    });
+    let data = await res.json();
+    console.log("Waiter Reply:", data);
+    if(data.success === true || data.status === "success" || data.status === "delivered" || data.status === "pending"){ return true; }
+    else { console.log("Waiter failed:", data); return false; }
+  }catch(e){ console.log("Waiter Error:", e); return false; }
+}
+
+function saveOrder(status){
+  const order={id:Date.now(), date:new Date().toLocaleString(), name:pendingName, phone:pendingPhone, gb:selected.gb, price:selected.price, status: status};
+  orders.unshift(order); localStorage.setItem('aikin_orders', JSON.stringify(orders));
+  document.getElementById('phone').value=''; document.getElementById('name').value='';
+  selected = null; document.getElementById('selected').innerHTML = "No bundle selected yet.";
+}
+function adminLogin(){ if(document.getElementById('adminPass').value==="Aikins123"){ showPage('admin'); } else { alert("Wrong Password!"); } }
+function renderOrders(){
+  let total=0, pending=0;
+  orders.forEach(o=>{ total+=o.price; if(o.status.includes("Pending")) pending++; });
+  document.getElementById('totalOrders').innerText=orders.length;
+  document.getElementById('totalSales').innerText="GH₵ "+total.toFixed(2);
+  document.getElementById('pendingOrders').innerText=pending;
+  document.getElementById('ordersTable').innerHTML = orders.length? orders.map(o=>`<tr><td>${o.date}</td><td>${o.name}</td><td>${o.phone}</td><td>${o.gb}</td><td>GH₵ ${o.price}</td><td>${o.status}</td><td>${o.status.includes("Pending")?`<button class="done" onclick="markDone(${o.id})">Done</button>`:`✅`}<button class="del" onclick="deleteOrder(${o.id})">Del</button></td></tr>`).join('') : `<tr><td colspan="7" style="text-align:center">No orders yet. Share your shop link!</td></tr>`;
+}
+function markDone(id){ orders=orders.map(o=>o.id===id?{...o,status:"Delivered"}:o); localStorage.setItem('aikin_orders',JSON.stringify(orders)); renderOrders(); }
+function deleteOrder(id){ if(confirm("Delete this order?")){ orders=orders.filter(o=>o.id!==id); localStorage.setItem('aikin_orders',JSON.stringify(orders)); renderOrders(); } }
+function clearOrders(){ if(confirm("Clear ALL orders?")){ orders=[]; localStorage.setItem('aikin_orders','[]'); renderOrders(); } }
+render(bundles);
+</script>
+</body>
+<!-- DATA CONNECT AI - FAST VERSION - No Gemini key in frontend! -->
+<div id="ai-btn" onclick="toggleAI()" style="position:fixed; bottom:20px; right:15px; width:60px; height:60px; background:#6a11cb; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; cursor:pointer; z-index:9999; box-shadow:0 4px 12px rgba(0,0,0,0.3);">💬</div>
+<div id="ai-chat" style="display:none; position:fixed; bottom:90px; right:15px; width:300px; max-width:90vw; background:white; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,0.3); font-family:sans-serif; z-index:9999; overflow:hidden;">
+  <div style="background:#6a11cb; color:white; padding:12px; font-weight:bold; display:flex; justify-content:space-between;">DATA CONNECT AI 📶 <span onclick="toggleAI()" style="cursor:pointer;">✕</span></div>
+  <div id="ai-messages" style="height:220px; overflow-y:auto; padding:10px; font-size:14px; color:#222;">
+    <p><b>AI:</b> Hi! Welcome to DATA CONNECT! 😊 What bundle?<br>1GB - GH₵4.50<br>5GB - GH₵21<br>10GB - GH₵41</p>
+  </div>
+  <div style="display:flex;">
+    <input id="ai-input" placeholder="Type e.g. I want 5GB..." style="flex:1; padding:10px; border:none; border-top:1px solid #eee; outline:none;">
+    <button onclick="aiReply()" style="padding:10px 15px; background:#6a11cb; color:white; border:none; cursor:pointer;">Send</button>
+  </div>
+</div>
+<script>
+function toggleAI(){ let chat = document.getElementById('ai-chat'); chat.style.display = chat.style.display === 'none' ? 'block' : 'none'; }
+function aiReply(){
+  let input = document.getElementById('ai-input');
+  let box = document.getElementById('ai-messages');
+  if(!input.value) return;
+  let userMsg = input.value;
+  box.innerHTML += `<p><b>You:</b> ${userMsg}</p>`;
+  input.value = ""; box.scrollTop = box.scrollHeight;
+  let msg = userMsg.toLowerCase();
+  let quick = "";
+  if(msg.includes("hi") || msg.includes("hello") || msg.includes("hey")) quick = "Hello bossu! Welcome to DATA CONNECT! Which bundle you want? 1GB GH₵4.50, 5GB GH₵21, 10GB GH₵41";
+  else if(msg.includes("price") || msg.includes("how much") || msg.includes("cost") || msg.includes("list")) quick = "Prices: 1GB GH₵4.50, 2GB GH₵8.50, 5GB GH₵21, 10GB GH₵41, 20GB GH₵79. Which one you want?";
+  else if(msg.includes("1gb")) quick = "1GB is GH₵4.50. Select 1GB, enter number and pay. Data comes automatically!";
+  else if(msg.includes("5gb")) quick = "5GB is GH₵21 - Best Seller! Select 5GB, enter number, pay. Automatic delivery!";
+  else if(msg.includes("10gb")) quick = "10GB is GH₵41. Select 10GB, enter number and pay. Fast delivery!";
+  else if(msg.includes("momo") || msg.includes("pay")) quick = "Pay with MoMo / Card on the site. After payment, data is sent automatically!";
+  else if(msg.includes("deliver") || msg.includes("how long")) quick = "Delivery is automatic, 1-2 mins after payment!";
+  else quick = "Thanks! Select a bundle on the shop, enter your MTN number and pay. For help, WhatsApp 0530806153.";
+  box.innerHTML += `<p><b>AI:</b> ${quick}</p>`;
+  box.scrollTop = box.scrollHeight;
+}
+</script>
+</html>
