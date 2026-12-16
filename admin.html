@@ -71,6 +71,21 @@ function render(){
   document.getElementById('list').innerHTML = html;
 }
 render();
+  // SAVE ORDER FOR ADMIN TO CHECK LIARS
+function saveOrder(phone, network, bundle, amount, ref, payStatus, deliveryStatus){
+  let orders = JSON.parse(localStorage.getItem('aikins_orders')||'[]');
+  orders.push({
+    phone: phone,
+    network: network,
+    bundle: bundle,
+    amount: amount,
+    ref: ref,
+    pay: payStatus, // SUCCESS or FAILED
+    delivery: deliveryStatus, // SUCCESS, FAILED, PENDING
+    time: new Date().toLocaleString()
+  });
+  localStorage.setItem('aikins_orders', JSON.stringify(orders));
+}
 </script>
 </body>
 </html>
