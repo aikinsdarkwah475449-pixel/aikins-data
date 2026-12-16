@@ -1,91 +1,34 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIKINS ADMIN - Orders</title>
-<style>
-*{box-sizing:border-box;font-family:Arial}
-body{background:#0f0f0f;color:white;margin:0;padding:15px}
-h1{color:#ffcc00;text-align:center;font-size:22px}
-.search{width:100%;padding:14px;border-radius:10px;border:none;font-size:16px;margin:10px 0}
-.btn{width:100%;padding:14px;background:#ffcc00;border:none;border-radius:10px;font-weight:900;font-size:16px}
-.card{background:#1c1c1c;border-radius:14px;padding:14px;margin:12px 0;border-left:6px solid #ffcc00}
-.success{border-left-color:#00c853}
-.failed{border-left-color:#ff1744}
-.pending{border-left-color:#ff9800}
-.b{font-weight:900}
-.green{color:#00e676}.red{color:#ff5252}.orange{color:#ffab00}
-.small{font-size:13px;color:#aaa}
-.top{display:flex;justify-content:space-between}
-.stat{background:#222;padding:12px;border-radius:10px;text-align:center;flex:1;margin:4px}
-.stat b{font-size:20px;color:#ffcc00}
-</style>
-</head>
-<body>
-<h1>🔐 AIKINS DATA BUNDLE<br>ADMIN - ALL ORDERS</h1>
-
-<div style="display:flex">
-<div class="stat"><b id="total">0</b><br>Total</div>
-<div class="stat"><b id="ok">0</b><br>Delivered</div>
-<div class="stat"><b id="fail">0</b><br>Failed</div>
-</div>
-
-<input class="search" id="search" placeholder="🔍 Search by Phone or Reference... e.g 055..." onkeyup="render()">
-<button class="btn" onclick="render()">🔄 REFRESH ORDERS</button>
-<button class="btn" style="background:#fff;margin-top:8px" onclick="clearAll()">🗑️ Clear All (Only if you want)</button>
-
-<div id="list"></div>
-
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>AIKINS ADMIN</title><style>*{box-sizing:border-box;font-family:Arial}body{background:#0f0f0f;color:white;margin:0;padding:15px}h1{color:#ffcc00;text-align:center;font-size:22px}.search{width:100%;padding:14px;border-radius:10px;border:none;font-size:16px;margin:10px 0}.btn{width:100%;padding:14px;background:#ffcc00;border:none;border-radius:10px;font-weight:900;font-size:16px}.card{background:#1c1c1c;border-radius:14px;padding:14px;margin:12px 0;border-left:6px solid #ffcc00}.success{border-left-color:#00c853}.failed{border-left-color:#ff1744}.pending{border-left-color:#ff9800}.b{font-weight:900}.green{color:#00e676}.red{color:#ff5252}.orange{color:#ffab00}.retryBtn{width:100%;padding:12px;background:#00c853;color:white;border:none;border-radius:10px;font-weight:900;margin-top:10px}.stat{background:#222;padding:12px;border-radius:10px;text-align:center;flex:1;margin:4px}.stat b{font-size:20px;color:#ffcc00}</style></head><body>
+<h1>🔐 AIKINS DATA<br>ADMIN - ALL ORDERS</h1>
+<div style="display:flex"><div class="stat"><b id="total">0</b><br>Total</div><div class="stat"><b id="ok">0</b><br>Delivered</div><div class="stat"><b id="fail">0</b><br>Failed</div></div>
+<input class="search" id="search" placeholder="🔍 Search Phone / Ref..." onkeyup="render()">
+<button class="btn" onclick="loadOrders()">🔄 REFRESH</button>
+<div id="list"><p style="text-align:center">Loading...</p></div>
 <script>
-// GET ORDERS SAVED FROM WEBSITE
-function getOrders(){
-  return JSON.parse(localStorage.getItem('aikins_orders')||'[]').reverse();
-}
-function clearAll(){ if(confirm('Delete ALL orders?')){ localStorage.removeItem('aikins_orders'); render(); } }
-
+let SHEET_URL="https://script.google.com/macros/s/AKfycbybr3ChM7C20dmBg-nfHv_x1Bs-re7TtSbRU3DWM8VgC7M3c05bpkV8S0g16sFVIWU/exec";
+let ALL=[];
+async function loadOrders(){ try{ let r=await fetch(SHEET_URL); ALL=await r.json(); render(); }catch(e){ document.getElementById('list').innerHTML='<p>Check internet / Google URL</p>'; } }
 function render(){
-  let orders = getOrders();
-  let q = document.getElementById('search').value.toLowerCase();
-  if(q) orders = orders.filter(o => (o.phone+o.ref+o.network).toLowerCase().includes(q));
-  
-  document.getElementById('total').innerText = getOrders().length;
-  document.getElementById('ok').innerText = getOrders().filter(o=>o.delivery==='SUCCESS').length;
-  document.getElementById('fail').innerText = getOrders().filter(o=>o.delivery!=='SUCCESS').length;
-
-  let html = '';
-  if(orders.length===0) html = '<p style="text-align:center;margin-top:30px">No orders yet.<br>Orders will appear here automatically when someone pays.</p>';
-  
-  orders.forEach(o=>{
-    let cls = o.delivery==='SUCCESS' ? 'success' : (o.delivery==='FAILED' ? 'failed' : 'pending');
-    let verdict = o.pay==='SUCCESS' && o.delivery==='SUCCESS' ? '<span class="green">✅ TRUTH - He Paid & Got Data - DO NOT REFUND</span>' : o.pay==='SUCCESS' && o.delivery!=='SUCCESS' ? '<span class="orange">⚠️ TRUTH HE PAID BUT DATA FAILED - REFUND / RESEND</span>' : '<span class="red">❌ LIE - He Did NOT Pay - DO NOT GIVE DATA</span>';
-    html += `<div class="card ${cls}">
-      <div class="top"><span class="b">${o.network} - ${o.bundle}</span><span class="b">GH₵${o.amount}</span></div>
-      <div>📱 Number: <b>${o.phone}</b></div>
-      <div>🧾 Ref: <b>${o.ref}</b></div>
-      <div>🕒 ${o.time}</div>
-      <div>💰 Paystack: <b>${o.pay}</b></div>
-      <div>📡 Padodata: <b>${o.delivery}</b></div>
-      <div style="margin-top:8px;background:#000;padding:8px;border-radius:8px">${verdict}</div>
-    </div>`;
-  });
-  document.getElementById('list').innerHTML = html;
+ let q=document.getElementById('search').value.toLowerCase();
+ let orders=[...ALL].reverse(); if(q) orders=orders.filter(o=>(o.phone+o.ref+o.network).toLowerCase().includes(q));
+ document.getElementById('total').innerText=ALL.length;
+ document.getElementById('ok').innerText=ALL.filter(o=>o.delivery==='SUCCESS').length;
+ document.getElementById('fail').innerText=ALL.filter(o=>o.delivery==='FAILED'||o.delivery==='PROCESSING').length;
+ let html=''; if(!orders.length) html='<p style="text-align:center;margin-top:30px">No orders yet</p>';
+ orders.forEach(o=>{
+  let cls=o.delivery==='SUCCESS'?'success':o.delivery==='FAILED'?'failed':'pending';
+  let status=o.delivery==='SUCCESS'?'✅ DELIVERED':o.delivery==='FAILED'?'❌ FAILED - TAP RETRY BELOW':'⏳ PROCESSING...';
+  let verdict=o.pay==='SUCCESS'&&o.delivery==='SUCCESS'?'✅ TRUTH - DO NOT REFUND':o.pay==='SUCCESS'&&o.delivery!=='SUCCESS'?'⚠️ HE PAID BUT FAILED - RETRY / REFUND':'❌ LIE - DID NOT PAY';
+  let btn=o.delivery!=='SUCCESS'?`<button class="retryBtn" onclick="manualRetry('${o.ref}')">🔄 RETRY MANUALLY - Send Data Now</button>`:'';
+  html+=`<div class="card ${cls}"><div style="display:flex;justify-content:space-between"><span class="b">${o.network} - ${o.bundle}</span><span class="b">GH₵${o.amount}</span></div><div>📱 ${o.phone}</div><div>🧾 ${o.ref}</div><div>🕒 ${o.time}</div><div>💰 Paystack: ${o.pay}</div><div>📡 ${status}</div><div style="background:#000;padding:8px;border-radius:8px;margin-top:8px">${verdict}</div>${btn}</div>`;
+ });
+ document.getElementById('list').innerHTML=html;
 }
-render();
-  // SAVE ORDER FOR ADMIN TO CHECK LIARS
-function saveOrder(phone, network, bundle, amount, ref, payStatus, deliveryStatus){
-  let orders = JSON.parse(localStorage.getItem('aikins_orders')||'[]');
-  orders.push({
-    phone: phone,
-    network: network,
-    bundle: bundle,
-    amount: amount,
-    ref: ref,
-    pay: payStatus, // SUCCESS or FAILED
-    delivery: deliveryStatus, // SUCCESS, FAILED, PENDING
-    time: new Date().toLocaleString()
-  });
-  localStorage.setItem('aikins_orders', JSON.stringify(orders));
+async function manualRetry(ref){
+ if(!confirm('Retry this order? This will send data again for FREE. Continue?')) return;
+ await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref,action:'RETRY'})});
+ alert('Retry sent! Now go to Padodata and send the data manually to the customer, then update Sheet to SUCCESS.');
+ loadOrders();
 }
-</script>
-</body>
-</html>
+loadOrders(); setInterval(loadOrders,15000);
+</script></body></html>
