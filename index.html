@@ -26,7 +26,6 @@ body{background:#0a0005;color:#fff;background:radial-gradient(ellipse at top,#3a
 .nav{display:flex;gap:10px;margin:12px 0}
 .nav button{flex:1;background:#1a0a10;color:#fff;border:1px solid #333;padding:12px;border-radius:12px;font-weight:bold}
 .nav button.active{background:#ff1e56}
-/* HOME NETWORK CARDS - Like DATARVIO */
 .secTitle{font-size:32px;font-weight:900;margin:18px 4px 4px}
 .secTitle em{font-style:italic;font-weight:400;color:#ff4d6d}
 .secSub{color:#aaa;font-size:13px;margin:0 4px 14px;line-height:1.5}
@@ -41,7 +40,6 @@ body{background:#0a0005;color:#fff;background:radial-gradient(ellipse at top,#3a
 .innerBox b{font-size:18px}
 .innerBox p{color:#aaa;font-size:14px;margin-top:6px;line-height:1.5}
 .explore{width:100%;padding:15px;border:none;border-radius:30px;background:linear-gradient(90deg,#ff1e56,#e6003a);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
-/* BUNDLE LIST - EXACTLY LIKE PICTURE - 1 per row */
 .search input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;font-size:15px;background:#1c0a10;color:#fff;outline:none;margin-bottom:14px}
 .bundleCard{background:linear-gradient(180deg,#2b0a15,#17050d);border:1px solid #3d1622;border-radius:24px;padding:20px;margin-bottom:14px}
 .bundleCard .label{font-size:13px;letter-spacing:3px;color:#cbb8bd;text-transform:uppercase}
@@ -56,7 +54,6 @@ body{background:#0a0005;color:#fff;background:radial-gradient(ellipse at top,#3a
 .price2{font-size:28px;font-weight:900}
 .selectBtn{background:linear-gradient(90deg,#ff1e56,#ff4d6d);color:#fff;border:none;padding:12px 22px;border-radius:30px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 4px 15px #ff1e5666}
 .premium{font-size:11px;background:#fff;color:#000;padding:4px 8px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px}
-/* CHECKOUT / PAYMENT - NOW RED + BLACK, NO WHITE! */
 .boxDark{background:linear-gradient(180deg,#2a0a14,#120409);border:1px solid #ff1e5644;border-radius:24px;padding:20px;margin-top:16px}
 .boxDark h2{font-size:24px;margin-bottom:8px}
 .boxDark input{width:100%;padding:14px;border:1px solid #444;border-radius:12px;margin:8px 0;font-size:16px;background:#0f0509;color:#fff;outline:none}
@@ -81,8 +78,6 @@ th{background:#000;color:#fff}
 <body>
 <div class="wrap">
 <div class="topbar"><div class="logo"><div class="logo-icon">A</div><div><b>AIKINS DATA<br>BUNDLE</b><span>DATA WITHOUT LIMITS</span></div></div><div class="pill">☰ Menu</div></div>
-
-<!-- HOME PAGE -->
 <div id="homePage">
 <div class="hero"><span class="badge2">● MTN • Telecel • AT • Ghana</span><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out on one short page. That's it.</p><div class="howBtn">Watch the 40-second ... <b>▶ HOW TO BUY</b></div></div>
 <div class="nav"><button id="btnShop" class="active" onclick="showPage('home')">🛒 Shop</button><button id="btnAdmin" onclick="showPage('adminLogin')">🔐 Admin</button></div>
@@ -92,8 +87,6 @@ th{background:#000;color:#fff}
 <div class="netCard"><div class="netTop"><div class="netLogo atLogo">at</div><b>AT</b></div><div class="innerBox"><b>Our store is open ✅</b><p>Online ordering for AT is open here.</p></div><button class="explore" onclick="openNetwork('AT')">Explore AT →</button></div>
 <div class="steps"><h3>Four steps. No detours.</h3><p><b>01 Choose a Network</b> — MTN, Telecel or AT.<br><b>02 Pick a Bundle</b> — Compare price, then Select.<br><b>03 Checkout</b> — Add number and pay.<br><b>04 Track It</b> — Delivery in 1-2 mins.</p></div>
 </div>
-
-<!-- BUNDLES PAGE - Like your picture -->
 <div id="bundlesPage" class="hidden">
 <div class="nav"><button onclick="showPage('home')">← All Networks</button><button onclick="showPage('adminLogin')">🔐 Admin</button></div>
 <h2 class="secTitle" id="bundleTitle">MTN <em>data bundles</em></h2><p class="secSub" id="bundleSub">MTN bundles. Select your package to continue straight to checkout.</p>
@@ -101,23 +94,23 @@ th{background:#000;color:#fff}
 <div id="bundles"></div>
 <button class="backBtn" onclick="showPage('home')">← Back to Networks</button>
 </div>
-
-<!-- CHECKOUT / ORDER - RED BLACK -->
 <div id="orderPage" class="hidden">
 <div class="boxDark"><h2>🛒 Your Order</h2><p id="selected" style="margin:8px 0;color:#ffb3c1">No bundle selected yet.</p><input id="phone" placeholder="Recipient Number e.g. 0531234567" /><input id="name" placeholder="Your Name" /><button class="payRed" onclick="goToPayment()">Proceed to Payment ➡️</button><p style="font-size:12px;color:#aaa;text-align:center;margin-top:10px">Automatic Delivery - No WhatsApp needed!</p><a class="wa" href="https://wa.me/233530806153?text=Hello%20Aikins%20I%20want%20to%20buy%20data" target="_blank">Order On WhatsApp</a><button class="backBtn" onclick="showPage('bundles')">← Back to Bundles</button></div>
 </div>
-
-<!-- PAYMENT - RED BLACK -->
 <div id="paymentPage" class="hidden"><div class="boxDark"><h2>💳 Payment</h2><p id="payDetails" style="font-size:16px;line-height:1.7;margin:10px 0"></p><p id="payStatus" style="font-size:14px;color:#ffb3c1;margin:10px 0"></p><button class="payRed" onclick="payWithPaystack()">Pay With MoMo / Card</button><button class="backBtn" onclick="showPage('order')">⬅ Back</button></div></div>
-
+<div id="orderBox" style="display:none;background:#1c1c1c;padding:15px;border-radius:14px;margin:15px 0;color:white">
+  <div id="orderStatus" style="font-weight:900;font-size:18px">⏳ PROCESSING... Please wait</div>
+  <div id="orderInfo" style="margin:8px 0;font-size:14px"></div>
+  <button id="reorderBtn" style="display:none;width:100%;padding:14px;background:#ffcc00;border:none;border-radius:10px;font-weight:900" onclick="retryOrder()">🔄 RE-ORDER FREE</button>
+  <div style="font-size:12px;color:#aaa;margin-top:8px">If delivery fails, tap RE-ORDER. You will NOT pay again. If payment failed, you will pay again.</div>
+</div>
 <div id="adminLoginPage" class="hidden"><div class="boxDark"><h2>🔐 Admin Login</h2><p style="color:#aaa">Password is <b style="color:#fff">Aikins123</b></p><input id="adminPass" type="password" placeholder="Enter Admin Password" /><button class="payRed" onclick="adminLogin()">Login To Dashboard</button><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
 <div id="adminPage" class="hidden"><div class="boxDark"><h2>📊 Admin Dashboard — Aikins</h2><div class="stat"><div><b id="totalOrders">0</b>Total Orders</div><div><b id="totalSales">GH₵ 0</b>Total Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><h3 style="margin-top:16px">All Orders</h3><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Bundle</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="ordersTable"></tbody></table></div><button style="background:#ef4444;color:#fff;padding:12px;border:none;border-radius:30px;margin-top:14px;width:100%;font-weight:bold" onclick="clearOrders()">Clear All Orders</button><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
-
 <div class="footer">Built by Aikins Darkwah — Kumasi, Ghana<br>Cyber Security Student | White Hat<br>© 2026 Aikins Data Bundle — Data Without Limits</div>
 </div>
-
 <script>
 const PAYSTACK_KEY = "pk_test_31e4afcb8ec047abfbe4de77a915ba41ed85d42d";
+const SHEET_URL2 = "https://script.google.com/macros/s/AKfycbybr3ChM7C20dmBg-nfHv_x1Bs-re7TtSbRU3DWM8VgC7M3c05bpkV8S0g16sFVIWU/exec";
 let currentNetwork = "MTN";
 const bundles = [
   {gb:"1GB", price:5, desc:"Non-Expiry • Fast", pado_code:"MTN_1GB", network:"MTN"},
@@ -129,18 +122,19 @@ const bundles = [
   {gb:"20GB", price:79, desc:"Non-Expiry • Fast", pado_code:"MTN_20GB", network:"MTN"},
   {gb:"30GB", price:115, desc:"Non-Expiry • Fast", pado_code:"MTN_30GB", network:"MTN"},
   {gb:"50GB", price:185, desc:"Non-Expiry • Bulk", pado_code:"MTN_50GB", network:"MTN"},
-    {gb:"1GB", price:5, desc:"TELECEL • Fast", pado_code:"TELECEL_1GB", network:"Telecel"},
-  {gb:"2GB", price:9, desc:"TELECEL • Fast", pado_code:"TELECEL_5GB", network:"Telecel"},
+  {gb:"1GB", price:5, desc:"TELECEL • Fast", pado_code:"TELECEL_1GB", network:"Telecel"},
+  {gb:"2GB", price:9, desc:"TELECEL • Fast", pado_code:"TELECEL_2GB", network:"Telecel"},
   {gb:"5GB", price:22, desc:"Telecel • Fast", pado_code:"TELECEL_5GB", network:"Telecel"},
   {gb:"10GB", price:42, desc:"Telecel • Fast", pado_code:"TELECEL_10GB", network:"Telecel"},
   {gb:"15GB", price:62, desc:"Telecel • Fast", pado_code:"TELECEL_15GB", network:"Telecel"},
   {gb:"1GB", price:5, desc:"AT • Fast", pado_code:"AT_1GB", network:"AT"},
-  {gb:"2GB", price:9, desc:"AT • Fast", pado_code:"AT_2)GB", network:"AT"},
+  {gb:"2GB", price:9, desc:"AT • Fast", pado_code:"AT_2GB", network:"AT"},
   {gb:"5GB", price:20, desc:"AT • Fast", pado_code:"AT_5GB", network:"AT"},
   {gb:"10GB", price:40, desc:"AT • Fast", pado_code:"AT_10GB", network:"AT"},
   {gb:"15GB", price:58, desc:"AT • Fast", pado_code:"AT_15GB", network:"AT"},
 ];
 let selected=null, pendingName="", pendingPhone="", orders=JSON.parse(localStorage.getItem('aikin_orders')||'[]');
+let currentOrder = null;
 function showPage(p){
   ['homePage','bundlesPage','orderPage','paymentPage','adminLoginPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
   if(p==='home') document.getElementById('homePage').classList.remove('hidden');
@@ -164,17 +158,71 @@ function selectBundle(gb,price,pado_code,network){ selected={gb,price,pado_code,
 function filterBundles(){ const q=document.getElementById('search').value.toLowerCase(); render(bundles.filter(b=>b.network===currentNetwork && b.gb.toLowerCase().includes(q))); }
 function goToPayment(){ const phone=document.getElementById('phone').value.trim(); const name=document.getElementById('name').value.trim(); if(!selected) return alert("Select a bundle first!"); if(phone.length<10) return alert("Enter valid number!"); if(!name) return alert("Enter your name!"); pendingName=name; pendingPhone=phone; document.getElementById('payDetails').innerHTML=`Name: <b>${name}</b><br>Number: <b>${phone}</b><br>Bundle: <b>${selected.gb} ${selected.network} — GH₵ ${selected.price}</b>`; document.getElementById('payStatus').innerText=""; showPage('payment'); }
 function payWithPaystack(){ let h=PaystackPop.setup({key:PAYSTACK_KEY,email:"customer@gmail.com",amount:Math.round(selected.price*100),currency:"GHS",ref:'ADB-'+Date.now(),callback:function(r){handlePayment(r);},onClose:function(){alert("Payment cancelled.");}}); h.openIframe(); }
-async function handlePayment(response){ document.getElementById('payStatus').innerText="Payment Successful! Asking Waiter to send data... Please wait... 📶"; let d=await sendDataViaWaiter(pendingPhone,selected,response.reference); if(d){ saveOrder("Delivered - "+response.reference); alert("SUCCESS! "+selected.gb+" sent to "+pendingPhone+"!"); } else { saveOrder("Paid - Data Pending - "+response.reference); alert("Payment received! But auto-delivery failed. Aikins will send it manually in 2-5 mins."); } showPage('home'); }
-async function sendDataViaWaiter(phone,bundle,ref){ try{ let res=await fetch("/api/deliver",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:phone,bundle:bundle.pado_code,bundle_name:bundle.gb,network:bundle.network,amount:bundle.price,reference:ref})}); let data=await res.json(); if(data.success===true||data.status==="success"||data.status==="delivered"||data.status==="pending") return true; return false; }catch(e){ return false; } }
+async function sendToSheet2(order){ try{ await fetch(SHEET_URL2,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)}); }catch(e){} }
+async function startOrder(phone, network, bundle, amount, ref){
+  currentOrder = {phone:phone, network:network, bundle:bundle, amount:amount, ref:ref, pay:'SUCCESS', delivery:'PROCESSING', action:'NEW'};
+  document.getElementById('orderBox').style.display='block';
+  document.getElementById('orderStatus').innerHTML='⏳ PROCESSING... Sending your '+bundle+' to '+phone;
+  document.getElementById('orderInfo').innerHTML='Ref: '+ref+' | Amount: GH₵'+amount;
+  document.getElementById('reorderBtn').style.display='none';
+  await sendToSheet2(currentOrder);
+}
+function markDelivered(){
+  document.getElementById('orderStatus').innerHTML='✅ DELIVERED! Check your balance *124#';
+  document.getElementById('orderStatus').style.color='#00e676';
+  if(currentOrder){ currentOrder.delivery='SUCCESS'; sendToSheet2(currentOrder); }
+}
+function markFailed(isPaymentFailed){
+  if(!currentOrder) return;
+  if(isPaymentFailed){
+    currentOrder.pay='FAILED'; currentOrder.delivery='FAILED';
+    document.getElementById('orderStatus').innerHTML='❌ PAYMENT FAILED! No money was taken. Tap below to PAY AGAIN.';
+    document.getElementById('reorderBtn').innerHTML='💰 PAY AGAIN';
+  } else {
+    currentOrder.pay='SUCCESS'; currentOrder.delivery='FAILED';
+    document.getElementById('orderStatus').innerHTML='❌ DELIVERY FAILED! You paid but data did not go. Tap below to RE-ORDER FREE!';
+    document.getElementById('reorderBtn').innerHTML='🔄 RE-ORDER FREE - No Pay Again';
+  }
+  document.getElementById('orderStatus').style.color='#ff5252';
+  document.getElementById('reorderBtn').style.display='block';
+  sendToSheet2(currentOrder);
+}
+async function retryOrder(){
+  if(!currentOrder) return;
+  if(currentOrder.pay !== 'SUCCESS'){
+    alert('Your payment failed before. You will be taken to pay again. No money was taken before.');
+    document.getElementById('orderStatus').innerHTML='💰 Payment Failed Before. Please Pay Again To Continue...';
+    document.getElementById('reorderBtn').innerHTML='💰 PAY NOW';
+    document.getElementById('reorderBtn').style.display='block';
+    return;
+  }
+  document.getElementById('orderStatus').innerHTML='⏳ RE-ORDERING... Trying again FREE - No money will be taken!';
+  document.getElementById('orderStatus').style.color='white';
+  document.getElementById('reorderBtn').style.display='none';
+  await fetch(SHEET_URL2,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:currentOrder.ref, action:'RETRY'})});
+  setTimeout(()=>{ document.getElementById('orderStatus').innerHTML='⏳ RE-ORDER SENT! Aikins will deliver in 2-5 mins. Check admin.'; },1500);
+}
+async function handlePayment(response){
+  document.getElementById('payStatus').innerText="Payment Successful! Sending to Sheet + Trying delivery... 📶";
+  await startOrder(pendingPhone, selected.network, selected.gb, selected.price, response.reference);
+  saveOrder("Paid - Delivery PROCESSING - "+response.reference);
+  try{
+    let res=await fetch("/api/deliver",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pendingPhone,bundle:selected.pado_code,bundle_name:selected.gb,network:selected.network,amount:selected.price,reference:response.reference})});
+    let data=await res.json();
+    if(data.success===true||data.status==="success"||data.status==="delivered"||data.status==="pending"){ markDelivered(); }
+    else { markFailed(false); }
+  }catch(e){ markFailed(false); }
+  showPage('home');
+  document.getElementById('orderBox').style.display='block';
+  document.getElementById('orderBox').scrollIntoView({behavior:'smooth'});
+}
 function saveOrder(status){ const o={id:Date.now(),date:new Date().toLocaleString(),name:pendingName,phone:pendingPhone,gb:selected.gb+" "+selected.network,price:selected.price,status:status}; orders.unshift(o); localStorage.setItem('aikin_orders',JSON.stringify(orders)); document.getElementById('phone').value=''; document.getElementById('name').value=''; selected=null; document.getElementById('selected').innerHTML="No bundle selected yet."; }
 function adminLogin(){ if(document.getElementById('adminPass').value==="Aikins123"){ showPage('admin'); } else alert("Wrong Password!"); }
-function renderOrders(){ let total=0,pending=0; orders.forEach(o=>{ total+=o.price; if(o.status.includes("Pending")) pending++; }); document.getElementById('totalOrders').innerText=orders.length; document.getElementById('totalSales').innerText="GH₵ "+total.toFixed(2); document.getElementById('pendingOrders').innerText=pending; document.getElementById('ordersTable').innerHTML=orders.length?orders.map(o=>`<tr><td>${o.date}</td><td>${o.name}</td><td>${o.phone}</td><td>${o.gb}</td><td>GH₵ ${o.price}</td><td>${o.status}</td><td>${o.status.includes("Pending")?`<button class="done" onclick="markDone(${o.id})">Done</button>`:`✅`}<button class="del" onclick="deleteOrder(${o.id})">Del</button></td></tr>`).join(''):`<tr><td colspan="7" style="text-align:center">No orders yet.</td></tr>`; }
+function renderOrders(){ let total=0,pending=0; orders.forEach(o=>{ total+=o.price; if(o.status.includes("Pending")||o.status.includes("PROCESSING")) pending++; }); document.getElementById('totalOrders').innerText=orders.length; document.getElementById('totalSales').innerText="GH₵ "+total.toFixed(2); document.getElementById('pendingOrders').innerText=pending; document.getElementById('ordersTable').innerHTML=orders.length?orders.map(o=>`<tr><td>${o.date}</td><td>${o.name}</td><td>${o.phone}</td><td>${o.gb}</td><td>GH₵ ${o.price}</td><td>${o.status}</td><td>${o.status.includes("Pending")||o.status.includes("PROCESSING")?`<button class="done" onclick="markDone(${o.id})">Done</button>`:`✅`}<button class="del" onclick="deleteOrder(${o.id})">Del</button></td></tr>`).join(''):`<tr><td colspan="7" style="text-align:center">No orders yet.</td></tr>`; }
 function markDone(id){ orders=orders.map(o=>o.id===id?{...o,status:"Delivered"}:o); localStorage.setItem('aikin_orders',JSON.stringify(orders)); renderOrders(); }
 function deleteOrder(id){ if(confirm("Delete this order?")){ orders=orders.filter(o=>o.id!==id); localStorage.setItem('aikin_orders',JSON.stringify(orders)); renderOrders(); } }
 function clearOrders(){ if(confirm("Clear ALL orders?")){ orders=[]; localStorage.setItem('aikin_orders','[]'); renderOrders(); } }
 </script>
-
-<!-- AI - Aikins Data Bundle AI -->
 <div id="ai-btn" onclick="toggleAI()" style="position:fixed; bottom:20px; right:15px; width:60px; height:60px; background:linear-gradient(135deg,#ff1e56,#ff4d6d); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; cursor:pointer; z-index:9999; box-shadow:0 0 20px #ff1e56;">💬</div>
 <div id="ai-chat" style="display:none; position:fixed; bottom:90px; right:15px; width:320px; max-width:90vw; background:#15050c; border:1px solid #ff1e56; border-radius:18px; box-shadow:0 0 20px rgba(255,30,86,.5); font-family:sans-serif; z-index:9999; overflow:hidden;">
   <div style="background:linear-gradient(90deg,#ff1e56,#ff4d6d); color:white; padding:12px; font-weight:bold; display:flex; justify-content:space-between;">AIKINS DATA BUNDLE AI 📶 <span onclick="toggleAI()" style="cursor:pointer;">✕</span></div>
@@ -200,61 +248,5 @@ function aiReply(){
 }
 document.getElementById('ai-input').addEventListener('keypress',function(e){ if(e.key==='Enter') aiReply(); });
 </script>
-<!-- AIKINS ORDER TRACKING - VIDEO 2 - PROCESSING -> DELIVERED / FAILED + FREE RE-ORDER -->
-<div id="orderBox" style="display:none;background:#1c1c1c;padding:15px;border-radius:14px;margin:15px 0;color:white">
-  <div id="orderStatus" style="font-weight:900;font-size:18px">⏳ PROCESSING... Please wait</div>
-  <div id="orderInfo" style="margin:8px 0;font-size:14px"></div>
-  <button id="reorderBtn" style="display:none;width:100%;padding:14px;background:#ffcc00;border:none;border-radius:10px;font-weight:900" onclick="retryOrder()">🔄 RE-ORDER FREE</button>
-  <div style="font-size:12px;color:#aaa;margin-top:8px">If delivery fails, tap RE-ORDER. You will NOT pay again. If payment failed, you will pay again.</div>
-</div>
-
-<script>
-let SHEET_URL2 = "https://script.google.com/macros/s/AKfycbybr3ChM7C20dmBg-nfHv_x1Bs-re7TtSbRU3DWM8VgC7M3c05bpkV8S0g16sFVIWU/exec";
-let currentOrder = null;
-async function sendToSheet2(order){
-  try{ await fetch(SHEET_URL2,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)}); }catch(e){}
-}
-async function startOrder(phone, network, bundle, amount, ref){
-  currentOrder = {phone:phone, network:network, bundle:bundle, amount:amount, ref:ref, pay:'SUCCESS', delivery:'PROCESSING', action:'NEW'};
-  document.getElementById('orderBox').style.display='block';
-  document.getElementById('orderStatus').innerHTML='⏳ PROCESSING... Sending your '+bundle+' to '+phone;
-  document.getElementById('orderInfo').innerHTML='Ref: '+ref+' | Amount: GH₵'+amount;
-  document.getElementById('reorderBtn').style.display='none';
-  await sendToSheet2(currentOrder);
-}
-function markDelivered(){
-  document.getElementById('orderStatus').innerHTML='✅ DELIVERED! Check your balance *124#';
-  document.getElementById('orderStatus').style.color='#00e676';
-  currentOrder.delivery='SUCCESS'; sendToSheet2(currentOrder);
-}
-function markFailed(isPaymentFailed){
-  if(isPaymentFailed){
-    currentOrder.pay='FAILED'; currentOrder.delivery='FAILED';
-    document.getElementById('orderStatus').innerHTML='❌ PAYMENT FAILED! No money was taken. Tap below to PAY AGAIN.';
-    document.getElementById('reorderBtn').innerHTML='💰 PAY AGAIN';
-  } else {
-    currentOrder.pay='SUCCESS'; currentOrder.delivery='FAILED';
-    document.getElementById('orderStatus').innerHTML='❌ DELIVERY FAILED! You paid but data did not go. Tap below to RE-ORDER FREE!';
-    document.getElementById('reorderBtn').innerHTML='🔄 RE-ORDER FREE - No Pay Again';
-  }
-  document.getElementById('orderStatus').style.color='#ff5252';
-  document.getElementById('reorderBtn').style.display='block';
-  sendToSheet2(currentOrder);
-}
-async function retryOrder(){
-  if(currentOrder.pay !== 'SUCCESS'){
-    alert('Your payment failed before. You will be taken to pay again. No money was taken before.');
-    document.getElementById('orderStatus').innerHTML='💰 Payment Failed Before. Please Pay Again To Continue...';
-    document.getElementById('reorderBtn').innerHTML='💰 PAY NOW';
-    document.getElementById('reorderBtn').style.display='block';
-    return;
-  }
-  document.getElementById('orderStatus').innerHTML='⏳ RE-ORDERING... Trying again FREE - No money will be taken!';
-  document.getElementById('orderStatus').style.color='white';
-  document.getElementById('reorderBtn').style.display='none';
-  await fetch(SHEET_URL2,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:currentOrder.ref, action:'RETRY'})});
-}
-</script>
-
 </body>
- </html>
+</html>
