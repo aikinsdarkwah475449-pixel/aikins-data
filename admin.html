@@ -1,34 +1,51 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>AIKINS ADMIN</title><style>*{box-sizing:border-box;font-family:Arial}body{background:#0f0f0f;color:white;margin:0;padding:15px}h1{color:#ffcc00;text-align:center;font-size:22px}.search{width:100%;padding:14px;border-radius:10px;border:none;font-size:16px;margin:10px 0}.btn{width:100%;padding:14px;background:#ffcc00;border:none;border-radius:10px;font-weight:900;font-size:16px}.card{background:#1c1c1c;border-radius:14px;padding:14px;margin:12px 0;border-left:6px solid #ffcc00}.success{border-left-color:#00c853}.failed{border-left-color:#ff1744}.pending{border-left-color:#ff9800}.b{font-weight:900}.green{color:#00e676}.red{color:#ff5252}.orange{color:#ffab00}.retryBtn{width:100%;padding:12px;background:#00c853;color:white;border:none;border-radius:10px;font-weight:900;margin-top:10px}.stat{background:#222;padding:12px;border-radius:10px;text-align:center;flex:1;margin:4px}.stat b{font-size:20px;color:#ffcc00}</style></head><body>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>AIKINS ADMIN</title><style>*{box-sizing:border-box;font-family:Arial}body{background:#0f0f0f;color:white;margin:0;padding:15px}h1{color:#ffcc00;text-align:center;font-size:22px}.search{width:100%;padding:14px;border-radius:10px;border:none;font-size:16px;margin:10px 0}.btn{width:100%;padding:14px;background:#ffcc00;border:none;border-radius:10px;font-weight:900;font-size:16px}.card{background:#1c1c1c;border-radius:14px;padding:14px;margin:12px 0;border-left:6px solid #ffcc00}.success{border-left-color:#00c853}.failed{border-left-color:#ff1744}.pending{border-left-color:#ff9800}.b{font-weight:900}.green{color:#00e676}.red{color:#ff5252}.orange{color:#ffab00}.retryBtn{width:100%;padding:12px;background:#00c853;color:white;border:none;border-radius:10px;font-weight:900;margin-top:10px}.doneBtn{width:100%;padding:12px;background:#2962ff;color:white;border:none;border-radius:10px;font-weight:900;margin-top:8px}.stat{background:#222;padding:12px;border-radius:10px;text-align:center;flex:1;margin:4px}.stat b{font-size:20px;color:#ffcc00}</style></head><body>
 <h1>🔐 AIKINS DATA<br>ADMIN - ALL ORDERS</h1>
-<div style="display:flex"><div class="stat"><b id="total">0</b><br>Total</div><div class="stat"><b id="ok">0</b><br>Delivered</div><div class="stat"><b id="fail">0</b><br>Failed</div></div>
+<div style="display:flex"><div class="stat"><b id="total">0</b><br>Total</div><div class="stat"><b id="ok">0</b><br>Delivered</div><div class="stat"><b id="fail">0</b><br>Failed / Processing</div></div>
 <input class="search" id="search" placeholder="🔍 Search Phone / Ref..." onkeyup="render()">
 <button class="btn" onclick="loadOrders()">🔄 REFRESH</button>
+<p id="lastUpdate" style="text-align:center;font-size:12px;color:#aaa;margin:8px 0">Last update: -</p>
 <div id="list"><p style="text-align:center">Loading...</p></div>
 <script>
 let SHEET_URL="https://script.google.com/macros/s/AKfycbybr3ChM7C20dmBg-nfHv_x1Bs-re7TtSbRU3DWM8VgC7M3c05bpkV8S0g16sFVIWU/exec";
 let ALL=[];
-async function loadOrders(){ try{ let r=await fetch(SHEET_URL); ALL=await r.json(); render(); }catch(e){ document.getElementById('list').innerHTML='<p>Check internet / Google URL</p>'; } }
+async function loadOrders(){
+  try{
+    let r=await fetch(SHEET_URL);
+    let txt=await r.text();
+    try{ ALL=JSON.parse(txt); }catch(e){ ALL=[]; }
+    if(!Array.isArray(ALL)) ALL=[];
+    document.getElementById('lastUpdate').innerText='Last update: '+new Date().toLocaleTimeString()+' | Orders: '+ALL.length;
+    render();
+  }catch(e){ document.getElementById('list').innerHTML='<p style="text-align:center">Check internet / Google URL<br><br>Make sure Apps Script is Deployed as Anyone + New Version!</p>'; }
+}
+function safe(v){ return (v===undefined||v===null)?'':String(v); }
 function render(){
  let q=document.getElementById('search').value.toLowerCase();
- let orders=[...ALL].reverse(); if(q) orders=orders.filter(o=>(o.phone+o.ref+o.network).toLowerCase().includes(q));
+ let orders=[...ALL].reverse(); if(q) orders=orders.filter(o=>(safe(o.phone)+safe(o.ref)+safe(o.network)+safe(o.bundle)).toLowerCase().includes(q));
  document.getElementById('total').innerText=ALL.length;
  document.getElementById('ok').innerText=ALL.filter(o=>o.delivery==='SUCCESS').length;
  document.getElementById('fail').innerText=ALL.filter(o=>o.delivery==='FAILED'||o.delivery==='PROCESSING').length;
- let html=''; if(!orders.length) html='<p style="text-align:center;margin-top:30px">No orders yet</p>';
+ let html=''; if(!orders.length) html='<p style="text-align:center;margin-top:30px">No orders yet<br><span style="font-size:13px;color:#aaa">If you just paid on website, wait 5 secs then tap REFRESH</span></p>';
  orders.forEach(o=>{
   let cls=o.delivery==='SUCCESS'?'success':o.delivery==='FAILED'?'failed':'pending';
   let status=o.delivery==='SUCCESS'?'✅ DELIVERED':o.delivery==='FAILED'?'❌ FAILED - TAP RETRY BELOW':'⏳ PROCESSING...';
   let verdict=o.pay==='SUCCESS'&&o.delivery==='SUCCESS'?'✅ TRUTH - DO NOT REFUND':o.pay==='SUCCESS'&&o.delivery!=='SUCCESS'?'⚠️ HE PAID BUT FAILED - RETRY / REFUND':'❌ LIE - DID NOT PAY';
-  let btn=o.delivery!=='SUCCESS'?`<button class="retryBtn" onclick="manualRetry('${o.ref}')">🔄 RETRY MANUALLY - Send Data Now</button>`:'';
-  html+=`<div class="card ${cls}"><div style="display:flex;justify-content:space-between"><span class="b">${o.network} - ${o.bundle}</span><span class="b">GH₵${o.amount}</span></div><div>📱 ${o.phone}</div><div>🧾 ${o.ref}</div><div>🕒 ${o.time}</div><div>💰 Paystack: ${o.pay}</div><div>📡 ${status}</div><div style="background:#000;padding:8px;border-radius:8px;margin-top:8px">${verdict}</div>${btn}</div>`;
+  let btn=o.delivery!=='SUCCESS'?`<button class="retryBtn" onclick="manualRetry('${safe(o.ref)}')">🔄 RETRY MANUALLY - Send Data Now</button><button class="doneBtn" onclick="markDelivered('${safe(o.ref)}')">✅ I SENT IT - MARK DELIVERED</button>`:'';
+  html+=`<div class="card ${cls}"><div style="display:flex;justify-content:space-between"><span class="b">${safe(o.network)} - ${safe(o.bundle)}</span><span class="b">GH₵${safe(o.amount)}</span></div><div>📱 ${safe(o.phone)}</div><div>🧾 ${safe(o.ref)}</div><div>🕒 ${safe(o.time)}</div><div>💰 Paystack: ${safe(o.pay)}</div><div>📡 ${status}</div><div style="background:#000;padding:8px;border-radius:8px;margin-top:8px">${verdict}</div>${btn}</div>`;
  });
  document.getElementById('list').innerHTML=html;
 }
 async function manualRetry(ref){
- if(!confirm('Retry this order? This will send data again for FREE. Continue?')) return;
+ if(!confirm('Retry this order? This will set it to PROCESSING. Continue?')) return;
  await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref,action:'RETRY'})});
- alert('Retry sent! Now go to Padodata and send the data manually to the customer, then update Sheet to SUCCESS.');
- loadOrders();
+ alert('Retry sent! Now go to Padodata and send the data manually to the customer, then tap MARK DELIVERED.');
+ setTimeout(loadOrders,2000);
+}
+async function markDelivered(ref){
+ if(!confirm('Did you send the data to customer on Padodata? Mark as DELIVERED?')) return;
+ await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref,action:'DELIVERED'})});
+ alert('Marked DELIVERED!');
+ setTimeout(loadOrders,2000);
 }
 loadOrders(); setInterval(loadOrders,15000);
 </script></body></html>
