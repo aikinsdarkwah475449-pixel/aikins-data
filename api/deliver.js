@@ -1,66 +1,38 @@
-// ===== WAITER - api/deliver.js =====
-// This file lives on the server, NOT in the browser.
-// Customers NEVER see this file. Only Vercel sees it.
-// So we can safely use the secret key here via process.env.
-
+// api/deliver.js - CORRECT PADO VERSION
 export default async function handler(req, res) {
-  // Only allow POST
-  if (req.method !== "POST") {
-    return res.status(405).json({ success: false, message: "Only POST allowed" });
+  if (req.method !== 'POST') return res.status(405).json({ success: false });
+
+  const { phone, bundle_name, network, amount, reference } = req.body;
+
+  // 1. Turn "5GB" -> 5, "10GB" -> 10
+  const volume = parseFloat(String(bundle_name).replace('GB','').trim());
+
+  // 2. Turn "MTN" -> "mtn", "Telecel" -> "telecel", "AT" -> "airteltigo"
+  let net = network.toLowerCase();
+  if (net === 'at') net = 'airteltigo';
+
+  // 3. Verify Paystack payment
+  const verify = await fetch(`https://api.paystack.co/transaction/verify/${reference}`, {
+    headers: { Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}` }
+  });
+  const verifyData = await verify.json();
+  if (!verifyData.data || verifyData.data.status !== 'success') {
+    return res.status(400).json({ success: false, message: 'Payment not verified' });
   }
 
-  try {
-    const { phone, bundle, bundle_name, network, amount, reference } = req.body;
+  // 4. Send to Pado - CORRECT WAY!
+  const padoRes = await fetch('https://padodatagh.online/api/v1/order', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': process.env.PADODATA_KEY,
+      'Idempotency-Key': reference
+    },
+    body: JSON.stringify({ phone, network: net, volume })
+  });
+  const padoData = await padoRes.json();
+  console.log('PADO:', padoData);
 
-    if (!phone || !bundle) {
-      return res.status(400).json({ success: false, message: "Phone and bundle are required" });
-    }
-
-    // Get secret key from SECRET POCKET (Vercel Environment Variables)
-    // We DO NOT write the real key here!
-    const PADODATA_KEY = process.env.PADODATA_KEY;
-    const PADODATA_URL = "https://api.padodatagh.online/api/v1/purchase";
-
-    if (!PADODATA_KEY) {
-      console.log("PADODATA_KEY is missing in Environment Variables!");
-      return res.status(500).json({ success: false, message: "Server key not set - Admin must set PADODATA_KEY in Vercel" });
-    }
-
-    console.log("Waiter received order:", phone, bundle_name, reference);
-
-    // Waiter talks to Kitchen (PadodataGH) with the secret key
-    let padoRes = await fetch(PADODATA_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": PADODATA_KEY,
-        "Authorization": "Bearer " + PADODATA_KEY
-      },
-      body: JSON.stringify({
-        phone: phone,
-        phoneNumber: phone,
-        network: network || "MTN",
-        bundle: bundle,
-        bundle_code: bundle,
-        package_id: bundle,
-        bundle_name: bundle_name,
-        amount: amount,
-        reference: reference
-      })
-    });
-
-    let data = await padoRes.json();
-    console.log("PadodataGH Reply:", data);
-
-    // If PadodataGH says success / pending / delivered
-    if (data.status === "success" || data.success === true || data.status === "delivered" || data.status === "pending") {
-      return res.status(200).json({ success: true, status: data.status, data: data });
-    } else {
-      return res.status(200).json({ success: false, status: data.status || "failed", data: data, message: data.message || "PadodataGH failed" });
-    }
-
-  } catch (e) {
-    console.log("Waiter Error:", e);
-    return res.status(500).json({ success: false, message: "Waiter error: " + e.message });
-  }
-        }
+  if (padoRes.ok) return res.json({ success: true, pado: padoData });
+  return res.status(500).json({ success: false, pado: padoData });
+}
