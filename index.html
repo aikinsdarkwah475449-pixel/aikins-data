@@ -102,7 +102,7 @@ th{background:#000;color:#fff}
   <div id="orderStatus" style="font-weight:900;font-size:18px">⏳ PROCESSING... Please wait</div>
   <div id="orderInfo" style="margin:8px 0;font-size:14px"></div>
   <button id="reorderBtn" style="display:none;width:100%;padding:14px;background:#ffcc00;border:none;border-radius:10px;font-weight:900" onclick="retryOrder()">🔄 RE-ORDER FREE</button>
-  <div style="font-size:12px;color:#aaa;margin-top:8px">If delivery fails, tap RE-ORDER. You will NOT pay again. If payment failed, you will pay again.</div>
+  <div style="font-size:12px;color:#aaa;margin-top:8px">If data no come after 30 mins, WhatsApp us on 0530806153. No tap RE-ORDER.</div>
 </div>
 <div id="adminLoginPage" class="hidden"><div class="boxDark"><h2>🔐 Admin Login</h2><p style="color:#aaa">Password is <b style="color:#fff">Aikins123</b></p><input id="adminPass" type="password" placeholder="Enter Admin Password" /><button class="payRed" onclick="adminLogin()">Login To Dashboard</button><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
 <div id="adminPage" class="hidden"><div class="boxDark"><h2>📊 Admin Dashboard — Aikins</h2><div class="stat"><div><b id="totalOrders">0</b>Total Orders</div><div><b id="totalSales">GH₵ 0</b>Total Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><h3 style="margin-top:16px">All Orders</h3><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Bundle</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="ordersTable"></tbody></table></div><button style="background:#ef4444;color:#fff;padding:12px;border:none;border-radius:30px;margin-top:14px;width:100%;font-weight:bold" onclick="clearOrders()">Clear All Orders</button><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
@@ -178,13 +178,13 @@ function markFailed(isPaymentFailed){
     currentOrder.pay='FAILED'; currentOrder.delivery='FAILED';
     document.getElementById('orderStatus').innerHTML='❌ PAYMENT FAILED! No money was taken. Tap below to PAY AGAIN.';
     document.getElementById('reorderBtn').innerHTML='💰 PAY AGAIN';
+    document.getElementById('reorderBtn').style.display='block';
   } else {
-    currentOrder.pay='SUCCESS'; currentOrder.delivery='FAILED';
-    document.getElementById('orderStatus').innerHTML='❌ DELIVERY FAILED! You paid but data did not go. Tap below to RE-ORDER FREE!';
-    document.getElementById('reorderBtn').innerHTML='🔄 RE-ORDER FREE - No Pay Again';
+    currentOrder.pay='SUCCESS'; currentOrder.delivery='PROCESSING';
+    document.getElementById('orderStatus').innerHTML='✅ PAYMENT SUCCESSFUL! Your data dey on the way — Check your SMS in 1-30 mins. If e no come after 30 mins, WhatsApp us.';
+    document.getElementById('orderStatus').style.color='#00e676';
+    document.getElementById('reorderBtn').style.display='none';
   }
-  document.getElementById('orderStatus').style.color='#ff5252';
-  document.getElementById('reorderBtn').style.display='block';
   sendToSheet2(currentOrder);
 }
 async function retryOrder(){
@@ -196,11 +196,8 @@ async function retryOrder(){
     document.getElementById('reorderBtn').style.display='block';
     return;
   }
-  document.getElementById('orderStatus').innerHTML='⏳ RE-ORDERING... Trying again FREE - No money will be taken!';
-  document.getElementById('orderStatus').style.color='white';
-  document.getElementById('reorderBtn').style.display='none';
-  await fetch(SHEET_URL2,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:currentOrder.ref, action:'RETRY'})});
-  setTimeout(()=>{ document.getElementById('orderStatus').innerHTML='⏳ RE-ORDER SENT! Aikins will deliver in 2-5 mins. Check admin.'; },1500);
+  alert('Your payment already SUCCESS! Data dey on the way. Check your SMS. No tap again, e go double-send!');
+  return;
 }
 async function handlePayment(response){
   document.getElementById('payStatus').innerText="Payment Successful! Sending to Sheet + Trying delivery... 📶";
