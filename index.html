@@ -268,14 +268,17 @@ function draw(){x.clearRect(0,0,c.width,c.height);s.forEach(p=>{p.o+=0.06;x.glob
 rs();addEventListener('resize',rs);setInterval(draw,50);
 </script>
 <script>
-document.querySelectorAll('div,section,a').forEach(e=>{
+setInterval(()=>{
+document.querySelectorAll('div,section,article,li,a,button').forEach(e=>{
 let r=e.getBoundingClientRect(),s=getComputedStyle(e);
-if(r.width>120&&r.height>60&&r.width<innerWidth-10&&s.backgroundColor!='rgba(0, 0, 0, 0)'&&s.backgroundColor!='transparent'){
-e.style.background='linear-gradient(145deg,rgba(42,0,10,.85),rgba(13,0,5,.85))';
-e.style.border='1px solid rgba(255,46,77,.45)';
-e.style.borderRadius='22px';
-e.style.boxShadow='0 0 18px rgba(255,0,34,.25),inset 0 0 18px rgba(255,0,34,.08)';
-}});
+if(r.width>100&&r.height>50&&r.width<innerWidth-5){
+if(s.backgroundColor!='rgba(0, 0, 0, 0)'&&s.backgroundColor!='transparent'||parseFloat(s.borderTopWidth)>0){
+e.style.setProperty('background','linear-gradient(145deg,rgba(42,0,10,.9),rgba(13,0,5,.9))','important');
+e.style.setProperty('border','1px solid rgba(255,46,77,.5)','important');
+e.style.setProperty('border-radius','22px','important');
+e.style.setProperty('box-shadow','0 0 18px rgba(255,0,34,.3)','important');
+}}}});
+},500);
 </script>
 </body>
 </html>
