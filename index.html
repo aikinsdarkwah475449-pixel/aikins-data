@@ -267,5 +267,19 @@ let s=Array.from({length:500},()=>({x:Math.random(),y:Math.random(),r:Math.rando
 function draw(){x.clearRect(0,0,c.width,c.height);s.forEach(p=>{p.o+=0.06;x.globalAlpha=0.35+Math.abs(Math.sin(p.o))*0.65;x.shadowColor='#ff0022';x.shadowBlur=5;x.fillStyle=p.col;x.beginPath();x.arc(p.x*c.width,p.y*c.height,p.r,0,7);x.fill()})}
 rs();addEventListener('resize',rs);setInterval(draw,50);
 </script>
+ <style>
+.card,[class*="card"],[class*="Card"]{
+background:linear-gradient(145deg,#2a000acc,#0d0005cc)!important;
+border:1px solid #ff2e4d66!important;
+border-radius:22px!important;
+box-shadow:0 0 18px #ff002233,inset 0 0 18px #ff002211!important;
+backdrop-filter:blur(6px)!important;
+}
+button,a[class*="btn"]{
+border:1px solid #ff2e4d88!important;
+box-shadow:0 0 12px #ff002244!important;
+border-radius:16px!important;
+}
+</style>
 </body>
 </html>
