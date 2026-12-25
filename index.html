@@ -267,19 +267,15 @@ let s=Array.from({length:500},()=>({x:Math.random(),y:Math.random(),r:Math.rando
 function draw(){x.clearRect(0,0,c.width,c.height);s.forEach(p=>{p.o+=0.06;x.globalAlpha=0.35+Math.abs(Math.sin(p.o))*0.65;x.shadowColor='#ff0022';x.shadowBlur=5;x.fillStyle=p.col;x.beginPath();x.arc(p.x*c.width,p.y*c.height,p.r,0,7);x.fill()})}
 rs();addEventListener('resize',rs);setInterval(draw,50);
 </script>
- <style>
-.card,[class*="card"],[class*="Card"]{
-background:linear-gradient(145deg,#2a000acc,#0d0005cc)!important;
-border:1px solid #ff2e4d66!important;
-border-radius:22px!important;
-box-shadow:0 0 18px #ff002233,inset 0 0 18px #ff002211!important;
-backdrop-filter:blur(6px)!important;
-}
-button,a[class*="btn"]{
-border:1px solid #ff2e4d88!important;
-box-shadow:0 0 12px #ff002244!important;
-border-radius:16px!important;
-}
-</style>
+<script>
+document.querySelectorAll('div,section,a').forEach(e=>{
+let r=e.getBoundingClientRect(),s=getComputedStyle(e);
+if(r.width>120&&r.height>60&&r.width<innerWidth-10&&s.backgroundColor!='rgba(0, 0, 0, 0)'&&s.backgroundColor!='transparent'){
+e.style.background='linear-gradient(145deg,rgba(42,0,10,.85),rgba(13,0,5,.85))';
+e.style.border='1px solid rgba(255,46,77,.45)';
+e.style.borderRadius='22px';
+e.style.boxShadow='0 0 18px rgba(255,0,34,.25),inset 0 0 18px rgba(255,0,34,.08)';
+}});
+</script>
 </body>
 </html>
