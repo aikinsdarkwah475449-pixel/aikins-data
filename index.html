@@ -262,9 +262,10 @@ button,input{border:1px solid #ff2e4d88!important;background:#00000066!important
 <canvas id="stars" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>
 <script>
 let c=document.getElementById('stars'),x=c.getContext('2d');
-function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
-let s=Array.from({length:450},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.6+0.4,v:Math.random()*0.35+0.05,o:Math.random(),col:['#ff2e4d','#ff6b81','#ffffff','#ff0000'][Math.floor(Math.random()*4)]}));
-setInterval(()=>{x.clearRect(0,0,c.width,c.height);s.forEach(p=>{p.o+=0.05;x.globalAlpha=0.4+Math.abs(Math.sin(p.o))*0.6;x.shadowColor='#ff0022';x.shadowBlur=6;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y+=p.v;if(p.y>c.height){p.y=0;p.x=Math.random()*c.width}})},50);
- </script>
+function rs(){c.width=innerWidth;c.height=innerHeight;draw()} 
+let s=Array.from({length:500},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+0.3,o:Math.random()*6,col:['#ff2e4d','#ff2e4d','#ff0000','#ff6b81','#ffffff'][Math.floor(Math.random()*5)]}));
+function draw(){x.clearRect(0,0,c.width,c.height);s.forEach(p=>{p.o+=0.06;x.globalAlpha=0.35+Math.abs(Math.sin(p.o))*0.65;x.shadowColor='#ff0022';x.shadowBlur=5;x.fillStyle=p.col;x.beginPath();x.arc(p.x*c.width,p.y*c.height,p.r,0,7);x.fill()})}
+rs();addEventListener('resize',rs);setInterval(draw,50);
+</script>
 </body>
 </html>
