@@ -79,8 +79,11 @@ th{background:#000;color:#fff}
 <body>
 <script>
 let h=new Date().getHours();
-let g=h<12?"Good Morning ☀️":h<17?"Good Afternoon 🌤️":"Good Evening 🌙";
-setTimeout(()=>alert(g+"\nWelcome to Aikins Data Bundle 🔥"),800);
+let g=h<12?"☀️ Good Morning, Welcome!":h<17?"🌤️ Good Afternoon, Welcome!":"🌙 Good Evening, Welcome!";
+let d=document.createElement("div");
+d.textContent=g;
+d.style="margin:10px 0;padding:10px 14px;border:1px solid #ff1e56;border-radius:999px;color:#ff8fab;background:#1a050d;font-weight:700;text-align:center;box-shadow:0 0 18px #ff1e5655";
+document.querySelector(".topbar").after(d);
 </script>
 <div class="wrap">
 <div class="topbar"><div class="logo"><div class="logo-icon">A</div><div><b>AIKINS DATA<br>BUNDLE</b><span>DATA WITHOUT LIMITS</span></div></div><div class="pill">☰ Menu</div></div>
