@@ -79,6 +79,7 @@ th{background:#000;color:#fff}
 <body>
 <div class="wrap">
 <div class="topbar"><div class="logo"><div class="logo-icon">A</div><div><b>AIKINS DATA<br>BUNDLE</b><span>DATA WITHOUT LIMITS</span></div></div><div class="pill">☰ Menu</div></div>
+ <div style="font-size:13px;margin:8px 0;color:#ffb3c6;text-align:center;font-weight:700">⚡ Fast Delivery • 💰 Affordable Prices</div>
 <div id="homePage">
 <div class="hero"><span class="badge2">● MTN • Telecel • AT • Ghana</span><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out on one short page. That's it.</p><div class="howBtn">Watch the 40-second ... <b>▶ HOW TO BUY</b></div></div>
 <div class="nav"><button id="btnShop" class="active" onclick="showPage('home')">🛒 Shop</button><button id="btnAdmin" onclick="showPage('adminLogin')">🔐 Admin</button></div>
@@ -87,13 +88,7 @@ th{background:#000;color:#fff}
 <div class="netCard"><div class="netTop"><div class="netLogo teleLogo">telecel</div><b>TELECEL</b></div><div class="innerBox"><b>Our store is open ✅</b><p>Online ordering for Telecel is open here.</p></div><button class="explore" onclick="openNetwork('Telecel')">Explore Telecel →</button></div>
 <div class="netCard"><div class="netTop"><div class="netLogo atLogo">at</div><b>AT</b></div><div class="innerBox"><b>Our store is open ✅</b><p>Online ordering for AT is open here.</p></div><button class="explore" onclick="openNetwork('AT')">Explore AT →</button></div>
 <div class="steps"><h3>Four steps. No detours.</h3><p><b>01 Choose a Network</b> — MTN, Telecel or AT.<br><b>02 Pick a Bundle</b> — Compare price, then Select.<br><b>03 Checkout</b> — Add number and pay.<br><b>04 Track It</b> — Delivery in 1-2 mins.</p></div>
- <script>
-let b=document.createElement("div");
-b.textContent="⚡ Fast Delivery • 💰 Affordable Prices";
-b.style="font-size:13px;margin:8px 0;color:#ffb3c6;text-align:center;font-weight:700";
-document.querySelector(".steps").before(b);
- </script>
- <script>
+<script>
 let h=new Date().getHours();
 let g=h<12?"☀️ Good Morning, Welcome!":h<17?"🌤️ Good Afternoon, Welcome!":"🌙 Good Evening, Welcome!";
 let d=document.createElement("div");
