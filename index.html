@@ -256,10 +256,11 @@ function aiReply(){
 document.getElementById('ai-input').addEventListener('keypress',function(e){ if(e.key==='Enter') aiReply(); });
 </script>
  <canvas id="stars" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999"></canvas>
+<canvas id="stars" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999"></canvas>
 <script>
 let c=document.getElementById('stars'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-let s=Array.from({length:80},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+1,v:Math.random()*1+0.3}));
-setInterval(()=>{x.clearRect(0,0,c.width,c.height);s.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=Math.random()>.5?'#ff8fb8':'#fff';x.fill();p.y+=p.v;if(p.y>c.height)p.y=0})},30);
+let s=Array.from({length:60},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*10+8,v:Math.random()*1+0.3}));
+setInterval(()=>{x.clearRect(0,0,c.width,c.height);s.forEach(p=>{x.font=p.r+'px Arial';x.fillStyle=Math.random()>.5?'#ffd700':'#ff5c9e';x.fillText('✦',p.x,p.y);p.y+=p.v;if(p.y>c.height)p.y=0})},50);
 </script>
 </body>
 </html>
