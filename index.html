@@ -8,61 +8,64 @@
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-:root{--red:#ff174f;--pink:#ff477b;--dark:#100006;--glass:rgba(35,0,12,.78)}
-body{background:radial-gradient(ellipse at top,#650018 0%,#20000b 45%,#050002 100%);color:#fff;min-height:100vh;overflow-x:hidden}
+html{background:#050002;overscroll-behavior:none}
+body{background:#050002;background-image:radial-gradient(ellipse at top,#650018 0%,#20000b 45%,#050002 100%);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden;overscroll-behavior:none}
 #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .wrap{max-width:480px;margin:0 auto;padding:14px;position:relative;z-index:1}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 4px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 4px 8px}
 .logo{display:flex;align-items:center;gap:10px}
-.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,#ff174f,#ff799b);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;box-shadow:0 0 22px #ff174f}
+.logo-icon{position:relative;width:44px;height:44px;background:linear-gradient(135deg,#ff174f,#ff799b);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;box-shadow:0 0 18px #ff174f}
+.hat{position:absolute;top:-15px;right:-12px;width:30px;height:20px;background:linear-gradient(135deg,#ff002b,#b8001f);border-radius:22px 22px 5px 5px;transform:rotate(20deg);z-index:2}
+.hat:before{content:"";position:absolute;top:-6px;right:-4px;width:12px;height:12px;background:#fff;border-radius:50%}
+.hat:after{content:"";position:absolute;left:-2px;right:-2px;bottom:-5px;height:9px;background:#fff;border-radius:10px}
 .logo b{font-size:19px;letter-spacing:.5px;line-height:1}
 .logo span{display:block;font-size:8px;letter-spacing:2px;color:#ffb3c1;font-weight:normal;margin-top:2px}
 .pill{border:1px solid #ff477b;padding:8px 12px;border-radius:20px;font-size:12px;color:#fff;background:rgba(40,0,12,.7)}
 .hero{padding:16px 4px 8px}
 .badge2{display:inline-block;border:1px solid #ff477b;background:#ff1e5620;color:#ffb3c1;padding:7px 13px;border-radius:20px;font-size:12px}
-.hero h1{font-size:48px;line-height:.95;margin:14px 0 10px;font-weight:900;text-shadow:0 0 20px #ff174f33}
+.hero h1{font-size:48px;line-height:.95;margin:14px 0 10px;font-weight:900}
 .hero h1 i{color:#ff1e56;font-style:normal}
 .hero h1 em{color:#ff4d6d;font-style:italic;font-weight:400}
 .hero p{color:#e0bdc8;font-size:15px;line-height:1.6}
-.howBtn{display:flex;align-items:center;gap:8px;background:rgba(35,0,12,.8);border:1px solid #ff477b;border-radius:35px;padding:7px 7px 7px 15px;margin:16px 0;font-size:13px;color:#eee;box-shadow:0 0 15px #ff174f33}
-.howBtn b{margin-left:auto;background:linear-gradient(90deg,#ff174f,#ff477b);padding:12px 16px;border-radius:25px;color:#fff;font-size:12px;white-space:nowrap;box-shadow:0 0 15px #ff174f77}
+.howBtn{display:flex;align-items:center;gap:8px;background:rgba(35,0,12,.85);border:1px solid #ff477b;border-radius:35px;padding:7px 7px 7px 15px;margin:16px 0;font-size:13px;color:#eee}
+.howBtn b{margin-left:auto;background:linear-gradient(90deg,#ff174f,#ff477b);padding:12px 16px;border-radius:25px;color:#fff;font-size:12px;white-space:nowrap}
 .nav{display:flex;gap:10px;margin:12px 0}
 button{cursor:pointer;color:#fff}
-.nav button{flex:1;background:rgba(35,0,12,.85);color:#fff;border:1px solid #ff477b;padding:14px;border-radius:18px;font-weight:bold;box-shadow:0 0 12px #ff174f22}
-.nav button.active{background:linear-gradient(135deg,#ff174f,#d90042);box-shadow:0 0 18px #ff174f77}
-.secTitle{font-size:32px;font-weight:900;margin:20px 4px 5px;text-shadow:0 0 15px #ff174f33}
+.nav button{flex:1;background:rgba(35,0,12,.9);color:#fff;border:1px solid #ff477b;padding:14px;border-radius:18px;font-weight:bold}
+.nav button.active{background:linear-gradient(135deg,#ff174f,#d90042)}
+.secTitle{font-size:32px;font-weight:900;margin:20px 4px 5px}
 .secTitle em{font-style:italic;font-weight:400;color:#ff477b}
 .secSub{color:#d0b1bc;font-size:13px;margin:0 4px 16px;line-height:1.6}
-.netCard,.bundleCard,.boxDark,.steps{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(85,0,25,.78),rgba(15,0,8,.92));border:1px solid rgba(255,45,100,.9);border-radius:27px;padding:20px;margin-bottom:16px;box-shadow:0 0 10px #ff174f44,0 0 25px #ff174f22,inset 0 0 20px #ff174f12;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.35s ease}
-.netCard:hover,.bundleCard:hover,.boxDark:hover{border-color:#ff799b;box-shadow:0 0 18px #ff174f88,0 0 35px #ff174f33;transform:translateY(-3px)}
+.netCard,.bundleCard,.boxDark,.steps{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(85,0,25,.88),rgba(15,0,8,.96));border:1px solid rgba(255,45,100,.9);border-radius:27px;padding:20px;margin-bottom:16px;box-shadow:0 0 12px rgba(255,23,79,.35)}
 .netTop{display:flex;align-items:center;gap:14px}
-.netLogo{width:76px;height:76px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;box-shadow:0 0 18px #ff174f22}
-.mtnLogo{background:#ffcc00;color:#000;border:3px solid #ffcc00}
+.netLogo{width:76px;height:76px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
+.mtnLogo{background:#ffcc00;color:#000}
 .teleLogo{background:#fff;color:#e60000}
 .atLogo{background:#fff;color:#0066cc}
 .netTop b{font-size:29px;letter-spacing:1px}
-.innerBox{background:rgba(20,0,9,.8);border:1px solid #ff477b;border-radius:20px;padding:18px;margin:20px 0;box-shadow:inset 0 0 18px #ff174f15}
+.innerBox{background:rgba(20,0,9,.85);border:1px solid #ff477b;border-radius:20px;padding:18px;margin:20px 0}
 .innerBox b{font-size:19px}
 .innerBox p{color:#cdbbc2;font-size:14px;margin-top:8px;line-height:1.6}
-.explore{width:100%;padding:16px;border:1px solid #ff799b;border-radius:35px;background:linear-gradient(100deg,#ff174f,#ff477b,#d90042);color:#fff;font-weight:900;font-size:16px;box-shadow:0 0 18px #ff174f66;transition:.3s}
+.explore{width:100%;padding:16px;border:1px solid #ff799b;border-radius:35px;background:linear-gradient(100deg,#ff174f,#ff477b,#d90042);color:#fff;font-weight:900;font-size:16px}
 .search input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-size:15px;background:#150009;color:#fff;outline:none;margin-bottom:15px}
+.bundleCard{padding:16px;border-radius:20px;margin-bottom:12px}
 .bundleCard .label{font-size:13px;letter-spacing:3px;color:#ffb3c6;text-transform:uppercase}
-.bundleRow{display:flex;justify-content:space-between;align-items:center;margin:16px 0}
-.bundleRow h3{font-size:44px;font-weight:900;letter-spacing:-1px}
-.miniLogo{width:92px;height:65px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #555;flex-shrink:0}
+.bundleRow{display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px}
+.bundleRow h3{font-size:34px;font-weight:900}
+.miniLogo{width:70px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
 .miniMTN{background:#ffcc00;color:#000;font-size:14px}
 .miniTele{background:#fff;color:#e60000;font-size:12px}
 .miniAT{background:#fff;color:#0066cc;font-size:16px}
 .divider{height:1px;background:#ff477b55;margin:8px 0 17px}
 .bottomRow{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.price2{font-size:27px;font-weight:900;color:#ff7098;text-shadow:0 0 12px #ff174f55}
-.selectBtn{background:linear-gradient(90deg,#ff174f,#ff477b);color:#fff;border:1px solid #ff799b;padding:13px 22px;border-radius:30px;font-weight:900;font-size:15px;box-shadow:0 0 15px #ff174f66}
+.price2{font-size:22px;font-weight:900;color:#ff7098}
+.selectBtn{background:linear-gradient(90deg,#ff174f,#ff477b);color:#fff;border:1px solid #ff799b;padding:10px 17px;border-radius:30px;font-weight:900;font-size:14px}
 .premium{font-size:11px;background:linear-gradient(90deg,#ff174f,#ff799b);color:#fff;padding:5px 9px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px}
 .boxDark{margin-top:16px}
 .boxDark h2{font-size:24px;margin-bottom:10px}
 .boxDark input{width:100%;padding:15px;border:1px solid #ff477b;border-radius:15px;margin:9px 0;font-size:16px;background:#100006;color:#fff;outline:none}
 .boxDark input::placeholder{color:#a88c96}
-.payRed{width:100%;padding:16px;border:1px solid #ff799b;border-radius:35px;background:linear-gradient(90deg,#ff174f,#ff477b);color:#fff;font-weight:900;font-size:16px;box-shadow:0 0 20px #ff174f66}
+.payRed{width:100%;padding:16px;border:1px solid #ff799b;border-radius:35px;background:linear-gradient(90deg,#ff174f,#ff477b);color:#fff;font-weight:900;font-size:16px}
 .backBtn{width:100%;padding:14px;background:rgba(35,0,12,.9);color:#fff;border:1px solid #ff477b;border-radius:30px;margin-top:12px}
 .wa{display:block;text-align:center;background:#25D366;color:#fff;padding:15px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:12px}
 .hidden{display:none!important}
@@ -70,19 +73,19 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
 th,td{border-bottom:1px solid #ff477b55;padding:9px;text-align:left}
 th{background:#850021;color:#fff}
 .stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.stat div{background:rgba(20,0,8,.9);color:#fff;padding:12px;border-radius:14px;text-align:center;border:1px solid #ff477b}
+.stat div{background:rgba(20,0,8,.9);padding:12px;border-radius:14px;text-align:center;border:1px solid #ff477b}
 .stat b{font-size:19px;color:#ff7098;display:block}
 .del{background:#ef4444;color:#fff;padding:7px 10px;font-size:12px;border:none;border-radius:8px}
 .done{background:#22c55e;color:#fff;padding:7px 10px;font-size:12px;border:none;border-radius:8px}
 .footer{text-align:center;color:#ffb3c6;font-size:12px;margin:25px 0;line-height:1.8}
 .steps p{color:#e0bdc8;font-size:13px;line-height:1.9;margin-top:8px}
-#orderBox{display:none;background:linear-gradient(145deg,#350010,#120006);padding:18px;border:1px solid #ff477b;border-radius:22px;margin:15px 0;color:white;box-shadow:0 0 20px #ff174f44}
-.passGlass{background:linear-gradient(145deg,rgba(85,0,25,.55),rgba(15,0,8,.75));border:1px solid rgba(255,71,123,.85);border-radius:20px;padding:16px;margin:14px 0;text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 18px rgba(255,23,79,.35),inset 0 0 18px rgba(255,23,79,.15)}
+#orderBox{display:none;background:linear-gradient(145deg,#350010,#120006);padding:18px;border:1px solid #ff477b;border-radius:22px;margin:15px 0;color:white}
+.passGlass{background:linear-gradient(145deg,rgba(85,0,25,.75),rgba(15,0,8,.9));border:1px solid rgba(255,71,123,.85);border-radius:20px;padding:16px;margin:14px 0;text-align:center;box-shadow:0 0 14px rgba(255,23,79,.3)}
 .passGlass small{font-size:11px;letter-spacing:2px;color:#ffb3c6}
-.passGlass b{display:block;font-size:24px;font-weight:900;margin-top:5px;text-shadow:0 0 12px #ff174f}
+.passGlass b{display:block;font-size:24px;font-weight:900;margin-top:5px}
 .passGlass p{font-size:12px;color:#e0bdc8;margin-top:5px}
-#ai-btn{position:fixed;bottom:20px;right:15px;width:65px;height:65px;background:linear-gradient(135deg,#ff174f,#ff799b);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:29px;cursor:pointer;z-index:9999;box-shadow:0 0 20px #ff174f,0 0 35px #ff174f66;border:1px solid #ff9ab5}
-#ai-chat{display:none;position:fixed;bottom:95px;right:15px;width:320px;max-width:90vw;background:rgba(20,0,9,.98);border:1px solid #ff477b;border-radius:20px;box-shadow:0 0 30px #ff174f88;z-index:9999;overflow:hidden}
+#ai-btn{position:fixed;bottom:20px;right:15px;width:65px;height:65px;background:linear-gradient(135deg,#ff174f,#ff799b);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:29px;cursor:pointer;z-index:9999;box-shadow:0 0 18px #ff174f;border:1px solid #ff9ab5}
+#ai-chat{display:none;position:fixed;bottom:95px;right:15px;width:320px;max-width:90vw;background:rgba(20,0,9,.98);border:1px solid #ff477b;border-radius:20px;z-index:9999;overflow:hidden}
 .ai-header{background:linear-gradient(90deg,#ff174f,#ff477b);color:white;padding:14px;font-weight:bold;display:flex;justify-content:space-between}
 .ai-header span{cursor:pointer}
 #ai-messages{height:260px;overflow-y:auto;padding:12px;font-size:14px;color:#fff;line-height:1.6}
@@ -91,26 +94,17 @@ th{background:#850021;color:#fff}
 .ai-input-row input{flex:1;min-width:0;padding:13px;border:none;background:#100006;color:white;outline:none}
 .ai-input-row button{padding:10px 15px;background:#ff174f;color:white;border:none;font-weight:bold}
 ::selection{background:#ff174f;color:white}
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-thumb{background:#ff174f;border-radius:20px}
-::-webkit-scrollbar-track{background:#100006}
-@media(max-width:480px){.wrap{padding:12px}.netCard,.bundleCard{padding:18px}.hero h1{font-size:46px}.bundleRow h3{font-size:38px}.netTop b{font-size:25px}.price2{font-size:24px}}
-.bundleCard{padding:16px!important;border-radius:20px!important;margin-bottom:12px!important}
-.bundleRow{margin:10px 0 12px!important}
-.bundleRow h3{font-size:34px!important}
-.miniLogo{width:70px!important;height:50px!important;border-radius:12px!important}
-.price2{font-size:22px!important}
-.selectBtn{padding:10px 17px!important;font-size:14px!important}
+@media(max-width:480px){.wrap{padding:12px}.hero h1{font-size:46px}.netTop b{font-size:25px}}
 </style>
 </head>
 <body>
 <canvas id="stars"></canvas>
 <div class="wrap">
-<div class="topbar"><div class="logo"><div class="logo-icon">A</div><div><b>AIKINS DATA<br>BUNDLE</b><span>DATA WITHOUT LIMITS</span></div></div><div class="pill">☰ Menu</div></div>
+<div class="topbar"><div class="logo"><div class="logo-icon">A<i class="hat"></i></div><div><b>AIKINS DATA<br>BUNDLE</b><span>DATA WITHOUT LIMITS</span></div></div><div class="pill">☰ Menu</div></div>
 <div style="font-size:13px;margin:8px 0;color:#ffb3c6;text-align:center;font-weight:700">⚡ Fast Delivery • 💰 Affordable Prices</div>
 <div id="homePage">
 <div class="hero"><span class="badge2">● MTN • Telecel • AT • Ghana</span><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out on one short page. That's it.</p><div class="howBtn">Watch the 40-second ... <b>▶ HOW TO BUY</b></div></div>
-<div class="nav"><button id="btnShop" class="active" onclick="showPage('home')">🛒 Shop</button><button id="btnAdmin" onclick="showPage('adminLogin')">🔐 Admin</button></div>
+<div class="nav"><button id="btnShop" class="active" onclick="showPage('home')">🛒 Shop</button><button onclick="showPage('adminLogin')">🔐 Admin</button></div>
 <h2 class="secTitle">Bundle <em>highlights</em></h2>
 <p class="secSub">Popular sizes on each network. Open a network to see its bundle page.</p>
 <div class="netCard"><div class="netTop"><div class="netLogo mtnLogo">MTN</div><b>MTN</b></div><div class="innerBox"><b>Our store is open ✓</b><p>Online ordering for MTN is open here. Tap Explore to see all MTN bundles.</p></div><button class="explore" onclick="openNetwork('MTN')">Explore MTN →</button></div>
@@ -118,11 +112,11 @@ th{background:#850021;color:#fff}
 <div class="netCard"><div class="netTop"><div class="netLogo atLogo">at</div><b>AT</b></div><div class="innerBox"><b>Our store is open ✓</b><p>Online ordering for AT is open here.</p></div><button class="explore" onclick="openNetwork('AT')">Explore AT →</button></div>
 <div class="steps"><h3>Four steps. No detours.</h3><p><b>01 Choose a Network</b> — MTN, Telecel or AT.<br><b>02 Pick a Bundle</b> — Compare price, then Select.<br><b>03 Checkout</b> — Add number and pay.<br><b>04 Track It</b> — Delivery in 1-2 mins.</p></div>
 </div>
-<div id="bundlesPage" class="hidden"><div class="nav"><button onclick="showPage('home')">← All Networks</button><button onclick="showPage('adminLogin')">🔐 Admin</button></div><h2 class="secTitle" id="bundleTitle">MTN <em>data bundles</em></h2><p class="secSub" id="bundleSub">MTN bundles. Select your package to continue straight to checkout.</p><div class="search"><input id="search" placeholder="Search bundle... e.g. 10GB" onkeyup="filterBundles()"></div><div id="bundles"></div><button class="backBtn" onclick="showPage('home')">← Back to Networks</button></div>
+<div id="bundlesPage" class="hidden"><div class="nav"><button onclick="showPage('home')">← All Networks</button><button onclick="showPage('adminLogin')">🔐 Admin</button></div><h2 class="secTitle" id="bundleTitle">MTN <em>data bundles</em></h2><p class="secSub" id="bundleSub"></p><div class="search"><input id="search" placeholder="Search bundle... e.g. 10GB" onkeyup="filterBundles()"></div><div id="bundles"></div><button class="backBtn" onclick="showPage('home')">← Back to Networks</button></div>
 <div id="orderPage" class="hidden"><div class="boxDark"><h2>🛒 Your Order</h2><p id="selected" style="margin:8px 0;color:#ffb3c1">No bundle selected yet.</p><input id="phone" placeholder="Recipient Number e.g. 0531234567"><input id="name" placeholder="Your Name"><button class="payRed" onclick="goToPayment()">Proceed to Payment ➡️</button><p style="font-size:12px;color:#aaa;text-align:center;margin-top:10px">Automatic Delivery - No WhatsApp needed!</p><a class="wa" href="https://wa.me/233530806153?text=Hello%20Aikins%20I%20want%20to%20buy%20data" target="_blank">Order On WhatsApp</a><button class="backBtn" onclick="showPage('bundles')">← Back to Bundles</button></div></div>
 <div id="paymentPage" class="hidden"><div class="boxDark"><h2>💳 Payment</h2><p id="payDetails" style="font-size:16px;line-height:1.7;margin:10px 0"></p><p id="payStatus" style="font-size:14px;color:#ffb3c1;margin:10px 0"></p><button class="payRed" onclick="payWithPaystack()">Pay With MoMo / Card</button><button class="backBtn" onclick="showPage('order')">⬅ Back</button></div></div>
 <div id="orderBox"><div id="orderStatus" style="font-weight:900;font-size:18px">⏳ PROCESSING... Please wait</div><div id="orderInfo" style="margin:8px 0;font-size:14px"></div><button id="reorderBtn" style="display:none;width:100%;padding:14px;background:#ffcc00;border:none;border-radius:10px;font-weight:900;color:#000" onclick="retryOrder()">🔄 RE-ORDER FREE</button><div style="font-size:12px;color:#aaa;margin-top:8px">If data no come after 30 mins, WhatsApp us on 0530806153. No tap RE-ORDER.</div></div>
-<div id="adminLoginPage" class="hidden"><div class="boxDark"><h2>🔐 Admin Login</h2><div class="passGlass"><small>ADMIN PASSWORD</small><b>Aikins123</b><p>Enter this password to see your own orders</p></div><p style="color:#aaa">Enter your admin password to continue.</p><input id="adminPass" type="password" placeholder="Enter Admin Password"><button class="payRed" onclick="adminLogin()">Login To Dashboard</button><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
+<div id="adminLoginPage" class="hidden"><div class="boxDark"><h2>🔐 Admin Login</h2><div class="passGlass"><small>ADMIN PASSWORD</small><b>Aikins123</b><p>Enter this password to see your own orders</p></div><input id="adminPass" type="password" placeholder="Enter Admin Password"><button class="payRed" onclick="adminLogin()">Login To Dashboard</button><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
 <div id="adminPage" class="hidden"><div class="boxDark"><h2>📊 Admin Dashboard — Aikins</h2><div class="stat"><div><b id="totalOrders">0</b>Total Orders</div><div><b id="totalSales">GH₵ 0</b>Total Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><h3 style="margin-top:16px">All Orders</h3><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Bundle</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="ordersTable"></tbody></table></div><button style="background:#ef4444;color:#fff;padding:12px;border:none;border-radius:30px;margin-top:14px;width:100%;font-weight:bold" onclick="clearOrders()">Clear All Orders</button><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
 <div class="footer">Built by Aikins Darkwah — Kumasi, Ghana<br>Cyber Security Student | White Hat<br>© 2026 Aikins Data Bundle — Data Without Limits</div>
 </div>
@@ -159,21 +153,21 @@ let h=new Date().getHours();
 let greeting=h<12?"☀️ Good Morning, Welcome!":h<17?"🌤️ Good Afternoon, Welcome!":"🌙 Good Evening, Welcome!";
 let greetingBox=document.createElement("div");
 greetingBox.textContent=greeting;
-greetingBox.style="font-size:15px;margin:10px 0;padding:10px 14px;border:1px solid #ff477b;border-radius:999px;color:#ff8fab;background:#1a050d;font-weight:700;text-align:center;box-shadow:0 0 18px #ff1e5655";
+greetingBox.style="font-size:15px;margin:10px 0;padding:10px 14px;border:1px solid #ff477b;border-radius:999px;color:#ff8fab;background:#1a050d;font-weight:700;text-align:center";
 document.querySelector(".topbar").after(greetingBox);
-function showPage(p){['homePage','bundlesPage','orderPage','paymentPage','adminLoginPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));const pages={home:'homePage',bundles:'bundlesPage',order:'orderPage',payment:'paymentPage',adminLogin:'adminLoginPage',admin:'adminPage'};if(pages[p])document.getElementById(pages[p]).classList.remove('hidden');if(p==='admin')renderOrders();document.getElementById('btnShop')?.classList.toggle('active',p==='home');window.scrollTo({top:0,behavior:'smooth'});}
+function showPage(p){['homePage','bundlesPage','orderPage','paymentPage','adminLoginPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));const pages={home:'homePage',bundles:'bundlesPage',order:'orderPage',payment:'paymentPage',adminLogin:'adminLoginPage',admin:'adminPage'};if(pages[p])document.getElementById(pages[p]).classList.remove('hidden');if(p==='admin')renderOrders();document.getElementById('btnShop')?.classList.toggle('active',p==='home');window.scrollTo(0,0);}
 function openNetwork(n){currentNetwork=n;document.getElementById('bundleTitle').innerHTML=n+' <em>data bundles</em>';document.getElementById('bundleSub').innerText=n+' bundles. Select your package to continue straight to checkout.';document.getElementById('search').value="";render(bundles.filter(b=>b.network===n));showPage('bundles');}
 function render(list){document.getElementById('bundles').innerHTML=list.map(b=>{let logoClass=b.network==='MTN'?'miniMTN':b.network==='Telecel'?'miniTele':'miniAT';let logoText=b.network==='MTN'?'MTN':b.network==='Telecel'?'telecel':'at';return `<div class="bundleCard"><div class="label">${b.gb} DATA BUNDLE</div><div class="bundleRow"><h3>${b.gb}</h3><div class="miniLogo ${logoClass}">${logoText}</div></div>${b.desc.includes('Best')?'<span class="premium">⭐ Best Seller</span>':''}<div class="divider"></div><div class="bottomRow"><div class="price2">GH₵${b.price}.00</div><button class="selectBtn" onclick="selectBundle('${b.gb}',${b.price},'${b.pado_code}','${b.network}')">Select ↗</button></div><p style="color:#c4aab4;font-size:12px;margin-top:10px">${b.desc}</p></div>`;}).join('');}
 function selectBundle(gb,price,pado_code,network){selected={gb,price,pado_code,network};document.getElementById('selected').innerHTML=`Selected: <b>${gb} ${network} — GH₵ ${price}</b>`;showPage('order');}
 function filterBundles(){const q=document.getElementById('search').value.toLowerCase();render(bundles.filter(b=>b.network===currentNetwork&&b.gb.toLowerCase().includes(q)));}
 function goToPayment(){const phone=document.getElementById('phone').value.trim();const name=document.getElementById('name').value.trim();if(!selected)return alert("Select a bundle first!");if(phone.length<10)return alert("Enter valid number!");if(!name)return alert("Enter your name!");pendingName=name;pendingPhone=phone;document.getElementById('payDetails').innerHTML=`Name: <b>${name}</b><br>Number: <b>${phone}</b><br>Bundle: <b>${selected.gb} ${selected.network} — GH₵ ${selected.price}</b>`;document.getElementById('payStatus').innerText="";showPage('payment');}
 function payWithPaystack(){if(!selected)return alert("Please select a bundle first.");let handler=PaystackPop.setup({key:PAYSTACK_KEY,email:"customer@gmail.com",amount:Math.round(selected.price*100),currency:"GHS",ref:'ADB-'+Date.now(),metadata:{phone:pendingPhone,bundle:selected.pado_code,bundle_name:selected.gb,network:selected.network,customer_name:pendingName},callback:function(response){handlePayment(response);},onClose:function(){alert("Payment cancelled.");}});handler.openIframe();}
-async function sendToSheet2(order){try{await fetch(SHEET_URL2,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)});}catch(e){console.error("Sheet error:",e);}}
+async function sendToSheet2(order){try{await fetch(SHEET_URL2,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)});}catch(e){}}
 async function startOrder(phone,network,bundle,amount,ref){currentOrder={phone:phone,network:network,bundle:bundle,amount:amount,ref:ref,pay:'SUCCESS',delivery:'PROCESSING',action:'NEW'};document.getElementById('orderBox').style.display='block';document.getElementById('orderStatus').innerHTML='⏳ PROCESSING... Sending your '+bundle+' to '+phone;document.getElementById('orderInfo').innerHTML='Ref: '+ref+' | Amount: GH₵'+amount;document.getElementById('reorderBtn').style.display='none';await sendToSheet2(currentOrder);}
 function markDelivered(){document.getElementById('orderStatus').innerHTML='✅ DELIVERY CONFIRMED! Check your balance *124#';document.getElementById('orderStatus').style.color='#00e676';if(currentOrder){currentOrder.delivery='SUCCESS';sendToSheet2(currentOrder);}}
 function markFailed(isPaymentFailed){if(!currentOrder)return;if(isPaymentFailed){currentOrder.pay='FAILED';currentOrder.delivery='FAILED';document.getElementById('orderStatus').innerHTML='❌ PAYMENT FAILED! Please try again.';document.getElementById('reorderBtn').innerHTML='💰 PAY AGAIN';document.getElementById('reorderBtn').style.display='block';}else{currentOrder.pay='SUCCESS';currentOrder.delivery='PROCESSING';document.getElementById('orderStatus').innerHTML='✅ PAYMENT SUCCESSFUL! Your data is being processed. Check your SMS in 1-30 mins.';document.getElementById('orderStatus').style.color='#00e676';document.getElementById('reorderBtn').style.display='none';}sendToSheet2(currentOrder);}
 async function retryOrder(){if(!currentOrder)return;if(currentOrder.pay!=='SUCCESS'){alert('Your payment failed before. Please try again.');return;}alert('Your payment already succeeded. Check your SMS. Do not pay again.');}
-async function handlePayment(response){document.getElementById('payStatus').innerText="Payment Successful! Sending order...";await startOrder(pendingPhone,selected.network,selected.gb,selected.price,response.reference);saveOrder("Paid - Delivery PROCESSING - "+response.reference);try{let res=await fetch("/api/deliver",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pendingPhone,bundle:selected.pado_code,bundle_name:selected.gb,network:selected.network,amount:selected.price,reference:response.reference})});let data=await res.json();if(data.success===true||data.status==="success"||data.status==="delivered"){markDelivered();}else{markFailed(false);}}catch(e){markFailed(false);}showPage('home');document.getElementById('orderBox').style.display='block';document.getElementById('orderBox').scrollIntoView({behavior:'smooth'});}
+async function handlePayment(response){document.getElementById('payStatus').innerText="Payment Successful! Sending order...";await startOrder(pendingPhone,selected.network,selected.gb,selected.price,response.reference);saveOrder("Paid - Delivery PROCESSING - "+response.reference);try{let res=await fetch("/api/deliver",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pendingPhone,bundle:selected.pado_code,bundle_name:selected.gb,network:selected.network,amount:selected.price,reference:response.reference})});let data=await res.json();if(data.success===true||data.status==="success"||data.status==="delivered"){markDelivered();}else{markFailed(false);}}catch(e){markFailed(false);}showPage('home');document.getElementById('orderBox').style.display='block';}
 function saveOrder(status){const o={id:Date.now(),date:new Date().toLocaleString(),name:pendingName,phone:pendingPhone,gb:selected.gb+" "+selected.network,price:selected.price,status:status};orders.unshift(o);localStorage.setItem('aikin_orders',JSON.stringify(orders));document.getElementById('phone').value='';document.getElementById('name').value='';selected=null;document.getElementById('selected').innerHTML="No bundle selected yet.";}
 function adminLogin(){if(document.getElementById('adminPass').value==="Aikins123"){showPage('admin');}else{alert("Wrong Password!");}}
 function renderOrders(){let total=0,pending=0;orders.forEach(o=>{total+=o.price;if(o.status.includes("Pending")||o.status.includes("PROCESSING"))pending++;});document.getElementById('totalOrders').innerText=orders.length;document.getElementById('totalSales').innerText="GH₵ "+total.toFixed(2);document.getElementById('pendingOrders').innerText=pending;document.getElementById('ordersTable').innerHTML=orders.length?orders.map(o=>`<tr><td>${o.date}</td><td>${o.name}</td><td>${o.phone}</td><td>${o.gb}</td><td>GH₵ ${o.price}</td><td>${o.status}</td><td>${o.status.includes("Pending")||o.status.includes("PROCESSING")?`<button class="done" onclick="markDone(${o.id})">Done</button>`:'✅'}<button class="del" onclick="deleteOrder(${o.id})">Del</button></td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center">No orders yet.</td></tr>';}
@@ -181,11 +175,11 @@ function markDone(id){orders=orders.map(o=>o.id===id?{...o,status:"Delivered"}:o
 function deleteOrder(id){if(confirm("Delete this order?")){orders=orders.filter(o=>o.id!==id);localStorage.setItem('aikin_orders',JSON.stringify(orders));renderOrders();}}
 function clearOrders(){if(confirm("Clear ALL orders?")){orders=[];localStorage.setItem('aikin_orders','[]');renderOrders();}}
 function toggleAI(){let c=document.getElementById('ai-chat');c.style.display=getComputedStyle(c).display==='none'?'block':'none';}
-function aiReply(){let input=document.getElementById('ai-input');let box=document.getElementById('ai-messages');if(!input.value.trim())return;let userMsg=input.value;let msg=userMsg.toLowerCase();box.innerHTML+=`<p><b>You:</b> ${userMsg.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>`;input.value="";let quick="";let m=msg.match(/(\d+)\s*gb/);if(m){let want=m[1]+"GB";let b=bundles.find(x=>x.gb===want&&x.network===currentNetwork)||bundles.find(x=>x.gb===want);if(b){quick=`Yes! ${b.gb} ${b.network} is GH₵${b.price}. I have selected it for you! Enter your number and pay!`;selectBundle(b.gb,b.price,b.pado_code,b.network);}else{quick=`Sorry, we don't have ${want} yet. Try 1GB, 5GB, 10GB or 20GB.`;}}else if(msg.includes("hi")||msg.includes("hello")||msg.includes("hey")){quick="Hello bossu! Welcome to Aikins Data Bundle! Which bundle do you want? Type 'I want 5GB'.";}else if(msg.includes("price")||msg.includes("how much")||msg.includes("cost")||msg.includes("list")){quick="MTN Prices: 1GB GH₵5, 2GB GH₵9, 5GB GH₵21, 8GB GH₵20, 10GB GH₵41, 20GB GH₵79. Which one?";}else if(msg.includes("momo")||msg.includes("pay")){quick="Pay with MoMo or Card on the website. After payment, delivery processing starts automatically!";}else if(msg.includes("deliver")||msg.includes("how long")){quick="Delivery processing starts after successful payment. Actual delivery time can vary.";}else if(msg.includes("network")||msg.includes("telecel")||msg.includes("at")){quick="We have MTN, Telecel and AT! Tap Explore on the home page to switch.";}else{quick="I can help you buy data! Just type e.g. 'I want 10GB' and I will select it for you.";}box.innerHTML+=`<p><b>AI:</b> ${quick}</p>`;box.scrollTop=box.scrollHeight;}
+function aiReply(){let input=document.getElementById('ai-input');let box=document.getElementById('ai-messages');if(!input.value.trim())return;let userMsg=input.value;let msg=userMsg.toLowerCase();box.innerHTML+=`<p><b>You:</b> ${userMsg.replace(/</g,'&lt;')}</p>`;input.value="";let quick="";let m=msg.match(/(\d+)\s*gb/);if(m){let want=m[1]+"GB";let b=bundles.find(x=>x.gb===want&&x.network===currentNetwork)||bundles.find(x=>x.gb===want);if(b){quick=`Yes! ${b.gb} ${b.network} is GH₵${b.price}. I have selected it for you! Enter your number and pay!`;selectBundle(b.gb,b.price,b.pado_code,b.network);}else{quick=`Sorry, we don't have ${want} yet. Try 1GB, 5GB, 10GB or 20GB.`;}}else if(msg.includes("hi")||msg.includes("hello")){quick="Hello bossu! Welcome to Aikins Data Bundle! Type 'I want 5GB'.";}else if(msg.includes("price")||msg.includes("how much")){quick="MTN: 1GB GH₵5, 2GB GH₵9, 5GB GH₵21, 8GB GH₵20, 10GB GH₵41, 20GB GH₵79.";}else if(msg.includes("momo")||msg.includes("pay")){quick="Pay with MoMo or Card. Delivery processing starts after payment!";}else{quick="Type e.g. 'I want 10GB' and I will select it for you.";}box.innerHTML+=`<p><b>AI:</b> ${quick}</p>`;box.scrollTop=box.scrollHeight;}
 document.getElementById('ai-input').addEventListener('keypress',function(e){if(e.key==='Enter')aiReply();});
 const canvas=document.getElementById('stars');const ctx=canvas.getContext('2d');let stars=[];
 function resizeStars(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;stars=Array.from({length:160},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.8+.3,o:Math.random()*6,speed:Math.random()*.3+.05,color:['#ff174f','#ff315e','#ff6b81','#ffffff'][Math.floor(Math.random()*4)]}));}
-function drawStars(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(p=>{p.o+=.035;p.y+=p.speed;if(p.y>canvas.height){p.y=0;p.x=Math.random()*canvas.width;}ctx.globalAlpha=.3+Math.abs(Math.sin(p.o))*.7;ctx.shadowColor='#ff174f';ctx.shadowBlur=9;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;requestAnimationFrame(drawStars);}
+function drawStars(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(p=>{p.o+=.035;p.y+=p.speed;if(p.y>canvas.height){p.y=0;p.x=Math.random()*canvas.width;}ctx.globalAlpha=.3+Math.abs(Math.sin(p.o))*.7;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;requestAnimationFrame(drawStars);}
 resizeStars();drawStars();window.addEventListener('resize',resizeStars);
 </script>
 </body>
