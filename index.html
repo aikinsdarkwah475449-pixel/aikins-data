@@ -11,26 +11,25 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 html{background:#050002;overscroll-behavior:none}
-body{background:#050002;background-image:radial-gradient(ellipse at top,#650018,#20000b 45%,#050002);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden}
+body{background:#050002;background-image:radial-gradient(ellipse at top,#650018,#20000b 45%,#050002);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:92px}
 #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.wrap{max-width:480px;margin:auto;padding:14px;position:relative;z-index:1}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;gap:8px}
+.wrap{max-width:480px;margin:auto;padding:10px 14px;position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;gap:8px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo-icon{width:44px;height:44px;background:linear-gradient(135deg,#ff174f,#ff799b);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;box-shadow:0 0 18px #ff174f}
 .logo b{font-size:17px;line-height:1}.logo span{display:block;font-size:8px;letter-spacing:2px;color:#ffb3c1;margin-top:2px}
 .pill{border:1px solid #ff477b;padding:9px 11px;border-radius:20px;font-size:12px;background:rgba(40,0,12,.85);color:#fff;cursor:pointer;white-space:nowrap}
-#profileBtn{display:flex;align-items:center;gap:6px}
-#profileBtn img{width:22px;height:22px;border-radius:50%;display:none}
-.hero{padding:16px 4px 8px}.badge2{display:inline-block;border:1px solid #ff477b;color:#ffb3c1;padding:7px 13px;border-radius:20px;font-size:12px}
-.hero h1{font-size:48px;line-height:.95;margin:14px 0 10px}.hero h1 i{color:#ff1e56;font-style:normal}.hero h1 em{color:#ff4d6d;font-style:italic;font-weight:400}
-.hero p{color:#e0bdc8;line-height:1.6}
-.howBtn{display:flex;align-items:center;width:100%;background:rgba(35,0,12,.85);border:1px solid #ff477b;border-radius:35px;padding:7px 7px 7px 15px;margin:16px 0;color:#eee;cursor:pointer}
+#profileBtn{display:flex;align-items:center;gap:6px}#profileBtn img{width:22px;height:22px;border-radius:50%;display:none}
+.hero{padding:8px 4px 4px}.badge2{display:inline-block;border:1px solid #ff477b;color:#ffb3c1;padding:7px 13px;border-radius:20px;font-size:12px}
+.hero h1{font-size:48px;line-height:.95;margin:10px 0 8px}.hero h1 i{color:#ff1e56;font-style:normal}.hero h1 em{color:#ff4d6d;font-style:italic;font-weight:400}
+.hero p{color:#e0bdc8;line-height:1.5}
+.howBtn{display:flex;align-items:center;width:100%;background:rgba(35,0,12,.85);border:1px solid #ff477b;border-radius:35px;padding:7px 7px 7px 15px;margin:10px 0;color:#eee;cursor:pointer}
 .howBtn b{margin-left:auto;background:linear-gradient(90deg,#ff174f,#ff477b);padding:12px 16px;border-radius:25px;font-size:12px}
-.nav{display:flex;gap:10px;margin:12px 0}button{cursor:pointer;color:#fff}
+.nav{display:flex;gap:10px;margin:10px 0}button{cursor:pointer;color:#fff}
 .nav button{flex:1;background:rgba(35,0,12,.9);border:1px solid #ff477b;padding:14px;border-radius:18px;font-weight:bold}
 .nav button.active{background:linear-gradient(135deg,#ff174f,#d90042)}
-.secTitle{font-size:32px;margin:20px 4px 5px}.secTitle em{color:#ff477b;font-weight:400}
-.secSub{color:#d0b1bc;font-size:13px;margin:0 4px 16px}
+.secTitle{font-size:32px;margin:14px 4px 5px}.secTitle em{color:#ff477b;font-weight:400}
+.secSub{color:#d0b1bc;font-size:13px;margin:0 4px 12px}
 .netCard,.bundleCard,.boxDark,.steps{background:linear-gradient(145deg,rgba(85,0,25,.88),rgba(15,0,8,.96));border:1px solid #ff2d64;border-radius:27px;padding:20px;margin-bottom:16px;box-shadow:0 0 12px rgba(255,23,79,.35)}
 .netTop{display:flex;align-items:center;gap:14px}.netLogo{width:76px;height:76px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-weight:900}
 .mtnLogo{background:#ffcc00;color:#000}.teleLogo{background:#fff;color:#e60000}.atLogo{background:#fff;color:#0066cc}.netTop b{font-size:29px}
@@ -61,11 +60,23 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 .closeBtn{width:100%;padding:14px;margin-top:14px;border-radius:30px;border:1px solid #ff477b;background:#100006;font-weight:900}
 .googleBtn{width:100%;padding:15px;border-radius:30px;border:none;background:#fff;color:#111;font-weight:900;font-size:16px;margin-top:14px}
 .profilePic{width:76px;height:76px;border-radius:50%;border:3px solid #ff477b;display:none;margin:12px auto}
-#ai-btn{position:fixed;bottom:20px;right:15px;width:65px;height:65px;background:linear-gradient(135deg,#ff174f,#ff799b);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:29px;z-index:9999;box-shadow:0 0 18px #ff174f}
-#ai-chat{display:none;position:fixed;bottom:95px;right:15px;width:320px;max-width:90vw;background:#140009;border:1px solid #ff477b;border-radius:20px;z-index:9999;overflow:hidden}
-.ai-header{background:linear-gradient(90deg,#ff174f,#ff477b);padding:14px;font-weight:bold;display:flex;justify-content:space-between}
-#ai-messages{height:260px;overflow:auto;padding:12px;font-size:14px}
-.ai-input-row{display:flex}.ai-input-row input{margin:0;border:none;border-radius:0}.ai-input-row button{padding:10px 15px;background:#ff174f;border:none;font-weight:bold}
+/* ChatGPT AI */
+#ai-btn{position:fixed;bottom:82px;right:15px;width:60px;height:60px;background:linear-gradient(135deg,#ff174f,#a90036);border:1px solid #ff9ab5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;z-index:9999;box-shadow:0 0 20px #ff174f}
+#ai-chat{display:none;position:fixed;bottom:151px;right:12px;width:340px;max-width:calc(100vw - 24px);background:rgba(18,0,8,.97);border:1px solid #ff477b;border-radius:20px;z-index:9999;overflow:hidden}
+.ai-header{background:linear-gradient(90deg,#ff174f,#a90036);padding:14px;font-weight:bold;display:flex;justify-content:space-between}
+.ai-header button{background:transparent;border:0;font-size:20px}
+#ai-messages{height:270px;overflow:auto;padding:12px;font-size:13px;display:flex;flex-direction:column;gap:9px}
+.ai-msg{padding:10px 12px;border-radius:13px;line-height:1.5;max-width:92%}
+.ai-msg.bot{align-self:flex-start;background:#350014;border:1px solid #85304c}
+.ai-msg.user{align-self:flex-end;background:#c90043;border:1px solid #ff7098}
+.ai-select{width:100%;background:linear-gradient(90deg,#ff174f,#ff477b);border:1px solid #ff799b;padding:11px;border-radius:30px;font-weight:900}
+.ai-input-row{display:flex;border-top:1px solid #ff477b}.ai-input-row input{margin:0;border:none;border-radius:0;min-width:0}.ai-input-row button{padding:10px 15px;background:#ff174f;border:none;font-weight:bold}
+.ai-note{font-size:10px;color:#d9aeba;padding:0 12px 10px}
+/* ChatGPT bottom buttons */
+.bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,480px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(34,0,13,.96),rgba(8,0,4,.99));border:1px solid rgba(255,71,123,.58);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -5px 24px rgba(255,23,79,.2);z-index:9000}
+.bottom-nav button{background:transparent;border:0;color:#b99aa5;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px;font-size:11px}
+.bottom-nav .nav-icon{font-size:21px;line-height:1.1}
+.bottom-nav button.active{color:#ff477b;text-shadow:0 0 12px rgba(255,23,79,.7)}
 </style>
 </head>
 <body>
@@ -76,7 +87,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <button class="pill" id="profileBtn" onclick="openModal('profileModal')"><img id="profileImg"><span id="profileText">👤 Profile</span></button>
 <button class="pill" onclick="openModal('menuModal')">☰</button>
 </div>
-<div style="font-size:13px;margin:8px 0;color:#ffb3c6;text-align:center;font-weight:700">⚡ Fast Delivery • 💰 Affordable Prices</div>
+<div style="font-size:13px;margin:6px 0;color:#ffb3c6;text-align:center;font-weight:700">⚡ Fast Delivery • 💰 Affordable Prices</div>
 
 <div id="homePage">
 <div class="hero"><span class="badge2">● MTN • Telecel • AT • Ghana</span><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out.</p>
@@ -89,29 +100,31 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <div class="steps"><h3>Four steps.</h3><p>01 Choose network<br>02 Pick bundle<br>03 Pay<br>04 Delivery processing</p></div>
 </div>
 
-<div id="bundlesPage" class="hidden"><div class="nav"><button onclick="showPage('home')">← Networks</button><button onclick="showPage('adminLogin')">🔐 My Orders</button></div><h2 class="secTitle" id="bundleTitle"></h2><p class="secSub" id="bundleSub"></p><input id="search" placeholder="Search 10GB" onkeyup="filterBundles()"><div id="bundles"></div><button class="backBtn" onclick="showPage('home')">← Back</button></div>
+<div id="bundlesPage" class="hidden"><div class="nav"><button onclick="showPage('home')">← Networks</button><button onclick="showPage('adminLogin')">🔐 My Orders</button></div><h2 class="secTitle" id="bundleTitle"></h2><p class="secSub" id="bundleSub"></p><input id="search" placeholder="Search 10GB" oninput="filterBundles()"><div id="bundles"></div><button class="backBtn" onclick="showPage('home')">← Back</button></div>
 
-<div id="orderPage" class="hidden"><div class="boxDark"><h2>🛒 Your Order</h2><p id="selected"></p><input id="phone" placeholder="Recipient Number"><input id="name" placeholder="Your Name"><button class="payRed" onclick="goToPayment()">Proceed to Payment ➡️</button><a class="wa" href="https://wa.me/233530806153" target="_blank">WhatsApp Order</a><button class="backBtn" onclick="showPage('bundles')">← Back</button></div></div>
+<div id="orderPage" class="hidden"><div class="boxDark"><h2>🛒 Your Order</h2><p id="selected"></p><input id="phone" type="tel" inputmode="tel" placeholder="Recipient Number"><input id="name" placeholder="Your Name"><button class="payRed" onclick="goToPayment()">Proceed to Payment ➡️</button><a class="wa" href="https://wa.me/233530806153" target="_blank">WhatsApp Order</a><button class="backBtn" onclick="showPage('bundles')">← Back</button></div></div>
 
 <div id="paymentPage" class="hidden"><div class="boxDark"><h2>💳 Payment</h2><p id="payDetails" style="line-height:1.7"></p><button class="payRed" onclick="payWithPaystack()">Pay With MoMo / Card</button><button class="backBtn" onclick="showPage('order')">⬅ Back</button></div></div>
 
 <div id="orderBox"><div id="orderStatus" style="font-weight:900"></div></div>
-
 <div id="adminLoginPage" class="hidden"><div class="boxDark"><h2>🔐 My Orders</h2><div class="passGlass"><small>ADMIN PASSWORD</small><b>Aikins123</b><p>Or sign in with Google from Profile to sync orders</p></div><input id="adminPass" type="password" placeholder="Enter Password"><button class="payRed" onclick="adminLogin()">View Orders</button><button class="backBtn" onclick="showPage('home')">Back</button></div></div>
-
 <div id="adminPage" class="hidden"><div class="boxDark"><h2>📊 My Orders</h2><p id="orderSource" style="color:#ffb3c1;font-size:13px"></p><div class="stat"><div><b id="totalOrders">0</b>Orders</div><div><b id="totalSales">GH₵0</b>Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Phone</th><th>Bundle</th><th>Price</th><th>Status</th></tr></thead><tbody id="ordersTable"></tbody></table></div><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
-
 <div class="footer">Built by Aikins Darkwah — Kumasi<br>© 2026 Aikins Data Bundle</div>
 </div>
 
+<nav class="bottom-nav">
+<button id="navHome" class="active" onclick="showPage('home')"><span class="nav-icon">⌂</span><span>Home</span></button>
+<button id="navBundles" onclick="openAllBundles()"><span class="nav-icon">▥</span><span>Bundles</span></button>
+<button id="navOrders" onclick="showPage('adminLogin')"><span class="nav-icon">▤</span><span>My Orders</span></button>
+<button id="navProfile" onclick="openModal('profileModal')"><span class="nav-icon">♙</span><span>Profile</span></button>
+</nav>
+
 <div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')"><div class="modalBox" style="text-align:center">
-<h2>👤 Profile</h2><img class="profilePic" id="bigProfileImg">
-<p id="profileInfo">Sign in with Google so your orders follow you on any device.</p>
+<h2>👤 Profile</h2><img class="profilePic" id="bigProfileImg"><p id="profileInfo">Sign in with Google so your orders follow you on any device.</p>
 <button class="googleBtn" id="googleBtn" onclick="googleSignIn()">G &nbsp; Sign in with Google</button>
 <button class="menuBtn" id="myOrdersBtn" style="display:none" onclick="closeModal('profileModal');showPage('admin')">📦 View My Orders</button>
 <button class="closeBtn" id="signOutBtn" style="display:none" onclick="googleSignOut()">Sign Out</button>
-<button class="closeBtn" onclick="closeModal('profileModal')">Close ✕</button>
-</div></div>
+<button class="closeBtn" onclick="closeModal('profileModal')">Close ✕</button></div></div>
 
 <div class="modal" id="howModal" onclick="if(event.target===this)closeModal('howModal')"><div class="modalBox"><h2>▶ How to Buy</h2>
 <div class="stepRow"><div class="stepNum">1</div><p><b>Choose network</b><br>Explore MTN, Telecel or AT.</p></div>
@@ -123,6 +136,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 
 <div class="modal" id="menuModal" onclick="if(event.target===this)closeModal('menuModal')"><div class="modalBox"><h2>☰ Menu</h2>
 <button class="menuBtn" onclick="closeModal('menuModal');showPage('home')">🛒 Shop</button>
+<button class="menuBtn" onclick="closeModal('menuModal');openAllBundles()">▥ All Bundles Mixed</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('MTN')">🟡 MTN</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('Telecel')">🔴 Telecel</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('AT')">🔵 AT</button>
@@ -131,8 +145,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <a class="menuBtn" href="https://wa.me/233530806153" target="_blank">💬 WhatsApp</a>
 <button class="closeBtn" onclick="closeModal('menuModal')">Close ✕</button></div></div>
 
-<div id="ai-btn" onclick="toggleAI()">💬</div>
-<div id="ai-chat"><div class="ai-header">AIKINS AI 📶<span onclick="toggleAI()">✕</span></div><div id="ai-messages"><p><b>AI:</b> Type "I want 5GB"</p></div><div class="ai-input-row"><input id="ai-input" placeholder="I want 5GB"><button onclick="aiReply()">Send</button></div></div>
+<button id="ai-btn" type="button" onclick="toggleAI()">✦</button>
+<div id="ai-chat">
+<div class="ai-header"><span>AIKINS AI 📶</span><button type="button" onclick="toggleAI()">✕</button></div>
+<div id="ai-messages"><div class="ai-msg bot">Hello! 👋 Welcome to Aikins Data Bundle. Ask me about MTN, Telecel or AT bundles, prices, or tell me the data size you want.</div></div>
+<div class="ai-input-row"><input id="ai-input" placeholder="Ask about data bundles..."><button type="button" onclick="aiReply()">Send</button></div>
+<div class="ai-note">Aikins shop assistant • Bundle help and selection</div>
+</div>
 
 <script>
 firebase.initializeApp({
@@ -148,55 +167,81 @@ const auth=firebase.auth(),db=firebase.firestore();
 let currentUser=null;
 auth.onAuthStateChanged(async user=>{
 currentUser=user;
+const nameInput=document.getElementById('name');
 if(user){
 profileText.innerText=user.displayName?user.displayName.split(' ')[0]:"Profile";
 if(user.photoURL){profileImg.src=user.photoURL;profileImg.style.display='block';bigProfileImg.src=user.photoURL;bigProfileImg.style.display='block'}
 profileInfo.innerHTML=`<b>${user.displayName||''}</b><br>${user.email||''}<br>Orders will sync to this account.`;
 googleBtn.style.display='none';signOutBtn.style.display='block';myOrdersBtn.style.display='block';
-if(user.displayName&&!name.value)name.value=user.displayName;
+if(user.displayName&&!nameInput.value)nameInput.value=user.displayName;
 await loadCloudOrders();
 }else{
 profileText.innerText="👤 Profile";profileImg.style.display='none';bigProfileImg.style.display='none';
 profileInfo.innerText="Sign in with Google so your orders follow you on any device.";
 googleBtn.style.display='block';signOutBtn.style.display='none';myOrdersBtn.style.display='none';
-}
-});
-async function googleSignIn(){
-try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
-catch(e){alert("Google sign-in failed: "+e.message+"\nCheck Authorized domains in Firebase.")}
-}
+}});
+async function googleSignIn(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){alert("Google sign-in failed: "+e.message)}}
 async function googleSignOut(){await auth.signOut();alert("Signed out")}
-async function loadCloudOrders(){
-if(!currentUser)return;
-try{
-let snap=await db.collection('users').doc(currentUser.uid).collection('orders').orderBy('createdAt','desc').get();
-orders=snap.docs.map(d=>({id:d.id,...d.data()}));
-localStorage.setItem('aikin_orders',JSON.stringify(orders));
-}catch(e){console.log(e)}
-}
-async function saveCloudOrder(o){
-if(!currentUser)return;
-try{await db.collection('users').doc(currentUser.uid).collection('orders').add({...o,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){alert("Order paid but cloud save failed. Check Firestore rules.")}
-}
+async function loadCloudOrders(){if(!currentUser)return;try{let snap=await db.collection('users').doc(currentUser.uid).collection('orders').orderBy('createdAt','desc').get();orders=snap.docs.map(d=>({id:d.id,...d.data()}));localStorage.setItem('aikin_orders',JSON.stringify(orders))}catch(e){console.log(e)}}
+async function saveCloudOrder(o){if(!currentUser)return;try{await db.collection('users').doc(currentUser.uid).collection('orders').add({...o,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){alert("Order paid but cloud save failed.")}}
 
 const PAYSTACK_KEY="pk_test_122939c113cdf1a66433ab978322f2406aa8ef94";
 const SHEET_URL2="https://script.google.com/macros/s/AKfycbybr3ChM7C20dmBg-nfHv_x1Bs-re7TtSbRU3DWM8VgC7M3c05bpkV8S0g16sFVIWU/exec";
 let currentNetwork="MTN",selected=null,pendingName="",pendingPhone="";
 let orders=JSON.parse(localStorage.getItem('aikin_orders')||'[]');
 const bundles=[["1GB",5,"MTN"],["2GB",9,"MTN"],["5GB",21,"MTN"],["8GB",20,"MTN"],["10GB",41,"MTN"],["15GB",60,"MTN"],["20GB",79,"MTN"],["30GB",115,"MTN"],["50GB",185,"MTN"],["1GB",5,"Telecel"],["2GB",9,"Telecel"],["5GB",22,"Telecel"],["10GB",42,"Telecel"],["15GB",62,"Telecel"],["1GB",5,"AT"],["2GB",9,"AT"],["5GB",20,"AT"],["10GB",40,"AT"],["15GB",58,"AT"]].map(x=>({gb:x[0],price:x[1],network:x[2],pado_code:(x[2]==="Telecel"?"TELECEL":x[2])+"_"+x[0]}));
+
 let h=new Date().getHours(),g=document.createElement("div");
 g.textContent=h<12?"☀️ Good Morning, Welcome!":h<17?"🌤️ Good Afternoon, Welcome!":"🌙 Good Evening, Welcome!";
-g.style="margin:10px 0;padding:10px;border:1px solid #ff477b;border-radius:999px;color:#ff8fab;background:#1a050d;font-weight:700;text-align:center";
+g.style="margin:6px 0;padding:10px;border:1px solid #ff477b;border-radius:999px;color:#ff8fab;background:#1a050d;font-weight:700;text-align:center";
 document.querySelector(".topbar").after(g);
+
 function openModal(id){document.getElementById(id).style.display='flex'}
 function closeModal(id){document.getElementById(id).style.display='none'}
-function showPage(p){['homePage','bundlesPage','orderPage','paymentPage','adminLoginPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));let m={home:'homePage',bundles:'bundlesPage',order:'orderPage',payment:'paymentPage',adminLogin:'adminLoginPage',admin:'adminPage'};document.getElementById(m[p]).classList.remove('hidden');if(p==='admin')renderOrders();window.scrollTo(0,0)}
+function showPage(p){
+['homePage','bundlesPage','orderPage','paymentPage','adminLoginPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+let m={home:'homePage',bundles:'bundlesPage',order:'orderPage',payment:'paymentPage',adminLogin:'adminLoginPage',admin:'adminPage'};
+document.getElementById(m[p]).classList.remove('hidden');
+if(p==='admin')renderOrders();
+['navHome','navBundles','navOrders','navProfile'].forEach(id=>document.getElementById(id).classList.remove('active'));
+let a={home:'navHome',bundles:'navBundles',adminLogin:'navOrders',admin:'navOrders'}[p];
+if(a)document.getElementById(a).classList.add('active');
+window.scrollTo(0,0);
+}
 function openNetwork(n){currentNetwork=n;bundleTitle.innerHTML=n+' <em>bundles</em>';bundleSub.innerText=n+' bundles';search.value="";render(bundles.filter(b=>b.network===n));showPage('bundles')}
-function render(list){document.getElementById('bundles').innerHTML=list.map(b=>`<div class="bundleCard"><div class="label">${b.gb} DATA</div><div class="bundleRow"><h3>${b.gb}</h3><div class="miniLogo ${b.network==='MTN'?'miniMTN':b.network==='Telecel'?'miniTele':'miniAT'}">${b.network}</div></div><div class="divider"></div><div class="bottomRow"><div class="price2">GH₵${b.price}.00</div><button class="selectBtn" onclick="selectBundle('${b.gb}',${b.price},'${b.pado_code}','${b.network}')">Select ↗</button></div></div>`).join('')}
+function openAllBundles(){
+currentNetwork="All";
+bundleTitle.innerHTML='All <em>bundles</em>';
+bundleSub.innerText='MTN • Telecel • AT mixed together';
+search.value="";
+let mixed=[...bundles].sort((a,b)=>parseFloat(a.gb)-parseFloat(b.gb));
+render(mixed);showPage('bundles');
+}
+function render(list){
+document.getElementById('bundles').innerHTML=list.length?list.map(b=>`<div class="bundleCard"><div class="label">${b.gb} DATA • ${b.network.toUpperCase()}</div><div class="bundleRow"><h3>${b.gb}</h3><div class="miniLogo ${b.network==='MTN'?'miniMTN':b.network==='Telecel'?'miniTele':'miniAT'}">${b.network}</div></div><div class="divider"></div><div class="bottomRow"><div class="price2">GH₵${b.price}.00</div><button class="selectBtn" onclick="selectBundle('${b.gb}',${b.price},'${b.pado_code}','${b.network}')">Select ↗</button></div></div>`).join(''):'<p style="padding:15px;color:#e0bdc8">No matching bundles found.</p>';
+}
 function selectBundle(gb,price,pado_code,network){selected={gb,price,pado_code,network};document.getElementById('selected').innerHTML=`Selected: <b>${gb} ${network} — GH₵${price}</b>`;showPage('order')}
-function filterBundles(){render(bundles.filter(b=>b.network===currentNetwork&&b.gb.toLowerCase().includes(search.value.toLowerCase())))}
-function goToPayment(){if(phone.value.trim().length<10)return alert("Enter valid number");if(!name.value.trim())return alert("Enter name");pendingPhone=phone.value.trim();pendingName=name.value.trim();payDetails.innerHTML=`${pendingName}<br>${pendingPhone}<br><b>${selected.gb} ${selected.network} GH₵${selected.price}</b>`;showPage('payment')}
-function payWithPaystack(){PaystackPop.setup({key:PAYSTACK_KEY,email:currentUser?currentUser.email:"customer@gmail.com",amount:selected.price*100,currency:"GHS",ref:'ADB-'+Date.now(),metadata:{phone:pendingPhone,bundle:selected.pado_code},callback:handlePayment,onClose:()=>alert("Cancelled")}).openIframe()}
+function filterBundles(){
+let q=search.value.toLowerCase();
+let base=currentNetwork==="All"?[...bundles].sort((a,b)=>parseFloat(a.gb)-parseFloat(b.gb)):bundles.filter(b=>b.network===currentNetwork);
+render(base.filter(b=>b.gb.toLowerCase().includes(q)||b.network.toLowerCase().includes(q)));
+}
+/* FIXED: getElementById, because id="name" clashes with window.name */
+function goToPayment(){
+if(!selected)return alert("Please select a bundle first.");
+const phoneInput=document.getElementById('phone');
+const nameInput=document.getElementById('name');
+const raw=phoneInput.value.trim();
+if(raw.replace(/\D/g,'').length<10)return alert("Enter valid number");
+if(!nameInput.value.trim())return alert("Enter name");
+pendingPhone=raw;pendingName=nameInput.value.trim();
+payDetails.innerHTML=`${pendingName}<br>${pendingPhone}<br><b>${selected.gb} ${selected.network} GH₵${selected.price}</b>`;
+showPage('payment');
+}
+function payWithPaystack(){
+if(!selected)return alert("Please select a bundle first.");
+PaystackPop.setup({key:PAYSTACK_KEY,email:currentUser?currentUser.email:"customer@gmail.com",amount:selected.price*100,currency:"GHS",ref:'ADB-'+Date.now(),metadata:{phone:pendingPhone,bundle:selected.pado_code},callback:handlePayment,onClose:()=>alert("Cancelled")}).openIframe();
+}
 async function handlePayment(r){
 let o={date:new Date().toLocaleString(),name:pendingName,phone:pendingPhone,gb:selected.gb+" "+selected.network,price:selected.price,status:"PROCESSING "+r.reference};
 orders.unshift({id:Date.now(),...o});localStorage.setItem('aikin_orders',JSON.stringify(orders));
@@ -207,8 +252,32 @@ showPage('home');orderBox.style.display='block';
 }
 function adminLogin(){adminPass.value==="Aikins123"?showPage('admin'):alert("Wrong Password!")}
 async function renderOrders(){if(currentUser)await loadCloudOrders();orderSource.innerText=currentUser?"☁️ Synced to "+currentUser.email:"📱 Saved on this device only. Sign in to sync.";totalOrders.innerText=orders.length;totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);pendingOrders.innerText=orders.filter(o=>String(o.status).includes("PROCESSING")).length;ordersTable.innerHTML=orders.map(o=>`<tr><td>${o.date||''}</td><td>${o.phone||''}</td><td>${o.gb||''}</td><td>GH₵${o.price||''}</td><td>${o.status||''}</td></tr>`).join('')||'<tr><td colspan="5">No orders yet</td></tr>'}
-function toggleAI(){let c=document.getElementById('ai-chat');c.style.display=getComputedStyle(c).display==='none'?'block':'none'}
-function aiReply(){let v=document.getElementById('ai-input').value,m=v.match(/(\d+)\s*gb/i);if(m){let b=bundles.find(x=>x.gb===m[1]+"GB");if(b)selectBundle(b.gb,b.price,b.pado_code,b.network)}}
+
+/* ChatGPT AI */
+function toggleAI(){const c=document.getElementById('ai-chat');c.style.display=getComputedStyle(c).display==='none'?'block':'none';if(c.style.display==='block')setTimeout(()=>document.getElementById('ai-input').focus(),100)}
+function addAIMessage(text,who='bot'){const box=document.getElementById('ai-messages');const item=document.createElement('div');item.className='ai-msg '+who;item.textContent=text;box.appendChild(item);box.scrollTop=box.scrollHeight}
+function aiReply(){
+const input=document.getElementById('ai-input'),question=input.value.trim();if(!question)return;
+addAIMessage(question,'user');input.value='';
+const q=question.toLowerCase();
+const networkMatch=q.includes('telecel')?'Telecel':(q.includes('airtel')||q.includes('airteltigo'))?'AT':q.includes('mtn')?'MTN':(currentNetwork==="All"?'MTN':currentNetwork);
+const sizeMatch=q.match(/(\d+(?:\.\d+)?)\s*gb/i);let reply='';
+if(/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q))reply="Hello! 👋 Welcome to Aikins Data Bundle. Which network and data size do you need?";
+else if(sizeMatch){
+const wanted=sizeMatch[1].replace(/\.0$/,'')+'GB';
+const b=bundles.find(x=>x.gb===wanted&&x.network===networkMatch);
+if(b){addAIMessage(`${b.network} ${b.gb} costs GH₵${Number(b.price).toFixed(2)}. Tap below to select it.`,'bot');const btn=document.createElement('button');btn.className='ai-select';btn.textContent='Select '+b.network+' '+b.gb;btn.onclick=()=>{selectBundle(b.gb,b.price,b.pado_code,b.network);toggleAI()};document.getElementById('ai-messages').appendChild(btn);return}
+reply=`I couldn't find ${wanted} for ${networkMatch}. Available: ${bundles.filter(b=>b.network===networkMatch).map(b=>b.gb).join(', ')}.`;
+}
+else if(q.includes('price')||q.includes('cost'))reply=`${networkMatch} prices: `+bundles.filter(b=>b.network===networkMatch).map(b=>`${b.gb} GH₵${b.price}`).join(' • ');
+else if(q.includes('pay')||q.includes('momo'))reply="Select a bundle, enter recipient number and your name, then tap Proceed to Payment.";
+else if(q.includes('deliver'))reply="Delivery processing starts after successful payment.";
+else if(q.includes('whatsapp')||q.includes('support'))reply="WhatsApp support: https://wa.me/233530806153";
+else reply="Ask me like: How much is 5GB on MTN?";
+addAIMessage(reply,'bot');
+}
+document.getElementById('ai-input').addEventListener('keydown',e=>{if(e.key==='Enter')aiReply()});
+
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
 function resizeStars(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:160},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.8+.3,o:Math.random()*6,s:Math.random()*.3+.05,c:['#ff174f','#ff6b81','#fff'][Math.floor(Math.random()*3)]}))}
 function drawStars(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(p=>{p.o+=.035;p.y+=p.s;if(p.y>canvas.height)p.y=0;ctx.globalAlpha=.3+Math.abs(Math.sin(p.o))*.7;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});requestAnimationFrame(drawStars)}
