@@ -60,7 +60,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 .closeBtn{width:100%;padding:14px;margin-top:14px;border-radius:30px;border:1px solid #ff477b;background:#100006;font-weight:900}
 .googleBtn{width:100%;padding:15px;border-radius:30px;border:none;background:#fff;color:#111;font-weight:900;font-size:16px;margin-top:14px}
 .profilePic{width:76px;height:76px;border-radius:50%;border:3px solid #ff477b;display:none;margin:12px auto}
-/* ChatGPT AI */
 #ai-btn{position:fixed;bottom:82px;right:15px;width:60px;height:60px;background:linear-gradient(135deg,#ff174f,#a90036);border:1px solid #ff9ab5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;z-index:9999;box-shadow:0 0 20px #ff174f}
 #ai-chat{display:none;position:fixed;bottom:151px;right:12px;width:340px;max-width:calc(100vw - 24px);background:rgba(18,0,8,.97);border:1px solid #ff477b;border-radius:20px;z-index:9999;overflow:hidden}
 .ai-header{background:linear-gradient(90deg,#ff174f,#a90036);padding:14px;font-weight:bold;display:flex;justify-content:space-between}
@@ -72,11 +71,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 .ai-select{width:100%;background:linear-gradient(90deg,#ff174f,#ff477b);border:1px solid #ff799b;padding:11px;border-radius:30px;font-weight:900}
 .ai-input-row{display:flex;border-top:1px solid #ff477b}.ai-input-row input{margin:0;border:none;border-radius:0;min-width:0}.ai-input-row button{padding:10px 15px;background:#ff174f;border:none;font-weight:bold}
 .ai-note{font-size:10px;color:#d9aeba;padding:0 12px 10px}
-/* ChatGPT bottom buttons */
 .bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,480px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(34,0,13,.96),rgba(8,0,4,.99));border:1px solid rgba(255,71,123,.58);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -5px 24px rgba(255,23,79,.2);z-index:9000}
 .bottom-nav button{background:transparent;border:0;color:#b99aa5;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px;font-size:11px}
 .bottom-nav .nav-icon{font-size:21px;line-height:1.1}
 .bottom-nav button.active{color:#ff477b;text-shadow:0 0 12px rgba(255,23,79,.7)}
+.refreshBtn{background:#ff174f;border:1px solid #ff799b;padding:7px 10px;border-radius:20px;font-weight:900;font-size:11px;margin-top:5px}
 </style>
 </head>
 <body>
@@ -94,7 +93,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <button class="howBtn" onclick="openModal('howModal')">How to buy in 40 seconds <b>▶ HOW TO BUY</b></button></div>
 <div class="nav"><button class="active" onclick="showPage('home')">🛒 Shop</button><button onclick="showPage('adminLogin')">🔐 My Orders</button></div>
 <h2 class="secTitle">Bundle <em>highlights</em></h2><p class="secSub">Open a network to see bundles.</p>
-<div class="netCard"><div class="netTop"><div class="netLogo mtnLogo">MTN</div><b>MTN</b></div><div class="innerBox"><b>Our store is open ✓</b><p>MTN ordering is open.</p></div><button class="explore" onclick="openNetwork('MTN')">Explore MTN →</button></div>
+<div class="netCard"><div class="netTop"><div class="netLogo mtnLogo">MTN</div><b>MTN</b></div><div class="innerBox"><b>Our store is open ✓</b><p>MTN Express ordering is open.</p></div><button class="explore" onclick="openNetwork('MTN')">Explore MTN →</button></div>
 <div class="netCard"><div class="netTop"><div class="netLogo teleLogo">telecel</div><b>TELECEL</b></div><div class="innerBox"><b>Our store is open ✓</b><p>Telecel ordering is open.</p></div><button class="explore" onclick="openNetwork('Telecel')">Explore Telecel →</button></div>
 <div class="netCard"><div class="netTop"><div class="netLogo atLogo">at</div><b>AT</b></div><div class="innerBox"><b>Our store is open ✓</b><p>AT ordering is open.</p></div><button class="explore" onclick="openNetwork('AT')">Explore AT →</button></div>
 <div class="steps"><h3>Four steps.</h3><p>01 Choose network<br>02 Pick bundle<br>03 Pay<br>04 Delivery processing</p></div>
@@ -102,13 +101,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 
 <div id="bundlesPage" class="hidden"><div class="nav"><button onclick="showPage('home')">← Networks</button><button onclick="showPage('adminLogin')">🔐 My Orders</button></div><h2 class="secTitle" id="bundleTitle"></h2><p class="secSub" id="bundleSub"></p><input id="search" placeholder="Search 10GB" oninput="filterBundles()"><div id="bundles"></div><button class="backBtn" onclick="showPage('home')">← Back</button></div>
 
-<div id="orderPage" class="hidden"><div class="boxDark"><h2>🛒 Your Order</h2><p id="selected"></p><input id="phone" type="tel" inputmode="tel" placeholder="Recipient Number"><input id="name" placeholder="Your Name"><button class="payRed" onclick="goToPayment()">Proceed to Payment ➡️</button><a class="wa" href="https://wa.me/233530806153" target="_blank">WhatsApp Order</a><button class="backBtn" onclick="showPage('bundles')">← Back</button></div></div>
+<div id="orderPage" class="hidden"><div class="boxDark"><h2>🛒 Your Order</h2><p id="selected"></p><input id="phone" type="tel" inputmode="tel" placeholder="Recipient Number"><div id="recipientInfo" style="color:#ffb3c6;font-size:13px;line-height:1.6"></div><input id="name" placeholder="Your Name"><button class="payRed" onclick="goToPayment()">Proceed to Payment ➡️</button><a class="wa" href="https://wa.me/233530806153" target="_blank">WhatsApp Order</a><button class="backBtn" onclick="showPage('bundles')">← Back</button></div></div>
 
 <div id="paymentPage" class="hidden"><div class="boxDark"><h2>💳 Payment</h2><p id="payDetails" style="line-height:1.7"></p><button class="payRed" onclick="payWithPaystack()">Pay With MoMo / Card</button><button class="backBtn" onclick="showPage('order')">⬅ Back</button></div></div>
 
 <div id="orderBox"><div id="orderStatus" style="font-weight:900"></div></div>
-<div id="adminLoginPage" class="hidden"><div class="boxDark"><h2>🔐 My Orders</h2><div class="passGlass"><small>ADMIN PASSWORD</small><b>Aikins123</b><p>Or sign in with Google from Profile to sync orders</p></div><input id="adminPass" type="password" placeholder="Enter Password"><button class="payRed" onclick="adminLogin()">View Orders</button><button class="backBtn" onclick="showPage('home')">Back</button></div></div>
-<div id="adminPage" class="hidden"><div class="boxDark"><h2>📊 My Orders</h2><p id="orderSource" style="color:#ffb3c1;font-size:13px"></p><div class="stat"><div><b id="totalOrders">0</b>Orders</div><div><b id="totalSales">GH₵0</b>Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Phone</th><th>Bundle</th><th>Price</th><th>Status</th></tr></thead><tbody id="ordersTable"></tbody></table></div><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
+<div id="adminLoginPage" class="hidden"><div class="boxDark"><h2>🔐 My Orders</h2><div class="passGlass"><small>ENTER PASSWORD</small><p>Or sign in with Google from Profile to sync orders</p></div><input id="adminPass" type="password" placeholder="Enter Password"><button class="payRed" onclick="adminLogin()">View Orders</button><button class="backBtn" onclick="showPage('home')">Back</button></div></div>
+<div id="adminPage" class="hidden"><div class="boxDark"><h2>📊 My Orders</h2><p id="orderSource" style="color:#ffb3c1;font-size:13px"></p><div class="stat"><div><b id="totalOrders">0</b>Orders</div><div><b id="totalSales">GH₵0</b>Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><button class="backBtn" onclick="checkWallet()">💰 Check Pado Wallet (Admin Only)</button><div id="walletInfo" style="color:#ffb3c6;margin-top:10px;line-height:1.6"></div><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Phone</th><th>Bundle</th><th>Price</th><th>Status</th></tr></thead><tbody id="ordersTable"></tbody></table></div><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
 <div class="footer">Built by Aikins Darkwah — Kumasi<br>© 2026 Aikins Data Bundle</div>
 </div>
 
@@ -187,7 +186,7 @@ async function saveCloudOrder(o){if(!currentUser)return;try{await db.collection(
 
 const PAYSTACK_KEY="pk_test_122939c113cdf1a66433ab978322f2406aa8ef94";
 const SHEET_URL2="https://script.google.com/macros/s/AKfycbybr3ChM7C20dmBg-nfHv_x1Bs-re7TtSbRU3DWM8VgC7M3c05bpkV8S0g16sFVIWU/exec";
-let currentNetwork="MTN",selected=null,pendingName="",pendingPhone="";
+let currentNetwork="MTN",selected=null,pendingName="",pendingPhone="",recipientName="";
 let orders=JSON.parse(localStorage.getItem('aikin_orders')||'[]');
 const bundles=[["1GB",5,"MTN"],["2GB",9,"MTN"],["5GB",21,"MTN"],["8GB",20,"MTN"],["10GB",41,"MTN"],["15GB",60,"MTN"],["20GB",79,"MTN"],["30GB",115,"MTN"],["50GB",185,"MTN"],["1GB",5,"Telecel"],["2GB",9,"Telecel"],["5GB",22,"Telecel"],["10GB",42,"Telecel"],["15GB",62,"Telecel"],["1GB",5,"AT"],["2GB",9,"AT"],["5GB",20,"AT"],["10GB",40,"AT"],["15GB",58,"AT"]].map(x=>({gb:x[0],price:x[1],network:x[2],pado_code:(x[2]==="Telecel"?"TELECEL":x[2])+"_"+x[0]}));
 
@@ -220,14 +219,13 @@ render(mixed);showPage('bundles');
 function render(list){
 document.getElementById('bundles').innerHTML=list.length?list.map(b=>`<div class="bundleCard"><div class="label">${b.gb} DATA • ${b.network.toUpperCase()}</div><div class="bundleRow"><h3>${b.gb}</h3><div class="miniLogo ${b.network==='MTN'?'miniMTN':b.network==='Telecel'?'miniTele':'miniAT'}">${b.network}</div></div><div class="divider"></div><div class="bottomRow"><div class="price2">GH₵${b.price}.00</div><button class="selectBtn" onclick="selectBundle('${b.gb}',${b.price},'${b.pado_code}','${b.network}')">Select ↗</button></div></div>`).join(''):'<p style="padding:15px;color:#e0bdc8">No matching bundles found.</p>';
 }
-function selectBundle(gb,price,pado_code,network){selected={gb,price,pado_code,network};document.getElementById('selected').innerHTML=`Selected: <b>${gb} ${network} — GH₵${price}</b>`;showPage('order')}
+function selectBundle(gb,price,pado_code,network){selected={gb,price,pado_code,network};recipientName="";document.getElementById('recipientInfo').innerText="";document.getElementById('selected').innerHTML=`Selected: <b>${gb} ${network} — GH₵${price}</b>`;showPage('order')}
 function filterBundles(){
 let q=search.value.toLowerCase();
 let base=currentNetwork==="All"?[...bundles].sort((a,b)=>parseFloat(a.gb)-parseFloat(b.gb)):bundles.filter(b=>b.network===currentNetwork);
 render(base.filter(b=>b.gb.toLowerCase().includes(q)||b.network.toLowerCase().includes(q)));
 }
-/* FIXED: getElementById, because id="name" clashes with window.name */
-function goToPayment(){
+async function goToPayment(){
 if(!selected)return alert("Please select a bundle first.");
 const phoneInput=document.getElementById('phone');
 const nameInput=document.getElementById('name');
@@ -235,7 +233,14 @@ const raw=phoneInput.value.trim();
 if(raw.replace(/\D/g,'').length<10)return alert("Enter valid number");
 if(!nameInput.value.trim())return alert("Enter name");
 pendingPhone=raw;pendingName=nameInput.value.trim();
-payDetails.innerHTML=`${pendingName}<br>${pendingPhone}<br><b>${selected.gb} ${selected.network} GH₵${selected.price}</b>`;
+recipientInfo.innerText="Checking recipient...";
+try{
+let d=await(await fetch("/api/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pendingPhone})})).json();
+recipientName=d.name||"";
+recipientInfo.innerText=recipientName?("Recipient: "+recipientName):"Recipient name not found. Check number well.";
+if(d.verified===false && !confirm("This number may not be eligible for this bundle. Continue anyway?"))return;
+}catch(e){recipientInfo.innerText="Could not check recipient. Check number well."}
+payDetails.innerHTML=`${pendingName}<br>${pendingPhone}${recipientName?("<br>Recipient: <b>"+recipientName+"</b>"):""}<br><b>${selected.gb} ${selected.network} GH₵${selected.price}</b>`;
 showPage('payment');
 }
 function payWithPaystack(){
@@ -248,7 +253,7 @@ email:currentUser&&currentUser.email?currentUser.email:"customer@gmail.com",
 amount:selected.price*100,
 currency:"GHS",
 ref:'ADB-'+Date.now(),
-metadata:{phone:pendingPhone,bundle:selected.pado_code},
+metadata:{phone:pendingPhone,bundle:selected.pado_code,bundle_name:selected.gb,network:selected.network},
 callback:function(r){handlePayment(r)},
 onClose:function(){alert("Payment window closed")}
 });
@@ -256,17 +261,38 @@ handler.openIframe();
 }catch(e){alert("Paystack error: "+e.message)}
 }
 async function handlePayment(r){
-let o={date:new Date().toLocaleString(),name:pendingName,phone:pendingPhone,gb:selected.gb+" "+selected.network,price:selected.price,status:"PROCESSING "+r.reference};
+showPage('home');orderBox.style.display='block';orderStatus.innerText="⏳ PAID, PROCESSING...";
+let status="PROCESSING",pado_order_id=null;
+try{
+let d=await(await fetch("/api/deliver",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pendingPhone,bundle:selected.pado_code,bundle_name:selected.gb,network:selected.network,amount:selected.price,reference:r.reference})})).json();
+status=d.status||(d.success?"PROCESSING":"REJECTED");
+pado_order_id=d.pado_order_id||null;
+orderStatus.innerText=status==="DELIVERED"?"✅ DELIVERED":status==="REJECTED"?"❌ REJECTED - Contact support on WhatsApp":"⏳ PAID, PROCESSING";
+}catch(e){orderStatus.innerText="⏳ PAID, PROCESSING"}
+let o={date:new Date().toLocaleString(),name:pendingName,phone:pendingPhone,gb:selected.gb+" "+selected.network,price:selected.price,status:status,reference:r.reference,pado_order_id:pado_order_id};
 orders.unshift({id:Date.now(),...o});localStorage.setItem('aikin_orders',JSON.stringify(orders));
 await saveCloudOrder(o);
 fetch(SHEET_URL2,{method:'POST',mode:'no-cors',body:JSON.stringify({phone:pendingPhone,network:selected.network,bundle:selected.gb,amount:selected.price,ref:r.reference})}).catch(()=>{});
-try{let d=await(await fetch("/api/deliver",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pendingPhone,bundle:selected.pado_code,reference:r.reference})})).json();orderStatus.innerText=d.success?"✅ DELIVERED":"✅ PAID, PROCESSING"}catch(e){orderStatus.innerText="✅ PAID, PROCESSING"}
-showPage('home');orderBox.style.display='block';
 }
 function adminLogin(){adminPass.value==="Aikins123"?showPage('admin'):alert("Wrong Password!")}
-async function renderOrders(){if(currentUser)await loadCloudOrders();orderSource.innerText=currentUser?"☁️ Synced to "+currentUser.email:"📱 Saved on this device only. Sign in to sync.";totalOrders.innerText=orders.length;totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);pendingOrders.innerText=orders.filter(o=>String(o.status).includes("PROCESSING")).length;ordersTable.innerHTML=orders.map(o=>`<tr><td>${o.date||''}</td><td>${o.phone||''}</td><td>${o.gb||''}</td><td>GH₵${o.price||''}</td><td>${o.status||''}</td></tr>`).join('')||'<tr><td colspan="5">No orders yet</td></tr>'}
+async function checkWallet(){
+walletInfo.innerText="Checking wallet...";
+try{
+let d=await(await fetch("/api/lookup?wallet=1")).json();
+walletInfo.innerText=d.success?("Pado Wallet: "+JSON.stringify(d.wallet.data||d.wallet)):(d.message||"Wallet check failed");
+}catch(e){walletInfo.innerText="Wallet check failed"}
+}
+async function refreshStatus(i){
+let o=orders[i];
+if(!o||!o.pado_order_id)return alert("No Pado order ID for this old order");
+try{
+let d=await(await fetch("/api/status?id="+encodeURIComponent(o.pado_order_id))).json();
+if(d.success){orders[i].status=d.status;localStorage.setItem('aikin_orders',JSON.stringify(orders));renderOrders()}
+else alert(d.message||"Status check failed");
+}catch(e){alert("Status check failed")}
+}
+async function renderOrders(){if(currentUser)await loadCloudOrders();orderSource.innerText=currentUser?"☁️ Synced to "+currentUser.email:"📱 Saved on this device only. Sign in to sync.";totalOrders.innerText=orders.length;totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);pendingOrders.innerText=orders.filter(o=>String(o.status).includes("PROCESSING")).length;ordersTable.innerHTML=orders.map((o,i)=>`<tr><td>${o.date||''}</td><td>${o.phone||''}</td><td>${o.gb||''}</td><td>GH₵${o.price||''}</td><td>${o.status||''}<br><button class="refreshBtn" onclick="refreshStatus(${i})">↻ Refresh</button></td></tr>`).join('')||'<tr><td colspan="5">No orders yet</td></tr>'}
 
-/* ChatGPT AI */
 function toggleAI(){const c=document.getElementById('ai-chat');c.style.display=getComputedStyle(c).display==='none'?'block':'none';if(c.style.display==='block')setTimeout(()=>document.getElementById('ai-input').focus(),100)}
 function addAIMessage(text,who='bot'){const box=document.getElementById('ai-messages');const item=document.createElement('div');item.className='ai-msg '+who;item.textContent=text;box.appendChild(item);box.scrollTop=box.scrollHeight}
 function aiReply(){
