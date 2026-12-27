@@ -249,7 +249,7 @@ amount:selected.price*100,
 currency:"GHS",
 ref:'ADB-'+Date.now(),
 metadata:{phone:pendingPhone,bundle:selected.pado_code},
-callback:handlePayment,
+callback:function(r){handlePayment(r)},
 onClose:function(){alert("Payment window closed")}
 });
 handler.openIframe();
