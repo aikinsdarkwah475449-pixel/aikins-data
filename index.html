@@ -240,7 +240,20 @@ showPage('payment');
 }
 function payWithPaystack(){
 if(!selected)return alert("Please select a bundle first.");
-PaystackPop.setup({key:PAYSTACK_KEY,email:currentUser?currentUser.email:"customer@gmail.com",amount:selected.price*100,currency:"GHS",ref:'ADB-'+Date.now(),metadata:{phone:pendingPhone,bundle:selected.pado_code},callback:handlePayment,onClose:()=>alert("Cancelled")}).openIframe();
+if(typeof PaystackPop==="undefined")return alert("Paystack no load. Check internet, refresh page.");
+try{
+let handler=PaystackPop.setup({
+key:PAYSTACK_KEY,
+email:currentUser&&currentUser.email?currentUser.email:"customer@gmail.com",
+amount:selected.price*100,
+currency:"GHS",
+ref:'ADB-'+Date.now(),
+metadata:{phone:pendingPhone,bundle:selected.pado_code},
+callback:handlePayment,
+onClose:function(){alert("Payment window closed")}
+});
+handler.openIframe();
+}catch(e){alert("Paystack error: "+e.message)}
 }
 async function handlePayment(r){
 let o={date:new Date().toLocaleString(),name:pendingName,phone:pendingPhone,gb:selected.gb+" "+selected.network,price:selected.price,status:"PROCESSING "+r.reference};
