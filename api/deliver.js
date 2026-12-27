@@ -19,43 +19,33 @@ export default async function handler(req, res) {
     const net = (network||'MTN').toLowerCase();
     const netPath = net.includes('telecel') ? 'telecel' : net.includes('at') || net.includes('airtel') ? 'at' : 'mtn';
     const ref = reference || `ADB-${Date.now()}`;
-
     let pr, pj;
 
     if (netPath === 'mtn') {
-      // MTN EXPRESS - no Master Beneficiary again
       const text = `${bundle_name||''} ${bundle||''}`;
       const m = text.match(/(\d+(?:\.\d+)?)\s*GB/i);
       const volume = m ? Number(m[1]) : null;
       if (!volume) return res.json({success:false, message:`Cannot find GB volume from ${bundle}`});
-
       pr = await fetch(`${BASE}/order`, {
         method:'POST',
         headers:{'Content-Type':'application/json', Authorization:`Bearer ${PADO_KEY}`},
-        body: JSON.stringify({
-          offer_slug:'mtn_express_data',
-          volume,
-          phone,
-          recipient:phone,
-          reference:ref
-        })
+        body: JSON.stringify({offer_slug:'mtn_express_data', volume, phone, reference:ref})
       });
       pj = await pr.json().catch(()=>({}));
       console.log('PADO EXPRESS result:', pj);
     } else {
-      // Telecel / AT - keep old way, no break am
       let plan_id = bundle;
       if (!bundle.includes('-')) {
         const off = await fetch(`${BASE}/offers`, { headers:{ Authorization:`Bearer ${PADO_KEY}` }});
         const oj = await off.json().catch(()=>({}));
         const list = oj.data || oj.offers || oj || [];
         const arr = Array.isArray(list) ? list : [];
-        const want = (bundle_name||bundle).toLowerCase().replace('mtn_','').replace('_',' ');
+        const want = (bundle_name||bundle).toLowerCase().replace('_',' ');
         const found = arr.find(o => (o.name||'').toLowerCase().includes(want) && (o.network||'').toLowerCase().includes(netPath)) || arr.find(o => (o.name||'').toLowerCase().includes(want));
         if (found) plan_id = found.plan_id || found.id;
-        if (!plan_id || plan_id === bundle) return res.json({success:false, message:`PADO plan not found for ${bundle}. Check PADO /offers`});
+        if (!plan_id || plan_id === bundle) return res.json({success:false, message:`PADO plan not found for ${bundle}`});
       }
-      pr = await fetch(`${BASE}/order/${netPath}`, {
+      pr = await fetch(`${BASE}/order`, {
         method:'POST',
         headers:{'Content-Type':'application/json', Authorization:`Bearer ${PADO_KEY}`},
         body: JSON.stringify({ phone, plan_id, reference:ref })
@@ -64,23 +54,20 @@ export default async function handler(req, res) {
       console.log('PADO result:', pj);
     }
 
-    if (pj.success === false) return res.json({success:false, message: pj.message || 'PADO rejected', pado:pj});
+    if (pj.success === false) return res.json({success:false, message:pj.message || 'PADO rejected', status:'REJECTED', pado:pj});
 
     const d = pj.data || pj.order || pj;
-    const statusRaw = String(d.status || pj.status || 'processing').toLowerCase();
-    const status = statusRaw.includes('deliver') || statusRaw.includes('success') || statusRaw.includes('complete') ? 'DELIVERED'
-      : statusRaw.includes('reject') || statusRaw.includes('fail') ? 'REJECTED' : 'PROCESSING';
+    const raw = String(d.status || pj.status || 'processing').toLowerCase();
+    const status = raw.includes('deliver') || raw.includes('success') || raw.includes('complete') ? 'DELIVERED'
+      : raw.includes('reject') || raw.includes('fail') ? 'REJECTED' : 'PROCESSING';
 
     return res.json({
-      success:true,
-      message:status,
-      status,
-      pado_order_id:d.id || d.order_id || pj.id || pj.order_id || null,
-      reference:ref,
-      pado:pj
+      success:true, message:status, status,
+      pado_order_id:d.orderId || d.order_id || d.id || pj.orderId || pj.order_id || pj.id || ref,
+      reference:ref, pado:pj
     });
   } catch(e) {
     console.log('Deliver error', e.message);
-    return res.json({success:false, message:e.message});
+    return res.json({success:false, message:e.message, status:'PROCESSING'});
   }
 }
