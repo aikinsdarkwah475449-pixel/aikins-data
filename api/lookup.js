@@ -5,7 +5,6 @@ export default async function handler(req, res) {
     const BASE = 'https://api.padodatagh.online/api/v1';
     const headers = {'Content-Type':'application/json', Authorization:`Bearer ${PADO_KEY}`};
 
-    // Wallet - only admin
     if (req.query.wallet) {
       if (process.env.ADMIN_KEY && req.query.key !== process.env.ADMIN_KEY)
         return res.json({success:false, message:'Not allowed'});
@@ -18,27 +17,21 @@ export default async function handler(req, res) {
     }
 
     const phone = req.body?.phone || req.query.phone;
+    let network = String(req.body?.network || req.query.network || 'mtn').toLowerCase();
+    if (network.includes('telecel')) network = 'telecel';
+    else if (network.includes('at') || network.includes('airtel')) network = 'at';
+    else network = 'mtn';
     if (!phone) return res.json({success:false, message:'Missing phone'});
 
-    let name = '', verified = null, raw = {};
-
-    for (const path of ['/name-lookup','/lookup-name','/recipient/name','/verify-recipient','/recipient/verify']) {
-      try {
-        const r = await fetch(BASE+path, {
-          method:'POST', headers,
-          body: JSON.stringify({phone, recipient:phone, offer_slug:'mtn_express_data'})
-        });
-        const j = await r.json().catch(()=>({}));
-        raw[path] = j;
-        const d = j.data || j;
-        if (!name) name = d.name || d.recipient_name || d.customer_name || '';
-        if (verified === null && typeof (d.verified ?? d.eligible ?? d.valid) === 'boolean')
-          verified = d.verified ?? d.eligible ?? d.valid;
-        if (name) break;
-      } catch(e) {}
-    }
-
-    return res.json({success:true, name, verified, raw});
+    const r = await fetch(`${BASE}/name-lookup`, {
+      method:'POST', headers,
+      body: JSON.stringify({phone, network})
+    });
+    const j = await r.json().catch(()=>({}));
+    console.log('PADO name lookup:', j);
+    const d = j.data || j;
+    const name = d.account_name || d.name || d.recipient_name || '';
+    return res.json({success:!!name, name, verified:name ? true : null, raw:j});
   } catch(e) {
     return res.json({success:false, message:e.message});
   }
