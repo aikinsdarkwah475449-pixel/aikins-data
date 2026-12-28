@@ -23,11 +23,11 @@ body{background:#050002;background-image:radial-gradient(ellipse at top,#650018,
 .hero{padding:8px 4px 4px}.badge2{display:inline-block;border:1px solid #ff477b;color:#ffb3c1;padding:7px 13px;border-radius:20px;font-size:12px}
 .heroTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .scrollMore{text-align:center;color:#ffb3c1;font-size:11px;line-height:1.5}
-.ringWrap{position:relative;display:inline-block;margin-top:8px;padding:5px}
-.ringWrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.ringWrap ellipse{fill:none;stroke:#ff174f;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;filter:drop-shadow(0 0 6px #ff174f);animation:ringDraw 2.2s ease-in-out infinite}
-@keyframes ringDraw{0%{stroke-dashoffset:320;opacity:0}25%{opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-.scrollMore button{background:linear-gradient(90deg,#ff174f,#ff477b);border:1px solid #ff9ab5;padding:7px 12px;border-radius:20px;font-weight:900;font-size:12px;animation:bounce 1.4s infinite;position:relative}
+.scrollBox{position:relative;padding:10px 12px;cursor:pointer}
+.scrollBox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scrollBox rect{fill:none;stroke:#ff174f;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 6px #ff174f);animation:ringDraw 2.4s ease-in-out infinite}
+@keyframes ringDraw{0%{stroke-dashoffset:100;opacity:0}25%{opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.scrollMore button{margin-top:3px;background:linear-gradient(90deg,#ff174f,#ff477b);border:1px solid #ff9ab5;padding:7px 12px;border-radius:20px;font-weight:900;font-size:12px;animation:bounce 1.4s infinite;position:relative}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .hero h1{font-size:48px;line-height:.95;margin:10px 0 8px}.hero h1 i{color:#ff1e56;font-style:normal}.hero h1 em{color:#ff4d6d;font-style:italic;font-weight:400}
 .hero p{color:#e0bdc8;line-height:1.5}
@@ -80,7 +80,6 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 .bottom-nav button{background:transparent;border:0;color:#b99aa5;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px;font-size:11px}
 .bottom-nav .nav-icon{font-size:21px;line-height:1.1}
 .bottom-nav button.active{color:#ff477b;text-shadow:0 0 12px rgba(255,23,79,.7)}
-.refreshBtn{background:#ff174f;border:1px solid #ff799b;padding:7px 10px;border-radius:20px;font-weight:900;font-size:11px;margin-top:5px}
 .orderCard{background:linear-gradient(145deg,rgba(85,0,25,.72),rgba(15,0,8,.9));border:1px solid #ff477b;border-radius:20px;padding:16px;margin-bottom:12px;backdrop-filter:blur(12px)}
 .orderTop{display:flex;gap:12px;align-items:flex-start}
 .orderIcon{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
@@ -117,7 +116,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <div style="font-size:13px;margin:6px 0;color:#ffb3c6;text-align:center;font-weight:700">⚡ Fast Delivery • 💰 Affordable Prices</div>
 
 <div id="homePage">
-<div class="hero"><div class="heroTop"><span class="badge2">● MTN • Telecel • AT • Ghana</span><div class="scrollMore">Scroll down for more<br>or<br><span class="ringWrap"><svg viewBox="0 0 120 44" preserveAspectRatio="none"><ellipse cx="60" cy="22" rx="57" ry="19"/></svg><button onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})">↓ Tap here</button></span></div></div><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out.</p>
+<div class="hero"><div class="heroTop"><span class="badge2">● MTN • Telecel • AT • Ghana</span><div class="scrollMore scrollBox" onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="97" height="97" rx="10" pathLength="100" vector-effect="non-scaling-stroke"/></svg>Scroll down for more<br>or<br><button>↓ Tap here</button></div></div><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out.</p>
 <button class="howBtn" onclick="openModal('howModal')">How to buy in 40 seconds <b>▶ HOW TO BUY</b></button></div>
 <div class="nav"><button class="active" onclick="showPage('home')">🛒 Shop</button><button onclick="showPage('admin')">📦 My Orders</button></div>
 <h2 class="secTitle">Bundle <em>highlights</em></h2><p class="secSub">Open a network to see bundles.</p>
@@ -156,8 +155,25 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <div class="sheet" id="detailSheet" onclick="if(event.target===this)closeSheet()"><div class="sheetBox"><div class="grab"></div><div id="detailContent"></div></div></div>
 
 <div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')"><div class="modalBox" style="text-align:center">
-<h2>👤 Profile</h2><img class="profilePic" id="bigProfileImg"><p id="profileInfo">Sign in with Google so your orders follow you on any device.</p>
-<button class="googleBtn" id="googleBtn" onclick="googleSignIn()">G &nbsp; Sign in with Google</button>
+<h2>Welcome Back 👋</h2><img class="profilePic" id="bigProfileImg"><p id="profileInfo">Sign in so your orders follow you on any device.</p>
+<button class="googleBtn" id="googleBtn" onclick="googleSignIn()">G &nbsp; Continue with Google</button>
+<div id="authForms">
+<div style="display:flex;align-items:center;gap:10px;margin:18px 0"><div class="divider" style="flex:1;margin:0"></div><span style="font-size:11px;letter-spacing:2px;color:#ffb3c6">OR SIGN IN WITH</span><div class="divider" style="flex:1;margin:0"></div></div>
+<div class="nav" style="margin:0"><button id="tabEmail" class="active" onclick="authTab('email')">✉️ Email & Password</button><button id="tabPhone" onclick="authTab('phone')">📱 Phone (SMS)</button></div>
+<div id="emailForm">
+<input id="authEmail" type="email" placeholder="Email address">
+<input id="authPass" type="password" placeholder="Password">
+<div style="text-align:right"><button class="detailsBtn" onclick="forgotPass()">Forgot Password?</button></div>
+<button class="payRed" style="margin-top:10px" onclick="emailAuth()">Sign In</button>
+<p style="margin-top:10px;font-size:13px">New here? Same button go create your account.</p>
+</div>
+<div id="phoneForm" class="hidden">
+<input id="authPhone" type="tel" placeholder="Phone e.g. 0530806153">
+<button class="payRed" onclick="sendCode()">Send SMS Code</button>
+<div id="codeBox" class="hidden"><input id="authCode" inputmode="numeric" placeholder="Enter 6-digit code"><button class="payRed" onclick="verifyCode()">Verify & Sign In</button></div>
+<div id="recaptcha-container"></div>
+</div>
+</div>
 <button class="menuBtn" id="myOrdersBtn" style="display:none" onclick="closeModal('profileModal');showPage('admin')">📦 See Your Orders</button>
 <button class="closeBtn" id="signOutBtn" style="display:none" onclick="googleSignOut()">Sign Out</button>
 <button class="closeBtn" onclick="closeModal('profileModal')">Close ✕</button></div></div>
@@ -176,7 +192,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('MTN')">🟡 MTN</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('Telecel')">🔴 Telecel</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('AT')">🔵 AT</button>
-<button class="menuBtn" onclick="closeModal('menuModal');openModal('profileModal')">👤 Profile / Google Sign In</button>
+<button class="menuBtn" onclick="closeModal('menuModal');openModal('profileModal')">👤 Profile / Sign In</button>
 <button class="menuBtn" onclick="closeModal('menuModal');showPage('admin')">📦 See Your Orders</button>
 <a class="menuBtn" href="https://wa.me/233530806153" target="_blank">💬 WhatsApp</a>
 <button class="closeBtn" onclick="closeModal('menuModal')">Close ✕</button></div></div>
@@ -205,20 +221,52 @@ auth.onAuthStateChanged(async user=>{
 currentUser=user;
 const nameInput=document.getElementById('name');
 if(user){
-profileText.innerText=user.displayName?user.displayName.split(' ')[0]:"Profile";
+profileText.innerText=user.displayName?user.displayName.split(' ')[0]:(user.email?user.email.split('@')[0]:"Profile");
 if(user.photoURL){profileImg.src=user.photoURL;profileImg.style.display='block';bigProfileImg.src=user.photoURL;bigProfileImg.style.display='block'}
-profileInfo.innerHTML=`<b>${user.displayName||''}</b><br>${user.email||''}<br>Orders will sync to this account.`;
-googleBtn.style.display='none';signOutBtn.style.display='block';myOrdersBtn.style.display='block';
+profileInfo.innerHTML=`<b>${user.displayName||''}</b><br>${user.email||user.phoneNumber||''}<br>Orders will sync to this account.`;
+googleBtn.style.display='none';authForms.style.display='none';signOutBtn.style.display='block';myOrdersBtn.style.display='block';
 if(user.displayName&&!nameInput.value)nameInput.value=user.displayName;
 await loadCloudOrders();
 }else{
 profileText.innerText="👤 Profile";profileImg.style.display='none';bigProfileImg.style.display='none';
-profileInfo.innerText="Sign in with Google so your orders follow you on any device.";
-googleBtn.style.display='block';signOutBtn.style.display='none';myOrdersBtn.style.display='none';
+profileInfo.innerText="Sign in so your orders follow you on any device.";
+googleBtn.style.display='block';authForms.style.display='block';signOutBtn.style.display='none';myOrdersBtn.style.display='none';
 }});
 async function googleSignIn(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){alert("Google sign-in failed: "+e.message)}}
 async function googleSignOut(){await auth.signOut();alert("Signed out")}
-async function loadCloudOrders(){if(!currentUser)return;try{let snap=await db.collection('users').doc(currentUser.uid).collection('orders').orderBy('createdAt','desc').get();orders=snap.docs.map(d=>({id:d.id,...d.data()}));localStorage.setItem('aikin_orders',JSON.stringify(orders))}catch(e){console.log(e)}}
+function authTab(t){
+tabEmail.classList.toggle('active',t==='email');tabPhone.classList.toggle('active',t==='phone');
+emailForm.classList.toggle('hidden',t!=='email');phoneForm.classList.toggle('hidden',t!=='phone');
+}
+async function emailAuth(){
+let e=authEmail.value.trim(),p=authPass.value;
+if(!e||p.length<6)return alert("Enter email and password (6+ characters)");
+try{await auth.signInWithEmailAndPassword(e,p);closeModal('profileModal')}
+catch(err){
+if(err.code==='auth/user-not-found'||err.code==='auth/invalid-credential'){
+try{await auth.createUserWithEmailAndPassword(e,p);closeModal('profileModal');alert("Account created ✅")}
+catch(e2){alert(e2.message)}
+}else alert(err.message);
+}}
+async function forgotPass(){
+if(!authEmail.value.trim())return alert("Enter your email first");
+try{await auth.sendPasswordResetEmail(authEmail.value.trim());alert("Reset link sent to your email ✅")}catch(e){alert(e.message)}
+}
+let confirmResult=null,recaptcha=null;
+async function sendCode(){
+let ph=authPhone.value.trim().replace(/\s/g,'');
+if(ph.startsWith('0'))ph='+233'+ph.slice(1);
+if(!ph.startsWith('+'))return alert("Enter valid number");
+try{
+if(!recaptcha)recaptcha=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'invisible'});
+confirmResult=await auth.signInWithPhoneNumber(ph,recaptcha);
+codeBox.classList.remove('hidden');alert("Code sent 📩");
+}catch(e){alert("SMS failed: "+e.message)}
+}
+async function verifyCode(){
+try{await confirmResult.confirm(authCode.value.trim());closeModal('profileModal')}catch(e){alert("Wrong code")}
+}
+async function loadCloudOrders(){if(!currentUser||!navigator.onLine)return;try{let snap=await db.collection('users').doc(currentUser.uid).collection('orders').orderBy('createdAt','desc').get();orders=snap.docs.map(d=>({id:d.id,...d.data()}));localStorage.setItem('aikin_orders',JSON.stringify(orders))}catch(e){console.log(e)}}
 async function saveCloudOrder(o){if(!currentUser)return;try{await db.collection('users').doc(currentUser.uid).collection('orders').add({...o,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){alert("Order paid but cloud save failed.")}}
 
 const PAYSTACK_KEY="pk_test_122939c113cdf1a66433ab978322f2406aa8ef94";
@@ -232,6 +280,13 @@ g.textContent=h<12?"☀️ Good Morning, Welcome!":h<17?"🌤️ Good Afternoon,
 g.style="margin:6px 0;padding:10px;border:1px solid #ff477b;border-radius:999px;color:#ff8fab;background:#1a050d;font-weight:700;text-align:center";
 document.querySelector(".topbar").after(g);
 
+function fmtDate(o){
+let d=null;
+if(o&&o.createdAt&&o.createdAt.toDate)d=o.createdAt.toDate();
+else if(o&&o.date)d=new Date(o.date);
+if(!d||isNaN(d))return (o&&o.date)||'';
+return d.toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+}
 function openModal(id){document.getElementById(id).style.display='flex'}
 function closeModal(id){document.getElementById(id).style.display='none'}
 function closeSheet(){document.getElementById('detailSheet').style.display='none'}
@@ -307,7 +362,7 @@ status=d.status||(d.success?"PROCESSING":"REJECTED");
 pado_order_id=d.pado_order_id||null;
 orderStatus.innerText=status==="DELIVERED"?"✅ DELIVERED":status==="REJECTED"?"❌ REJECTED - Contact support on WhatsApp":"⏳ PAID, PROCESSING";
 }catch(e){orderStatus.innerText="⏳ PAID, PROCESSING"}
-let o={date:new Date().toLocaleString(),name:pendingName,phone:pendingPhone,gb:selected.gb+" "+selected.network,price:selected.price,status:status,reference:r.reference,pado_order_id:pado_order_id};
+let o={date:new Date().toISOString(),name:pendingName,phone:pendingPhone,gb:selected.gb+" "+selected.network,price:selected.price,status:status,reference:r.reference,pado_order_id:pado_order_id};
 orders.unshift({id:Date.now(),...o});localStorage.setItem('aikin_orders',JSON.stringify(orders));
 await saveCloudOrder(o);
 fetch(SHEET_URL2,{method:'POST',mode:'no-cors',body:JSON.stringify({phone:pendingPhone,network:selected.network,bundle:selected.gb,amount:selected.price,ref:r.reference})}).catch(()=>{});
@@ -332,6 +387,8 @@ if(d.success){orders[i].status=d.status;localStorage.setItem('aikin_orders',JSON
 else alert(d.message||"Status check failed");
 }catch(e){alert("Status check failed")}
 }
+addEventListener('online',()=>{if(!document.getElementById('adminPage').classList.contains('hidden'))renderOrders()});
+addEventListener('offline',()=>{if(!document.getElementById('adminPage').classList.contains('hidden'))renderOrders()});
 function netOf(o){let s=String(o.gb||'');return s.includes('Telecel')?'Telecel':s.includes('AT')?'AT':'MTN'}
 function iconCls(n){return n==='MTN'?'miniMTN':n==='Telecel'?'miniTele':'miniAT'}
 function stInfo(o){let s=String(o.status||'PROCESSING').toUpperCase();
@@ -339,12 +396,19 @@ if(s.includes('DELIVER'))return{label:'DELIVERED',cls:'stDel',icon:'✅',title:'
 if(s.includes('REJECT')||s.includes('FAIL'))return{label:s,cls:'stBad',icon:'⚠️',title:'Order '+s.charAt(0)+s.slice(1).toLowerCase()};
 return{label:'PROCESSING',cls:'stProc',icon:'⏳',title:'Order Processing'}}
 async function renderOrders(){
-if(currentUser)await loadCloudOrders();
-orderSource.innerText=currentUser?"☁️ Synced to "+currentUser.email:"📱 Saved on this device only. Sign in to sync.";
+orderSource.innerText=currentUser?"☁️ Synced to "+(currentUser.email||currentUser.phoneNumber||''):"📱 Saved on this device only. Sign in to sync.";
 totalOrders.innerText=orders.length;
 totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);
 pendingOrders.innerText=orders.filter(o=>String(o.status).toUpperCase().includes("PROCESSING")).length;
-ordersList.innerHTML=orders.length?orders.map((o,i)=>{let n=netOf(o),st=stInfo(o);return `<div class="orderCard"><div class="orderTop"><div class="orderIcon ${iconCls(n)}">${n}</div><div><b>${o.gb||''} Data</b><div class="orderMeta">${o.phone||''}<br>Ordered ${o.date||''}</div></div><span class="stPill ${st.cls}">${st.label}</span></div><div class="divider"></div><div class="bottomRow"><b>GH₵${Number(o.price||0).toFixed(2)}</b><button class="detailsBtn" onclick="openDetail(${i})">Details ›</button></div></div>`}).join(''):'<div class="orderCard" style="text-align:center;color:#e0bdc8">No orders yet.<br>Buy a bundle and it will show here.</div>';
+if(!navigator.onLine){
+ordersList.innerHTML=`<div class="orderCard" style="text-align:center"><div style="font-size:40px">📡</div><b>No internet connection</b><p style="color:#e0bdc8;line-height:1.6;margin:8px 0">Please turn on your data or connect to Wi-Fi to see your orders.</p><button class="payRed" onclick="renderOrders()">↻ Tap to Refresh</button></div>`;
+return;
+}
+if(currentUser)await loadCloudOrders();
+totalOrders.innerText=orders.length;
+totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);
+pendingOrders.innerText=orders.filter(o=>String(o.status).toUpperCase().includes("PROCESSING")).length;
+ordersList.innerHTML=orders.length?orders.map((o,i)=>{let n=netOf(o),st=stInfo(o);return `<div class="orderCard"><div class="orderTop"><div class="orderIcon ${iconCls(n)}">${n}</div><div><b>${o.gb||''} Data</b><div class="orderMeta">${o.phone||''}<br>Ordered ${fmtDate(o)}</div></div><span class="stPill ${st.cls}">${st.label}</span></div><div class="divider"></div><div class="bottomRow"><b>GH₵${Number(o.price||0).toFixed(2)}</b><button class="detailsBtn" onclick="openDetail(${i})">Details ›</button></div></div>`}).join(''):'<div class="orderCard" style="text-align:center;color:#e0bdc8">No orders yet.<br>Buy a bundle and it will show here.</div>';
 }
 function openDetail(i){
 let o=orders[i];if(!o)return;
@@ -361,7 +425,7 @@ detailContent.innerHTML=`
 <a class="wa" style="margin-top:0" href="https://wa.me/233530806153" target="_blank">💬 Join / Chat on WhatsApp</a>
 <div class="secLab">PAYMENT DETAILS</div>
 <div class="dRow"><span>Order ID</span><b>${o.reference||o.pado_order_id||'-'}</b></div>
-<div class="dRow"><span>Date & Time</span><b>${o.date||'-'}</b></div>
+<div class="dRow"><span>Date & Time</span><b>${fmtDate(o)}</b></div>
 <div class="dRow"><span>Amount</span><b>GH₵${Number(o.price||0).toFixed(2)} <span class="paidTag">✓ Paid</span></b></div>
 <div class="secLab">PRODUCT DETAILS</div>
 <div class="dRow"><span>Product</span><b>${o.gb||'-'} Data</b></div>
