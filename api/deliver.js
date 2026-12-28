@@ -1,8 +1,8 @@
-async function notify(msg){
+async function notify(title,msg){
   try{
     await fetch('https://ntfy.sh/aikins-walet-7392',{
       method:'POST',
-      headers:{'Title':'Aikins Data Wallet','Priority':'high','Tags':'warning'},
+      headers:{'Title':title,'Priority':'high','Tags':'bell'},
       body:msg
     });
   }catch(e){}
@@ -26,7 +26,7 @@ async function checkWalletLow(BASE,headers){
       const j=await r.json().catch(()=>({}));
       if(r.ok&&j.success!==false){
         const bal=findBalance(j);
-        if(bal!==null&&bal<20)await notify(`⚠️ Pado wallet low: GH₵${bal}. Top up now!`);
+        if(bal!==null&&bal<20)await notify('Wallet Low',`⚠️ Pado wallet low: GH₵${bal}. Top up now!`);
         return;
       }
     }
@@ -55,6 +55,10 @@ export default async function handler(req,res){
     const net=(network||'MTN').toLowerCase();
     const netPath=net.includes('telecel')?'telecel':net.includes('at')||net.includes('airtel')?'at':'mtn';
     const ref=reference||`ADB-${Date.now()}`;
+    const webhookUrl=`https://${req.headers.host}/api/pado-webhook`;
+    const time=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Accra',hour:'numeric',minute:'2-digit'});
+    const label=`${bundle_name||bundle} ${(network||'MTN').toUpperCase()} → ${phone}`;
+    const price=amount?`\nGH₵${amount} • ${time}`:`\n${time}`;
     let pr,pj;
 
     if(netPath==='mtn'){
@@ -64,7 +68,7 @@ export default async function handler(req,res){
       if(!volume)return res.json({success:false,message:`Cannot find GB volume from ${bundle}`});
       pr=await fetch(`${BASE}/order`,{
         method:'POST',headers,
-        body:JSON.stringify({offer_slug:'mtn_express_data',volume,phone,reference:ref})
+        body:JSON.stringify({offer_slug:'mtn_express_data',volume,phone,reference:ref,webhookUrl})
       });
       pj=await pr.json().catch(()=>({}));
       console.log('PADO EXPRESS result:',pj);
@@ -82,7 +86,7 @@ export default async function handler(req,res){
       }
       pr=await fetch(`${BASE}/order`,{
         method:'POST',headers,
-        body:JSON.stringify({phone,plan_id,reference:ref})
+        body:JSON.stringify({phone,plan_id,reference:ref,webhookUrl})
       });
       pj=await pr.json().catch(()=>({}));
       console.log('PADO result:',pj);
@@ -91,14 +95,18 @@ export default async function handler(req,res){
     await checkWalletLow(BASE,headers);
 
     if(pj.success===false){
-      await notify(`❌ Order rejected: ${phone} ${bundle_name||bundle}. ${pj.message||''}`);
+      await notify('🛒 New Order',`${label}${price}\nStatus: ❌ REJECTED\n${pj.message||''}`);
       return res.json({success:false,message:pj.message||'PADO rejected',status:'REJECTED',pado:pj});
     }
 
     const d=pj.data||pj.order||pj;
     const raw=String(d.status||pj.status||'processing').toLowerCase();
     const status=raw.includes('deliver')||raw.includes('success')||raw.includes('complete')?'DELIVERED'
-      :raw.includes('reject')||raw.includes('fail')?'REJECTED':'PROCESSING';
+      :raw.includes('reject')?'REJECTED'
+      :raw.includes('fail')?'FAILED':'PROCESSING';
+    const icon=status==='DELIVERED'?'✅':status==='PROCESSING'?'⏳':'❌';
+
+    await notify('🛒 New Order',`${label}${price}\nStatus: ${icon} ${status}`);
 
     return res.json({
       success:true,message:status,status,
