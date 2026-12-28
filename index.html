@@ -111,7 +111,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <div class="wrap">
 <div class="topbar">
 <div class="logo"><div class="logo-icon">A</div><div><b>AIKINS DATA<br>BUNDLE</b><span>DATA WITHOUT LIMITS</span></div></div>
-<button class="pill" id="profileBtn" onclick="openModal('profileModal')"><img id="profileImg"><span id="profileText">👤 Profile</span></button>
+<button class="pill" id="profileBtn" onclick="openProfile()"><img id="profileImg"><span id="profileText">👤 Profile</span></button>
 <button class="pill" onclick="openModal('menuModal')">☰</button>
 </div>
 <div style="font-size:13px;margin:6px 0;color:#ffb3c6;text-align:center;font-weight:700">⚡ Fast Delivery • 💰 Affordable Prices</div>
@@ -134,7 +134,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <div id="paymentPage" class="hidden"><div class="boxDark"><h2>💳 Payment</h2><p id="payDetails" style="line-height:1.7"></p><button class="payRed" onclick="payWithPaystack()">Pay With MoMo / Card</button><button class="backBtn" onclick="showPage('order')">⬅ Back</button></div></div>
 
 <div id="orderBox"><div id="orderStatus" style="font-weight:900"></div></div>
-<div id="adminPage" class="hidden"><h2 class="secTitle">My <em>Orders</em></h2><p id="orderSource" style="color:#ffb3c1;font-size:13px;margin:0 4px"></p><div class="stat"><div><b id="totalOrders">0</b>Orders</div><div><b id="totalSales">GH₵0</b>Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><div id="ordersList"></div><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div>
+<div id="adminPage" class="hidden"><h2 class="secTitle">My <em>Orders</em></h2><p id="orderSource" style="color:#ffb3c1;font-size:13px;margin:0 4px"></p><div class="stat" id="orderStats"><div><b id="totalOrders">0</b>Orders</div><div><b id="totalSales">GH₵0</b>Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><div id="ordersList"></div><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div>
 <div class="footer">Built by Aikins Darkwah — Kumasi<br>© 2026 Aikins Data Bundle</div>
 </div>
 
@@ -142,7 +142,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <button id="navHome" class="active" onclick="showPage('home')"><span class="nav-icon">⌂</span><span>Home</span></button>
 <button id="navBundles" onclick="openAllBundles()"><span class="nav-icon">▥</span><span>Bundles</span></button>
 <button id="navOrders" onclick="showPage('admin')"><span class="nav-icon">▤</span><span>My Orders</span></button>
-<button id="navProfile" onclick="openModal('profileModal')"><span class="nav-icon">♙</span><span>Profile</span></button>
+<button id="navProfile" onclick="openProfile()"><span class="nav-icon">♙</span><span>Profile</span></button>
 </nav>
 
 <div class="modal" id="successModal"><div class="modalBox" style="text-align:center">
@@ -156,7 +156,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <div class="sheet" id="detailSheet" onclick="if(event.target===this)closeSheet()"><div class="sheetBox"><div class="grab"></div><div id="detailContent"></div></div></div>
 
 <div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')"><div class="modalBox" style="text-align:center">
-<h2>👤 Profile</h2><img class="profilePic" id="bigProfileImg"><p id="profileInfo">Sign up with Google so your orders follow you on any phone.</p>
+<h2 id="profileTitle">👤 Profile</h2><img class="profilePic" id="bigProfileImg"><p id="profileInfo"></p>
 <button class="googleBtn" id="googleBtn" onclick="googleSignIn()">G &nbsp; Sign up / Sign in with Google</button>
 <button class="menuBtn" id="myOrdersBtn" style="display:none" onclick="closeModal('profileModal');showPage('admin')">📦 See Your Orders</button>
 <button class="closeBtn" id="signOutBtn" style="display:none" onclick="googleSignOut()">Sign Out</button>
@@ -176,7 +176,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('MTN')">🟡 MTN</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('Telecel')">🔴 Telecel</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('AT')">🔵 AT</button>
-<button class="menuBtn" onclick="closeModal('menuModal');openModal('profileModal')">👤 Profile / Google Sign In</button>
+<button class="menuBtn" onclick="closeModal('menuModal');openProfile()">👤 Profile / Google Sign In</button>
 <button class="menuBtn" onclick="closeModal('menuModal');showPage('admin')">📦 See Your Orders</button>
 <a class="menuBtn" href="https://wa.me/233530806153" target="_blank">💬 WhatsApp</a>
 <button class="closeBtn" onclick="closeModal('menuModal')">Close ✕</button></div></div>
@@ -201,11 +201,23 @@ measurementId:"G-FTF792P1VQ"
 });
 const auth=firebase.auth(),db=firebase.firestore();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
-let currentUser=null,signingIn=false;
+let currentUser=null,signingIn=false,afterLogin=null;
+const PROFILE_MSG="Sign in with your Google account to place an order and to see your order history.<br><br>Your orders are saved safely to your account, so even if you change your phone, sign in with the same Google account and all your order details will be here waiting for you.";
+function openProfile(){
+if(!currentUser){profileTitle.innerText="👤 Profile";profileInfo.innerHTML=PROFILE_MSG}
+openModal('profileModal');
+}
+function requireSignIn(title,msg,action){
+afterLogin=action||null;
+profileTitle.innerText=title;
+profileInfo.innerHTML=msg;
+openModal('profileModal');
+}
 function updateAuthUI(user){
 currentUser=user;
 const nameInput=document.getElementById('name');
 if(user){
+profileTitle.innerText="👤 Profile";
 profileText.innerText=user.displayName?user.displayName.split(' ')[0]:"Profile";
 if(user.photoURL){profileImg.src=user.photoURL;profileImg.style.display='block';bigProfileImg.src=user.photoURL;bigProfileImg.style.display='block'}
 profileInfo.innerHTML=`<b>${user.displayName||''}</b><br>${user.email||''}<br>Orders will sync to this account.`;
@@ -213,28 +225,58 @@ googleBtn.style.display='none';signOutBtn.style.display='block';myOrdersBtn.styl
 if(user.displayName&&nameInput&&!nameInput.value)nameInput.value=user.displayName;
 }else{
 profileText.innerText="👤 Profile";profileImg.style.display='none';bigProfileImg.style.display='none';
-profileInfo.innerText="Sign up with Google so your orders follow you on any phone.";
+profileInfo.innerHTML=PROFILE_MSG;
 googleBtn.style.display='block';googleBtn.disabled=false;googleBtn.innerHTML="G &nbsp; Sign up / Sign in with Google";
 signOutBtn.style.display='none';myOrdersBtn.style.display='none';
 }}
-auth.onAuthStateChanged(async user=>{updateAuthUI(user);if(user)await loadCloudOrders()});
+async function finishLogin(user){
+updateAuthUI(user);
+closeModal('profileModal');
+await loadCloudOrders();
+let saved=sessionStorage.getItem('pendingPayment');
+if(saved){
+sessionStorage.removeItem('pendingPayment');
+try{
+let p=JSON.parse(saved);
+selected=p.selected;pendingPhone=p.phone;pendingName=p.name;
+document.getElementById('phone').value=pendingPhone;
+document.getElementById('name').value=pendingName;
+await continueToPayment();
+return;
+}catch(e){}
+}
+if(afterLogin){let fn=afterLogin;afterLogin=null;fn()}
+else if(!document.getElementById('adminPage').classList.contains('hidden'))renderOrders();
+}
+auth.onAuthStateChanged(async user=>{
+updateAuthUI(user);
+if(user&&(afterLogin||sessionStorage.getItem('pendingPayment')))await finishLogin(user);
+else if(user)await loadCloudOrders();
+});
+auth.getRedirectResult().then(async r=>{if(r&&r.user)await finishLogin(r.user)}).catch(e=>console.log(e));
 async function googleSignIn(){
 if(signingIn||currentUser)return;
 signingIn=true;
 googleBtn.disabled=true;googleBtn.innerText="⏳ Signing in...";
-try{
 let provider=new firebase.auth.GoogleAuthProvider();
 provider.setCustomParameters({prompt:'select_account'});
+try{
 let result=await auth.signInWithPopup(provider);
-updateAuthUI(result.user);
-closeModal('profileModal');
-await loadCloudOrders();
+signingIn=false;
+await finishLogin(result.user);
 }catch(e){
-if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')alert("Google sign-in failed: "+e.message);
+signingIn=false;
+if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'){
+updateAuthUI(auth.currentUser);return;
+}
+try{
+googleBtn.innerText="⏳ Opening Google...";
+await auth.signInWithRedirect(provider);
+}catch(e2){
+alert("Google sign-in failed: "+e2.message);
 updateAuthUI(auth.currentUser);
 }
-signingIn=false;
-}
+}}
 async function googleSignOut(){await auth.signOut();updateAuthUI(null);alert("Signed out")}
 async function loadCloudOrders(){if(!currentUser||!navigator.onLine)return;try{let snap=await db.collection('users').doc(currentUser.uid).collection('orders').orderBy('createdAt','desc').get();orders=snap.docs.map(d=>({id:d.id,...d.data()}));localStorage.setItem('aikin_orders',JSON.stringify(orders))}catch(e){console.log(e)}}
 async function saveCloudOrder(o){if(!currentUser)return;try{await db.collection('users').doc(currentUser.uid).collection('orders').add({...o,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){alert("Order paid but cloud save failed.")}}
@@ -296,6 +338,14 @@ const raw=phoneInput.value.trim();
 if(raw.replace(/\D/g,'').length<10)return alert("Enter valid number");
 if(!nameInput.value.trim())return alert("Enter name");
 pendingPhone=raw;pendingName=nameInput.value.trim();
+if(!currentUser){
+sessionStorage.setItem('pendingPayment',JSON.stringify({selected:selected,phone:pendingPhone,name:pendingName}));
+requireSignIn("🔐 Sign In First","Please sign in with your Google account first to buy this bundle and proceed to payment.<br><br>After signing in, we will bring you straight back here to complete your order.",null);
+return;
+}
+await continueToPayment();
+}
+async function continueToPayment(){
 recipientInfo.innerText="Checking recipient...";
 try{
 let d=await(await fetch("/api/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pendingPhone,network:selected.network})})).json();
@@ -366,7 +416,14 @@ if(s.includes('DELIVER'))return{label:'DELIVERED',cls:'stDel',icon:'✅',title:'
 if(s.includes('REJECT')||s.includes('FAIL'))return{label:s,cls:'stBad',icon:'⚠️',title:'Order '+s.charAt(0)+s.slice(1).toLowerCase()};
 return{label:'PROCESSING',cls:'stProc',icon:'⏳',title:'Order Processing'}}
 async function renderOrders(){
-orderSource.innerText=currentUser?"☁️ Synced to "+currentUser.email:"📱 Saved on this device only. Sign in to sync.";
+if(!currentUser){
+orderSource.innerText="";
+orderStats.style.display='none';
+ordersList.innerHTML=`<div class="orderCard" style="text-align:center;padding:28px 20px"><div style="font-size:44px">🔐</div><h3 style="margin:10px 0">Sign in to see your order history</h3><p style="color:#e0bdc8;line-height:1.7">Your orders are saved to your Google account. Sign in with the same account you used to buy, and all your orders will show here.</p><button class="googleBtn" onclick="requireSignIn('🔐 Sign In First','Please sign in with your Google account to see your order history.',function(){showPage('admin')})">G &nbsp; Sign in with Google</button></div>`;
+return;
+}
+orderStats.style.display='grid';
+orderSource.innerText="☁️ Synced to "+currentUser.email;
 totalOrders.innerText=orders.length;
 totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);
 pendingOrders.innerText=orders.filter(o=>String(o.status).toUpperCase().includes("PROCESSING")).length;
@@ -374,7 +431,7 @@ if(!navigator.onLine){
 ordersList.innerHTML=`<div class="orderCard" style="text-align:center"><div style="font-size:40px">📡</div><b>No internet connection</b><p style="color:#e0bdc8;line-height:1.6;margin:8px 0">Please turn on your data or connect to Wi-Fi to see your orders.</p><button class="payRed" onclick="renderOrders()">↻ Tap to Refresh</button></div>`;
 return;
 }
-if(currentUser)await loadCloudOrders();
+await loadCloudOrders();
 totalOrders.innerText=orders.length;
 totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);
 pendingOrders.innerText=orders.filter(o=>String(o.status).toUpperCase().includes("PROCESSING")).length;
