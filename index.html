@@ -31,8 +31,15 @@ body{background:#050002;background-image:radial-gradient(ellipse at top,#650018,
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .hero h1{font-size:48px;line-height:.95;margin:10px 0 8px}.hero h1 i{color:#ff1e56;font-style:normal}.hero h1 em{color:#ff4d6d;font-style:italic;font-weight:400}
 .hero p{color:#e0bdc8;line-height:1.5}
-.howBtn{display:flex;align-items:center;width:100%;background:rgba(35,0,12,.85);border:1px solid #ff477b;border-radius:35px;padding:7px 7px 7px 15px;margin:10px 0;color:#eee;cursor:pointer}
-.howBtn b{margin-left:auto;background:linear-gradient(90deg,#ff174f,#ff477b);padding:12px 16px;border-radius:25px;font-size:12px}
+.howBtn{display:flex;align-items:center;width:100%;background:rgba(35,0,12,.85);border:1px solid #ff477b;border-radius:35px;padding:7px 7px 7px 15px;margin:18px 0 10px;color:#eee;position:relative;overflow:visible}
+.howBtn .howText{flex:1;text-align:center;background:none;border:0;color:#eee;font-size:15px;line-height:1.35;cursor:pointer}
+.howBtn .howGo{margin-left:auto;background:linear-gradient(90deg,#ff174f,#ff477b);border:0;padding:12px 16px;border-radius:25px;font-size:12px;font-weight:900;cursor:pointer}
+.magWrap{position:absolute;top:-16px;right:28px;width:76px;height:20px;background:none;border:0;cursor:pointer;z-index:6}
+.magWrap .mag{position:absolute;right:0;bottom:0;width:42px;height:17px;border:3px solid #ff477b;border-radius:50%;background:radial-gradient(ellipse at 35% 35%,rgba(255,121,155,.75),#2b000f 58%,#050002);box-shadow:0 3px 0 #57001c,0 0 12px rgba(255,23,79,.9)}
+.magWrap .mag:after{content:"";position:absolute;left:-34px;top:5px;width:34px;height:6px;border-radius:6px;background:linear-gradient(90deg,#050002,#57001c,#ff174f);box-shadow:0 2px 0 #000,0 0 8px rgba(255,23,79,.8)}
+.bubble{position:absolute;left:55px;bottom:22px;transform:translateX(-50%);white-space:nowrap;background:rgba(85,0,25,.94);border:1px solid #ff799b;color:#fff;font-size:11px;font-weight:900;padding:6px 10px;border-radius:20px;box-shadow:0 0 14px rgba(255,23,79,.65);pointer-events:none;z-index:7;animation:floatBubble 3s ease-out forwards}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:rgba(85,0,25,.94);border-right:1px solid #ff799b;border-bottom:1px solid #ff799b;transform:translateX(-50%) rotate(45deg)}
+@keyframes floatBubble{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}18%{opacity:1;transform:translate(-50%,0) scale(1.08)}30%{transform:translate(-50%,-6px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-42px) scale(1.05)}}
 .nav{display:flex;gap:10px;margin:10px 0}button{cursor:pointer;color:#fff}
 .nav button{flex:1;background:rgba(35,0,12,.9);border:1px solid #ff477b;padding:14px;border-radius:18px;font-weight:bold}
 .nav button.active{background:linear-gradient(135deg,#ff174f,#d90042)}
@@ -118,7 +125,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 
 <div id="homePage">
 <div class="hero"><div class="heroTop"><span class="badge2">● MTN • Telecel • AT • Ghana</span><div class="scrollMore"><button class="scrollBox" onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="97" height="97" rx="10" pathLength="100" vector-effect="non-scaling-stroke"/></svg>Scroll down for more</button><br>or<br><button class="tapBtn" onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})">↓ Tap here</button></div></div><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out.</p>
-<button class="howBtn" onclick="openModal('howModal')">How to buy in 40 seconds <b>▶ HOW TO BUY</b></button></div>
+<div class="howBtn"><button class="magWrap" id="magWrap" onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})" aria-label="See prices"><span class="mag"></span></button><button class="howText" onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})">Scroll down for<br>more</button><button class="howGo" onclick="openModal('howModal')">▶ HOW TO BUY</button></div></div>
 <div class="nav"><button class="active" onclick="showPage('home')">🛒 Shop</button><button onclick="showPage('admin')">📦 My Orders</button></div>
 <h2 class="secTitle">Bundle <em>highlights</em></h2><p class="secSub">Open a network to see bundles.</p>
 <div class="netCard" id="mtnCard"><div class="netTop"><div class="netLogo mtnLogo">MTN</div><b>MTN</b></div><div class="innerBox"><b>Our store is open ✓</b><p>MTN Express ordering is open.</p></div><button class="explore" onclick="openNetwork('MTN')">Explore MTN →</button></div>
@@ -291,6 +298,22 @@ let h=new Date().getHours(),g=document.createElement("div");
 g.textContent=h<12?"☀️ Good Morning, Welcome!":h<17?"🌤️ Good Afternoon, Welcome!":"🌙 Good Evening, Welcome!";
 g.style="margin:6px 0;padding:10px;border:1px solid #ff477b;border-radius:999px;color:#ff8fab;background:#1a050d;font-weight:700;text-align:center";
 document.querySelector(".topbar").after(g);
+
+const bubbleSeq=["1GB • GH₵5","2GB • GH₵10","Very Fast ⚡","Fast Delivery 🚀","5GB • GH₵25","8GB • GH₵40","Very Fast ⚡","Best Prices 💰","10GB • GH₵50","1GB • GH₵5","Very Fast ⚡","Order Now 🛒","2GB • GH₵10","5GB • GH₵25","Very Fast ⚡","Data Without Limits 📶","8GB • GH₵40","10GB • GH₵50","Very Fast ⚡","Fast Delivery 🚀"];
+let bubbleIndex=0;
+function blowBubble(){
+const wrap=document.getElementById('magWrap');
+if(!wrap||document.getElementById('homePage').classList.contains('hidden'))return;
+wrap.querySelectorAll('.bubble').forEach(b=>b.remove());
+let b=document.createElement('span');
+b.className='bubble';
+b.textContent=bubbleSeq[bubbleIndex%bubbleSeq.length];
+bubbleIndex++;
+wrap.appendChild(b);
+setTimeout(()=>b.remove(),3000);
+}
+blowBubble();
+setInterval(blowBubble,3400);
 
 function fmtDate(o){
 let d=null;
