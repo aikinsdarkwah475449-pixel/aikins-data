@@ -23,7 +23,11 @@ body{background:#050002;background-image:radial-gradient(ellipse at top,#650018,
 .hero{padding:8px 4px 4px}.badge2{display:inline-block;border:1px solid #ff477b;color:#ffb3c1;padding:7px 13px;border-radius:20px;font-size:12px}
 .heroTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .scrollMore{text-align:center;color:#ffb3c1;font-size:11px;line-height:1.5}
-.scrollMore button{margin-top:3px;background:linear-gradient(90deg,#ff174f,#ff477b);border:1px solid #ff9ab5;padding:7px 12px;border-radius:20px;font-weight:900;font-size:12px;animation:bounce 1.4s infinite}
+.ringWrap{position:relative;display:inline-block;margin-top:8px;padding:5px}
+.ringWrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ringWrap ellipse{fill:none;stroke:#ff174f;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;filter:drop-shadow(0 0 6px #ff174f);animation:ringDraw 2.2s ease-in-out infinite}
+@keyframes ringDraw{0%{stroke-dashoffset:320;opacity:0}25%{opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.scrollMore button{background:linear-gradient(90deg,#ff174f,#ff477b);border:1px solid #ff9ab5;padding:7px 12px;border-radius:20px;font-weight:900;font-size:12px;animation:bounce 1.4s infinite;position:relative}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .hero h1{font-size:48px;line-height:.95;margin:10px 0 8px}.hero h1 i{color:#ff1e56;font-style:normal}.hero h1 em{color:#ff4d6d;font-style:italic;font-weight:400}
 .hero p{color:#e0bdc8;line-height:1.5}
@@ -49,13 +53,12 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 .backBtn{width:100%;padding:14px;background:rgba(35,0,12,.9);border:1px solid #ff477b;border-radius:30px;margin-top:12px}
 .wa{display:block;text-align:center;background:#25D366;color:#fff;padding:15px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:12px}
 .hidden{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #ff477b55;padding:9px;text-align:left}th{background:#850021}
 .stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}.stat div{padding:12px;border-radius:14px;text-align:center;border:1px solid #ff477b}.stat b{color:#ff7098;display:block}
 .footer{text-align:center;color:#ffb3c6;font-size:12px;margin:25px 0;line-height:1.8}
 .steps p{color:#e0bdc8;line-height:1.9;margin-top:8px}
 #orderBox{display:none;background:#20000b;padding:18px;border:1px solid #ff477b;border-radius:22px;margin:15px 0}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:10000;padding:18px;align-items:center;justify-content:center}
-.modalBox{width:100%;max-width:420px;max-height:88vh;overflow:auto;background:linear-gradient(145deg,#3d0013,#120006);border:1px solid #ff477b;border-radius:26px;padding:22px}
+.modalBox{width:100%;max-width:420px;max-height:88vh;overflow:auto;background:linear-gradient(145deg,rgba(85,0,25,.92),rgba(15,0,8,.97));border:1px solid #ff477b;border-radius:26px;padding:22px;backdrop-filter:blur(14px)}
 .modalBox p{color:#e0bdc8;line-height:1.7;font-size:14px}
 .stepRow{display:flex;gap:12px;margin:16px 0}.stepNum{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff174f,#ff799b);display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
 .menuBtn{display:block;width:100%;text-align:left;padding:16px;margin:10px 0;border:1px solid #ff477b;border-radius:18px;background:rgba(35,0,12,.9);font-weight:700;text-decoration:none;color:#fff}
@@ -78,6 +81,29 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 .bottom-nav .nav-icon{font-size:21px;line-height:1.1}
 .bottom-nav button.active{color:#ff477b;text-shadow:0 0 12px rgba(255,23,79,.7)}
 .refreshBtn{background:#ff174f;border:1px solid #ff799b;padding:7px 10px;border-radius:20px;font-weight:900;font-size:11px;margin-top:5px}
+.orderCard{background:linear-gradient(145deg,rgba(85,0,25,.72),rgba(15,0,8,.9));border:1px solid #ff477b;border-radius:20px;padding:16px;margin-bottom:12px;backdrop-filter:blur(12px)}
+.orderTop{display:flex;gap:12px;align-items:flex-start}
+.orderIcon{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
+.stPill{margin-left:auto;padding:6px 11px;border-radius:20px;font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.stProc{background:rgba(255,23,79,.18);color:#ff8fab;border:1px solid #ff477b}
+.stDel{background:rgba(37,211,102,.15);color:#5eeaa0;border:1px solid #25D366}
+.stBad{background:rgba(255,0,0,.15);color:#ff8a8a;border:1px solid #ff4444}
+.orderMeta{color:#d0b1bc;font-size:13px;line-height:1.6;margin-top:3px}
+.detailsBtn{background:none;border:0;color:#ff7098;font-weight:900;font-size:14px}
+.sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:10001;align-items:flex-end;justify-content:center}
+.sheetBox{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:linear-gradient(160deg,rgba(85,0,25,.94),rgba(12,0,6,.98));border:1px solid #ff477b;border-bottom:0;border-radius:28px 28px 0 0;padding:14px 20px 26px;backdrop-filter:blur(16px);animation:up .3s ease}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:5px;background:#ff477b;margin:0 auto 16px}
+.bigIcon{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:32px;background:rgba(255,23,79,.15);border:1px solid #ff477b;box-shadow:0 0 22px rgba(255,23,79,.45)}
+.meanBox{background:rgba(20,0,9,.75);border:1px solid #ff477b66;border-radius:18px;padding:15px;margin:16px 0;color:#e0bdc8;line-height:1.65;font-size:14px}
+.meanBox b{color:#fff}
+.dRow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #ff477b33;font-size:14px}
+.dRow span{color:#d0b1bc}.dRow b{text-align:right;word-break:break-all}
+.secLab{font-size:11px;letter-spacing:2px;color:#ffb3c6;margin:20px 0 4px;font-weight:900}
+.paidTag{color:#5eeaa0;font-size:11px}
+.copyBtn{flex:1;padding:14px;border-radius:30px;border:1px solid #ff477b;background:rgba(35,0,12,.9);font-weight:900}
+.successIcon{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#ff174f,#ff799b);box-shadow:0 0 28px #ff174f;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.5)}to{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -91,7 +117,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <div style="font-size:13px;margin:6px 0;color:#ffb3c6;text-align:center;font-weight:700">⚡ Fast Delivery • 💰 Affordable Prices</div>
 
 <div id="homePage">
-<div class="hero"><div class="heroTop"><span class="badge2">● MTN • Telecel • AT • Ghana</span><div class="scrollMore">Scroll down for more<br>or<br><button onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})">↓ Tap here</button></div></div><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out.</p>
+<div class="hero"><div class="heroTop"><span class="badge2">● MTN • Telecel • AT • Ghana</span><div class="scrollMore">Scroll down for more<br>or<br><span class="ringWrap"><svg viewBox="0 0 120 44" preserveAspectRatio="none"><ellipse cx="60" cy="22" rx="57" ry="19"/></svg><button onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})">↓ Tap here</button></span></div></div><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out.</p>
 <button class="howBtn" onclick="openModal('howModal')">How to buy in 40 seconds <b>▶ HOW TO BUY</b></button></div>
 <div class="nav"><button class="active" onclick="showPage('home')">🛒 Shop</button><button onclick="showPage('admin')">📦 My Orders</button></div>
 <h2 class="secTitle">Bundle <em>highlights</em></h2><p class="secSub">Open a network to see bundles.</p>
@@ -108,7 +134,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <div id="paymentPage" class="hidden"><div class="boxDark"><h2>💳 Payment</h2><p id="payDetails" style="line-height:1.7"></p><button class="payRed" onclick="payWithPaystack()">Pay With MoMo / Card</button><button class="backBtn" onclick="showPage('order')">⬅ Back</button></div></div>
 
 <div id="orderBox"><div id="orderStatus" style="font-weight:900"></div></div>
-<div id="adminPage" class="hidden"><div class="boxDark"><h2>📦 See Your Orders</h2><p id="orderSource" style="color:#ffb3c1;font-size:13px"></p><div class="stat"><div><b id="totalOrders">0</b>Orders</div><div><b id="totalSales">GH₵0</b>Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><div style="color:#ff8fa3;font-size:13px;margin:8px 0;text-align:right">👉 Scroll right to see Status</div><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Phone</th><th>Bundle</th><th>Price</th><th>Status</th></tr></thead><tbody id="ordersTable"></tbody></table></div><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div></div>
+<div id="adminPage" class="hidden"><h2 class="secTitle">My <em>Orders</em></h2><p id="orderSource" style="color:#ffb3c1;font-size:13px;margin:0 4px"></p><div class="stat"><div><b id="totalOrders">0</b>Orders</div><div><b id="totalSales">GH₵0</b>Sales</div><div><b id="pendingOrders">0</b>Pending</div></div><div id="ordersList"></div><button class="backBtn" onclick="showPage('home')">Back To Shop</button></div>
 <div class="footer">Built by Aikins Darkwah — Kumasi<br>© 2026 Aikins Data Bundle</div>
 </div>
 
@@ -118,6 +144,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <button id="navOrders" onclick="showPage('admin')"><span class="nav-icon">▤</span><span>My Orders</span></button>
 <button id="navProfile" onclick="openModal('profileModal')"><span class="nav-icon">♙</span><span>Profile</span></button>
 </nav>
+
+<div class="modal" id="successModal"><div class="modalBox" style="text-align:center">
+<div class="successIcon" id="successIcon">🚀</div>
+<h2 id="successTitle">Your data is on the way!</h2>
+<p id="successText" style="margin-top:10px"></p>
+<button class="payRed" style="margin-top:18px" onclick="closeModal('successModal');showPage('admin')">📦 Check My Orders</button>
+<button class="closeBtn" onclick="closeModal('successModal')">OK</button>
+</div></div>
+
+<div class="sheet" id="detailSheet" onclick="if(event.target===this)closeSheet()"><div class="sheetBox"><div class="grab"></div><div id="detailContent"></div></div></div>
 
 <div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')"><div class="modalBox" style="text-align:center">
 <h2>👤 Profile</h2><img class="profilePic" id="bigProfileImg"><p id="profileInfo">Sign in with Google so your orders follow you on any device.</p>
@@ -198,6 +234,7 @@ document.querySelector(".topbar").after(g);
 
 function openModal(id){document.getElementById(id).style.display='flex'}
 function closeModal(id){document.getElementById(id).style.display='none'}
+function closeSheet(){document.getElementById('detailSheet').style.display='none'}
 function showPage(p){
 ['homePage','bundlesPage','orderPage','paymentPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
 let m={home:'homePage',bundles:'bundlesPage',order:'orderPage',payment:'paymentPage',admin:'adminPage',adminLogin:'adminPage'};
@@ -274,17 +311,71 @@ let o={date:new Date().toLocaleString(),name:pendingName,phone:pendingPhone,gb:s
 orders.unshift({id:Date.now(),...o});localStorage.setItem('aikin_orders',JSON.stringify(orders));
 await saveCloudOrder(o);
 fetch(SHEET_URL2,{method:'POST',mode:'no-cors',body:JSON.stringify({phone:pendingPhone,network:selected.network,bundle:selected.gb,amount:selected.price,ref:r.reference})}).catch(()=>{});
+if(status==="DELIVERED"){
+successIcon.innerText="✅";successTitle.innerText="Data delivered!";
+successText.innerHTML=`Your <b>${selected.gb} ${selected.network}</b> has been delivered to <b>${pendingPhone}</b>. Enjoy! 🎉`;
+}else if(status==="REJECTED"||status==="FAILED"){
+successIcon.innerText="⚠️";successTitle.innerText="Order needs attention";
+successText.innerHTML=`Payment received, but delivery could not go through yet. Please contact us on WhatsApp with your number <b>${pendingPhone}</b> and we will sort it out.`;
+}else{
+successIcon.innerText="🚀";successTitle.innerText="Your data is on the way!";
+successText.innerHTML=`Payment successful ✅<br>Your <b>${selected.gb} ${selected.network}</b> is being delivered to <b>${pendingPhone}</b>.<br><br>Please wait a few minutes. You can follow the delivery in <b>My Orders</b>.`;
+}
+openModal('successModal');
 }
 async function refreshStatus(i){
 let o=orders[i];
 if(!o||!o.pado_order_id)return alert("No order ID for this old order");
 try{
 let d=await(await fetch("/api/status?id="+encodeURIComponent(o.pado_order_id))).json();
-if(d.success){orders[i].status=d.status;localStorage.setItem('aikin_orders',JSON.stringify(orders));renderOrders()}
+if(d.success){orders[i].status=d.status;localStorage.setItem('aikin_orders',JSON.stringify(orders));renderOrders();openDetail(i)}
 else alert(d.message||"Status check failed");
 }catch(e){alert("Status check failed")}
 }
-async function renderOrders(){if(currentUser)await loadCloudOrders();orderSource.innerText=currentUser?"☁️ Synced to "+currentUser.email:"📱 Saved on this device only. Sign in to sync.";totalOrders.innerText=orders.length;totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);pendingOrders.innerText=orders.filter(o=>String(o.status).includes("PROCESSING")).length;ordersTable.innerHTML=orders.map((o,i)=>{let st=String(o.status||'').toUpperCase();let showRefresh=st.includes('FAILED')||st.includes('REJECTED');return `<tr><td>${o.date||''}</td><td>${o.phone||''}</td><td>${o.gb||''}</td><td>GH₵${o.price||''}</td><td>${o.status||''}${showRefresh?`<br><button class="refreshBtn" onclick="refreshStatus(${i})">↻ Refresh</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="5">No orders yet</td></tr>'}
+function netOf(o){let s=String(o.gb||'');return s.includes('Telecel')?'Telecel':s.includes('AT')?'AT':'MTN'}
+function iconCls(n){return n==='MTN'?'miniMTN':n==='Telecel'?'miniTele':'miniAT'}
+function stInfo(o){let s=String(o.status||'PROCESSING').toUpperCase();
+if(s.includes('DELIVER'))return{label:'DELIVERED',cls:'stDel',icon:'✅',title:'Order Delivered'};
+if(s.includes('REJECT')||s.includes('FAIL'))return{label:s,cls:'stBad',icon:'⚠️',title:'Order '+s.charAt(0)+s.slice(1).toLowerCase()};
+return{label:'PROCESSING',cls:'stProc',icon:'⏳',title:'Order Processing'}}
+async function renderOrders(){
+if(currentUser)await loadCloudOrders();
+orderSource.innerText=currentUser?"☁️ Synced to "+currentUser.email:"📱 Saved on this device only. Sign in to sync.";
+totalOrders.innerText=orders.length;
+totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);
+pendingOrders.innerText=orders.filter(o=>String(o.status).toUpperCase().includes("PROCESSING")).length;
+ordersList.innerHTML=orders.length?orders.map((o,i)=>{let n=netOf(o),st=stInfo(o);return `<div class="orderCard"><div class="orderTop"><div class="orderIcon ${iconCls(n)}">${n}</div><div><b>${o.gb||''} Data</b><div class="orderMeta">${o.phone||''}<br>Ordered ${o.date||''}</div></div><span class="stPill ${st.cls}">${st.label}</span></div><div class="divider"></div><div class="bottomRow"><b>GH₵${Number(o.price||0).toFixed(2)}</b><button class="detailsBtn" onclick="openDetail(${i})">Details ›</button></div></div>`}).join(''):'<div class="orderCard" style="text-align:center;color:#e0bdc8">No orders yet.<br>Buy a bundle and it will show here.</div>';
+}
+function openDetail(i){
+let o=orders[i];if(!o)return;
+let n=netOf(o),st=stInfo(o);
+let meaning=st.label==='DELIVERED'?'Your data has been delivered successfully. Check your balance to confirm.'
+:st.cls==='stBad'?'This order could not be delivered. Please contact support on WhatsApp and we will help you.'
+:'Your payment is confirmed and your data is being delivered. This usually takes a few minutes. Please wait, no need to buy again.';
+let waMsg=encodeURIComponent(`Hello Aikins Data Bundle, my order is delayed. Bundle: ${o.gb}, Number: ${o.phone}, Reference: ${o.reference||''}`);
+detailContent.innerHTML=`
+<div class="bigIcon">${st.icon}</div>
+<h2 style="text-align:center">${st.title}</h2>
+<p style="text-align:center;color:#d0b1bc;margin-top:5px">${o.gb||''} Data • ${o.phone||''}</p>
+<div class="meanBox"><b>What does this status mean?</b><br>${meaning}</div>
+<a class="wa" style="margin-top:0" href="https://wa.me/233530806153" target="_blank">💬 Join / Chat on WhatsApp</a>
+<div class="secLab">PAYMENT DETAILS</div>
+<div class="dRow"><span>Order ID</span><b>${o.reference||o.pado_order_id||'-'}</b></div>
+<div class="dRow"><span>Date & Time</span><b>${o.date||'-'}</b></div>
+<div class="dRow"><span>Amount</span><b>GH₵${Number(o.price||0).toFixed(2)} <span class="paidTag">✓ Paid</span></b></div>
+<div class="secLab">PRODUCT DETAILS</div>
+<div class="dRow"><span>Product</span><b>${o.gb||'-'} Data</b></div>
+<div class="dRow"><span>Network</span><b>${n}</b></div>
+<div class="dRow"><span>Recipient</span><b>${o.phone||'-'}</b></div>
+<div class="dRow"><span>Order Status</span><b>${st.label}</b></div>
+${st.label==='PROCESSING'?`<div class="meanBox" style="text-align:center"><b>Delivery taking longer than 1 hour?</b><br>Report it and we will check for you.<a class="wa" href="https://wa.me/233530806153?text=${waMsg}" target="_blank">Report Delay</a></div>`:''}
+<div style="display:flex;gap:10px;margin-top:16px">
+<button class="copyBtn" onclick="navigator.clipboard&&navigator.clipboard.writeText('${o.reference||''}');this.innerText='✓ Copied'">⧉ Copy Order ID</button>
+${o.pado_order_id?`<button class="copyBtn" onclick="refreshStatus(${i})">↻ Refresh Status</button>`:''}
+</div>
+<button class="closeBtn" onclick="closeSheet()">Close ✕</button>`;
+document.getElementById('detailSheet').style.display='flex';
+}
 
 function toggleAI(){const c=document.getElementById('ai-chat');c.style.display=getComputedStyle(c).display==='none'?'block':'none';if(c.style.display==='block')setTimeout(()=>document.getElementById('ai-input').focus(),100)}
 function addAIMessage(text,who='bot'){const box=document.getElementById('ai-messages');const item=document.createElement('div');item.className='ai-msg '+who;item.textContent=text;box.appendChild(item);box.scrollTop=box.scrollHeight}
