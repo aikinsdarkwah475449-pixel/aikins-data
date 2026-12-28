@@ -23,11 +23,11 @@ body{background:#050002;background-image:radial-gradient(ellipse at top,#650018,
 .hero{padding:8px 4px 4px}.badge2{display:inline-block;border:1px solid #ff477b;color:#ffb3c1;padding:7px 13px;border-radius:20px;font-size:12px}
 .heroTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .scrollMore{text-align:center;color:#ffb3c1;font-size:11px;line-height:1.5}
-.scrollBox{position:relative;padding:10px 12px;cursor:pointer}
+.scrollBox{position:relative;display:inline-block;padding:6px 10px;cursor:pointer;color:#ffb3c1;font-size:11px;font-weight:400;background:none;border:0}
 .scrollBox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scrollBox rect{fill:none;stroke:#ff174f;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 6px #ff174f);animation:ringDraw 2.4s ease-in-out infinite}
 @keyframes ringDraw{0%{stroke-dashoffset:100;opacity:0}25%{opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-.scrollMore button{margin-top:3px;background:linear-gradient(90deg,#ff174f,#ff477b);border:1px solid #ff9ab5;padding:7px 12px;border-radius:20px;font-weight:900;font-size:12px;animation:bounce 1.4s infinite;position:relative}
+.scrollMore .tapBtn{margin-top:3px;background:linear-gradient(90deg,#ff174f,#ff477b);border:1px solid #ff9ab5;padding:7px 12px;border-radius:20px;font-weight:900;font-size:12px;animation:bounce 1.4s infinite;position:relative}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .hero h1{font-size:48px;line-height:.95;margin:10px 0 8px}.hero h1 i{color:#ff1e56;font-style:normal}.hero h1 em{color:#ff4d6d;font-style:italic;font-weight:400}
 .hero p{color:#e0bdc8;line-height:1.5}
@@ -64,6 +64,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 .menuBtn{display:block;width:100%;text-align:left;padding:16px;margin:10px 0;border:1px solid #ff477b;border-radius:18px;background:rgba(35,0,12,.9);font-weight:700;text-decoration:none;color:#fff}
 .closeBtn{width:100%;padding:14px;margin-top:14px;border-radius:30px;border:1px solid #ff477b;background:#100006;font-weight:900}
 .googleBtn{width:100%;padding:15px;border-radius:30px;border:none;background:#fff;color:#111;font-weight:900;font-size:16px;margin-top:14px}
+.googleBtn:disabled{opacity:.6}
 .profilePic{width:76px;height:76px;border-radius:50%;border:3px solid #ff477b;display:none;margin:12px auto}
 #ai-btn{position:fixed;bottom:82px;right:15px;width:60px;height:60px;background:linear-gradient(135deg,#ff174f,#a90036);border:1px solid #ff9ab5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;z-index:9999;box-shadow:0 0 20px #ff174f}
 #ai-chat{display:none;position:fixed;bottom:151px;right:12px;width:340px;max-width:calc(100vw - 24px);background:rgba(18,0,8,.97);border:1px solid #ff477b;border-radius:20px;z-index:9999;overflow:hidden}
@@ -116,7 +117,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <div style="font-size:13px;margin:6px 0;color:#ffb3c6;text-align:center;font-weight:700">⚡ Fast Delivery • 💰 Affordable Prices</div>
 
 <div id="homePage">
-<div class="hero"><div class="heroTop"><span class="badge2">● MTN • Telecel • AT • Ghana</span><div class="scrollMore scrollBox" onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="97" height="97" rx="10" pathLength="100" vector-effect="non-scaling-stroke"/></svg>Scroll down for more<br>or<br><button>↓ Tap here</button></div></div><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out.</p>
+<div class="hero"><div class="heroTop"><span class="badge2">● MTN • Telecel • AT • Ghana</span><div class="scrollMore"><button class="scrollBox" onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="97" height="97" rx="10" pathLength="100" vector-effect="non-scaling-stroke"/></svg>Scroll down for more</button><br>or<br><button class="tapBtn" onclick="document.getElementById('mtnCard').scrollIntoView({behavior:'smooth'})">↓ Tap here</button></div></div><h1>Data<br>Without<br><em>Limits</em><i>.</i></h1><p>Pick your network, choose a bundle, and check out.</p>
 <button class="howBtn" onclick="openModal('howModal')">How to buy in 40 seconds <b>▶ HOW TO BUY</b></button></div>
 <div class="nav"><button class="active" onclick="showPage('home')">🛒 Shop</button><button onclick="showPage('admin')">📦 My Orders</button></div>
 <h2 class="secTitle">Bundle <em>highlights</em></h2><p class="secSub">Open a network to see bundles.</p>
@@ -155,25 +156,8 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <div class="sheet" id="detailSheet" onclick="if(event.target===this)closeSheet()"><div class="sheetBox"><div class="grab"></div><div id="detailContent"></div></div></div>
 
 <div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')"><div class="modalBox" style="text-align:center">
-<h2>Welcome Back 👋</h2><img class="profilePic" id="bigProfileImg"><p id="profileInfo">Sign in so your orders follow you on any device.</p>
-<button class="googleBtn" id="googleBtn" onclick="googleSignIn()">G &nbsp; Continue with Google</button>
-<div id="authForms">
-<div style="display:flex;align-items:center;gap:10px;margin:18px 0"><div class="divider" style="flex:1;margin:0"></div><span style="font-size:11px;letter-spacing:2px;color:#ffb3c6">OR SIGN IN WITH</span><div class="divider" style="flex:1;margin:0"></div></div>
-<div class="nav" style="margin:0"><button id="tabEmail" class="active" onclick="authTab('email')">✉️ Email & Password</button><button id="tabPhone" onclick="authTab('phone')">📱 Phone (SMS)</button></div>
-<div id="emailForm">
-<input id="authEmail" type="email" placeholder="Email address">
-<input id="authPass" type="password" placeholder="Password">
-<div style="text-align:right"><button class="detailsBtn" onclick="forgotPass()">Forgot Password?</button></div>
-<button class="payRed" style="margin-top:10px" onclick="emailAuth()">Sign In</button>
-<p style="margin-top:10px;font-size:13px">New here? Same button go create your account.</p>
-</div>
-<div id="phoneForm" class="hidden">
-<input id="authPhone" type="tel" placeholder="Phone e.g. 0530806153">
-<button class="payRed" onclick="sendCode()">Send SMS Code</button>
-<div id="codeBox" class="hidden"><input id="authCode" inputmode="numeric" placeholder="Enter 6-digit code"><button class="payRed" onclick="verifyCode()">Verify & Sign In</button></div>
-<div id="recaptcha-container"></div>
-</div>
-</div>
+<h2>👤 Profile</h2><img class="profilePic" id="bigProfileImg"><p id="profileInfo">Sign up with Google so your orders follow you on any phone.</p>
+<button class="googleBtn" id="googleBtn" onclick="googleSignIn()">G &nbsp; Sign up / Sign in with Google</button>
 <button class="menuBtn" id="myOrdersBtn" style="display:none" onclick="closeModal('profileModal');showPage('admin')">📦 See Your Orders</button>
 <button class="closeBtn" id="signOutBtn" style="display:none" onclick="googleSignOut()">Sign Out</button>
 <button class="closeBtn" onclick="closeModal('profileModal')">Close ✕</button></div></div>
@@ -192,7 +176,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('MTN')">🟡 MTN</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('Telecel')">🔴 Telecel</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openNetwork('AT')">🔵 AT</button>
-<button class="menuBtn" onclick="closeModal('menuModal');openModal('profileModal')">👤 Profile / Sign In</button>
+<button class="menuBtn" onclick="closeModal('menuModal');openModal('profileModal')">👤 Profile / Google Sign In</button>
 <button class="menuBtn" onclick="closeModal('menuModal');showPage('admin')">📦 See Your Orders</button>
 <a class="menuBtn" href="https://wa.me/233530806153" target="_blank">💬 WhatsApp</a>
 <button class="closeBtn" onclick="closeModal('menuModal')">Close ✕</button></div></div>
@@ -216,56 +200,42 @@ appId:"1:903098721471:web:87802be9aa9a7f00b8120a",
 measurementId:"G-FTF792P1VQ"
 });
 const auth=firebase.auth(),db=firebase.firestore();
-let currentUser=null;
-auth.onAuthStateChanged(async user=>{
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+let currentUser=null,signingIn=false;
+function updateAuthUI(user){
 currentUser=user;
 const nameInput=document.getElementById('name');
 if(user){
-profileText.innerText=user.displayName?user.displayName.split(' ')[0]:(user.email?user.email.split('@')[0]:"Profile");
+profileText.innerText=user.displayName?user.displayName.split(' ')[0]:"Profile";
 if(user.photoURL){profileImg.src=user.photoURL;profileImg.style.display='block';bigProfileImg.src=user.photoURL;bigProfileImg.style.display='block'}
-profileInfo.innerHTML=`<b>${user.displayName||''}</b><br>${user.email||user.phoneNumber||''}<br>Orders will sync to this account.`;
-googleBtn.style.display='none';authForms.style.display='none';signOutBtn.style.display='block';myOrdersBtn.style.display='block';
-if(user.displayName&&!nameInput.value)nameInput.value=user.displayName;
-await loadCloudOrders();
+profileInfo.innerHTML=`<b>${user.displayName||''}</b><br>${user.email||''}<br>Orders will sync to this account.`;
+googleBtn.style.display='none';signOutBtn.style.display='block';myOrdersBtn.style.display='block';
+if(user.displayName&&nameInput&&!nameInput.value)nameInput.value=user.displayName;
 }else{
 profileText.innerText="👤 Profile";profileImg.style.display='none';bigProfileImg.style.display='none';
-profileInfo.innerText="Sign in so your orders follow you on any device.";
-googleBtn.style.display='block';authForms.style.display='block';signOutBtn.style.display='none';myOrdersBtn.style.display='none';
-}});
-async function googleSignIn(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){alert("Google sign-in failed: "+e.message)}}
-async function googleSignOut(){await auth.signOut();alert("Signed out")}
-function authTab(t){
-tabEmail.classList.toggle('active',t==='email');tabPhone.classList.toggle('active',t==='phone');
-emailForm.classList.toggle('hidden',t!=='email');phoneForm.classList.toggle('hidden',t!=='phone');
-}
-async function emailAuth(){
-let e=authEmail.value.trim(),p=authPass.value;
-if(!e||p.length<6)return alert("Enter email and password (6+ characters)");
-try{await auth.signInWithEmailAndPassword(e,p);closeModal('profileModal')}
-catch(err){
-if(err.code==='auth/user-not-found'||err.code==='auth/invalid-credential'){
-try{await auth.createUserWithEmailAndPassword(e,p);closeModal('profileModal');alert("Account created ✅")}
-catch(e2){alert(e2.message)}
-}else alert(err.message);
+profileInfo.innerText="Sign up with Google so your orders follow you on any phone.";
+googleBtn.style.display='block';googleBtn.disabled=false;googleBtn.innerHTML="G &nbsp; Sign up / Sign in with Google";
+signOutBtn.style.display='none';myOrdersBtn.style.display='none';
 }}
-async function forgotPass(){
-if(!authEmail.value.trim())return alert("Enter your email first");
-try{await auth.sendPasswordResetEmail(authEmail.value.trim());alert("Reset link sent to your email ✅")}catch(e){alert(e.message)}
-}
-let confirmResult=null,recaptcha=null;
-async function sendCode(){
-let ph=authPhone.value.trim().replace(/\s/g,'');
-if(ph.startsWith('0'))ph='+233'+ph.slice(1);
-if(!ph.startsWith('+'))return alert("Enter valid number");
+auth.onAuthStateChanged(async user=>{updateAuthUI(user);if(user)await loadCloudOrders()});
+async function googleSignIn(){
+if(signingIn||currentUser)return;
+signingIn=true;
+googleBtn.disabled=true;googleBtn.innerText="⏳ Signing in...";
 try{
-if(!recaptcha)recaptcha=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'invisible'});
-confirmResult=await auth.signInWithPhoneNumber(ph,recaptcha);
-codeBox.classList.remove('hidden');alert("Code sent 📩");
-}catch(e){alert("SMS failed: "+e.message)}
+let provider=new firebase.auth.GoogleAuthProvider();
+provider.setCustomParameters({prompt:'select_account'});
+let result=await auth.signInWithPopup(provider);
+updateAuthUI(result.user);
+closeModal('profileModal');
+await loadCloudOrders();
+}catch(e){
+if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')alert("Google sign-in failed: "+e.message);
+updateAuthUI(auth.currentUser);
 }
-async function verifyCode(){
-try{await confirmResult.confirm(authCode.value.trim());closeModal('profileModal')}catch(e){alert("Wrong code")}
+signingIn=false;
 }
+async function googleSignOut(){await auth.signOut();updateAuthUI(null);alert("Signed out")}
 async function loadCloudOrders(){if(!currentUser||!navigator.onLine)return;try{let snap=await db.collection('users').doc(currentUser.uid).collection('orders').orderBy('createdAt','desc').get();orders=snap.docs.map(d=>({id:d.id,...d.data()}));localStorage.setItem('aikin_orders',JSON.stringify(orders))}catch(e){console.log(e)}}
 async function saveCloudOrder(o){if(!currentUser)return;try{await db.collection('users').doc(currentUser.uid).collection('orders').add({...o,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){alert("Order paid but cloud save failed.")}}
 
@@ -396,7 +366,7 @@ if(s.includes('DELIVER'))return{label:'DELIVERED',cls:'stDel',icon:'✅',title:'
 if(s.includes('REJECT')||s.includes('FAIL'))return{label:s,cls:'stBad',icon:'⚠️',title:'Order '+s.charAt(0)+s.slice(1).toLowerCase()};
 return{label:'PROCESSING',cls:'stProc',icon:'⏳',title:'Order Processing'}}
 async function renderOrders(){
-orderSource.innerText=currentUser?"☁️ Synced to "+(currentUser.email||currentUser.phoneNumber||''):"📱 Saved on this device only. Sign in to sync.";
+orderSource.innerText=currentUser?"☁️ Synced to "+currentUser.email:"📱 Saved on this device only. Sign in to sync.";
 totalOrders.innerText=orders.length;
 totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);
 pendingOrders.innerText=orders.filter(o=>String(o.status).toUpperCase().includes("PROCESSING")).length;
