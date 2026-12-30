@@ -111,6 +111,8 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 .copyBtn{flex:1;padding:14px;border-radius:30px;border:1px solid #ff477b;background:rgba(35,0,12,.9);font-weight:900}
 .successIcon{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#ff174f,#ff799b);box-shadow:0 0 28px #ff174f;animation:pop .35s ease}
 @keyframes pop{from{transform:scale(.5)}to{transform:scale(1)}}
+/* IMPORTANT: recipient name must show in FULL, never cut with ... */
+#recipientInfo,#payDetails{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:break-word;overflow-wrap:anywhere;max-width:100%}
 </style>
 </head>
 <body>
@@ -145,6 +147,13 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <button id="navOrders" onclick="showPage('admin')"><span class="nav-icon">▤</span><span>My Orders</span></button>
 <button id="navProfile" onclick="openProfile()"><span class="nav-icon">♙</span><span>Profile</span></button>
 </nav>
+<!-- IMPORTANT: announcement popup from Firebase announcements/current -->
+<div class="modal" id="announcementModal" onclick="if(event.target===this)closeModal('announcementModal')"><div class="modalBox" style="text-align:center">
+<div class="successIcon">📢</div>
+<h2 id="announcementTitle">📢 Announcement</h2>
+<p id="announcementMessage" style="margin-top:12px;white-space:pre-wrap"></p>
+<button class="payRed" style="margin-top:18px" onclick="closeModal('announcementModal')">OK, I Understand</button>
+</div></div>
 <div class="modal" id="successModal"><div class="modalBox" style="text-align:center">
 <div class="successIcon" id="successIcon">🚀</div>
 <h2 id="successTitle">Your data is on the way!</h2>
@@ -194,8 +203,16 @@ appId:"1:903098721471:web:87802be9aa9a7f00b8120a",
 measurementId:"G-FTF792P1VQ"
 });
 const auth=firebase.auth(),db=firebase.firestore();
+/* IMPORTANT IMPORTANT: auto sign-in must be fast, no delay, no everyday sign in */
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
-let currentUser=null,signingIn=false,afterLogin=null;
+let currentUser=null,signingIn=false,afterLogin=null,authChecked=false;
+try{
+let cached=JSON.parse(localStorage.getItem('aikins_profile')||'null');
+if(cached&&(cached.name||cached.photo)){
+profileText.innerText=cached.name?cached.name.split(' ')[0]:"Profile";
+if(cached.photo){profileImg.src=cached.photo;profileImg.style.display='block';bigProfileImg.src=cached.photo;bigProfileImg.style.display='block'}
+}
+}catch(e){}
 const PROFILE_MSG="Sign in with your Google account to place an order and to see your order history.<br><br>Your orders are saved safely to your account, so even if you change your phone, sign in with the same Google account and all your order details will be here waiting for you.";
 function openProfile(){
 if(!currentUser){profileTitle.innerText="👤 Profile";profileInfo.innerHTML=PROFILE_MSG}
@@ -211,6 +228,8 @@ function updateAuthUI(user){
 currentUser=user;
 const nameInput=document.getElementById('name');
 if(user){
+authChecked=true;
+try{localStorage.setItem('aikins_profile',JSON.stringify({name:user.displayName||'',email:user.email||'',photo:user.photoURL||''}))}catch(e){}
 profileTitle.innerText="👤 Profile";
 profileText.innerText=user.displayName?user.displayName.split(' ')[0]:"Profile";
 if(user.photoURL){profileImg.src=user.photoURL;profileImg.style.display='block';bigProfileImg.src=user.photoURL;bigProfileImg.style.display='block'}
@@ -218,6 +237,12 @@ profileInfo.innerHTML=`<b>${user.displayName||''}</b><br>${user.email||''}<br>Or
 googleBtn.style.display='none';signOutBtn.style.display='block';myOrdersBtn.style.display='block';
 if(user.displayName&&nameInput&&!nameInput.value)nameInput.value=user.displayName;
 }else{
+if(!authChecked){
+authChecked=true;
+setTimeout(()=>{if(!auth.currentUser)updateAuthUI(null)},2500);
+return;
+}
+try{localStorage.removeItem('aikins_profile')}catch(e){}
 profileText.innerText="👤 Profile";profileImg.style.display='none';bigProfileImg.style.display='none';
 profileInfo.innerHTML=PROFILE_MSG;
 googleBtn.style.display='block';googleBtn.disabled=false;googleBtn.innerHTML="G &nbsp; Sign up / Sign in with Google";
@@ -271,9 +296,18 @@ alert("Google sign-in failed: "+e2.message);
 updateAuthUI(auth.currentUser);
 }
 }}
-async function googleSignOut(){await auth.signOut();updateAuthUI(null);alert("Signed out")}
+async function googleSignOut(){authChecked=true;try{localStorage.removeItem('aikins_profile')}catch(e){}await auth.signOut();updateAuthUI(null);alert("Signed out")}
 async function loadCloudOrders(){if(!currentUser||!navigator.onLine)return;try{let snap=await db.collection('users').doc(currentUser.uid).collection('orders').orderBy('createdAt','desc').get();orders=snap.docs.map(d=>({id:d.id,...d.data()}));localStorage.setItem('aikin_orders',JSON.stringify(orders))}catch(e){console.log(e)}}
 async function saveCloudOrder(o){if(!currentUser)return;try{await db.collection('users').doc(currentUser.uid).collection('orders').add({...o,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){alert("Order paid but cloud save failed.")}}
+/* IMPORTANT: announcement from Firestore announcements/current, only if active is true */
+db.collection('announcements').doc('current').get().then(doc=>{
+if(!doc.exists)return;
+let d=doc.data();
+if(d.active!==true)return;
+announcementTitle.innerText=d.title||"📢 Announcement";
+announcementMessage.innerText=d.message||d.Message||"";
+openModal('announcementModal');
+}).catch(e=>console.log(e));
 const PAYSTACK_KEY="pk_test_122939c113cdf1a66433ab978322f2406aa8ef94";
 const SHEET_URL2="https://script.google.com/macros/s/AKfycbybr3ChM7C20dmBg-nfHv_x1Bs-re7TtSbRU3DWM8VgC7M3c05bpkV8S0g16sFVIWU/exec";
 let currentNetwork="MTN",selected=null,pendingName="",pendingPhone="",recipientName="";
@@ -305,9 +339,41 @@ else if(o&&o.date)d=new Date(o.date);
 if(!d||isNaN(d))return (o&&o.date)||'';
 return d.toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
 }
-function openModal(id){document.getElementById(id).style.display='flex'}
-function closeModal(id){document.getElementById(id).style.display='none'}
-function closeSheet(){document.getElementById('detailSheet').style.display='none'}
+/* IMPORTANT IMPORTANT: phone back button must work like back button inside website, everywhere */
+let currentPageName='home',fromPop=false,suppressPop=false;
+try{history.replaceState({page:'home'},'')}catch(e){}
+function pushNav(state){if(fromPop)return;try{history.pushState(state,'')}catch(e){}}
+function openModal(id){
+let el=document.getElementById(id);
+if(el.style.display==='flex')return;
+el.style.display='flex';
+pushNav({page:currentPageName,modal:id});
+}
+function closeModal(id){
+let el=document.getElementById(id);
+if(el.style.display!=='flex')return;
+el.style.display='none';
+if(!fromPop&&history.state&&history.state.modal===id){suppressPop=true;history.back()}
+}
+function closeSheet(){
+let el=document.getElementById('detailSheet');
+if(el.style.display!=='flex')return;
+el.style.display='none';
+if(!fromPop&&history.state&&history.state.sheet){suppressPop=true;history.back()}
+}
+window.addEventListener('popstate',e=>{
+if(suppressPop){suppressPop=false;return}
+fromPop=true;
+let ai=document.getElementById('ai-chat');
+if(ai&&getComputedStyle(ai).display!=='none'){ai.style.display='none';fromPop=false;return}
+let sheet=document.getElementById('detailSheet');
+if(sheet&&sheet.style.display==='flex'){sheet.style.display='none';fromPop=false;return}
+let open=[...document.querySelectorAll('.modal')].find(m=>m.style.display==='flex');
+if(open){open.style.display='none';fromPop=false;return}
+let p=(e.state&&e.state.page)||'home';
+showPage(p);
+fromPop=false;
+});
 function showPage(p){
 ['homePage','bundlesPage','orderPage','paymentPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
 let m={home:'homePage',bundles:'bundlesPage',order:'orderPage',payment:'paymentPage',admin:'adminPage',adminLogin:'adminPage'};
@@ -317,6 +383,8 @@ if(p==='admin'||p==='adminLogin')renderOrders();
 let a={home:'navHome',bundles:'navBundles',adminLogin:'navOrders',admin:'navOrders'}[p];
 if(a)document.getElementById(a).classList.add('active');
 window.scrollTo(0,0);
+if(!fromPop&&p!==currentPageName)pushNav({page:p});
+currentPageName=p;
 }
 function openNetwork(n){currentNetwork=n;bundleTitle.innerHTML=n+' <em>bundles</em>';bundleSub.innerText=n+' bundles';search.value="";render(bundles.filter(b=>b.network===n));showPage('bundles')}
 function openAllBundles(){
@@ -355,7 +423,8 @@ async function continueToPayment(){
 recipientInfo.innerText="Checking recipient...";
 try{
 let d=await(await fetch("/api/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pendingPhone,network:selected.network})})).json();
-recipientName=d.name||"";
+/* IMPORTANT: full recipient name, do not cut it */
+recipientName=d.name||d.fullName||d.recipientName||d.accountName||"";
 recipientInfo.innerText=recipientName?("Recipient: "+recipientName):"Recipient name not found. Check number well.";
 if(d.verified===false && !confirm("This number may not be eligible for this bundle. Continue anyway?"))return;
 }catch(e){recipientInfo.innerText="Could not check recipient. Check number well."}
@@ -472,8 +541,9 @@ ${o.pado_order_id?`<button class="copyBtn" onclick="refreshStatus(${i})">↻ Ref
 </div>
 <button class="closeBtn" onclick="closeSheet()">Close ✕</button>`;
 document.getElementById('detailSheet').style.display='flex';
+pushNav({page:currentPageName,sheet:true});
 }
-function toggleAI(){const c=document.getElementById('ai-chat');c.style.display=getComputedStyle(c).display==='none'?'block':'none';if(c.style.display==='block')setTimeout(()=>document.getElementById('ai-input').focus(),100)}
+function toggleAI(){const c=document.getElementById('ai-chat');let opening=getComputedStyle(c).display==='none';c.style.display=opening?'block':'none';if(opening){pushNav({page:currentPageName,ai:true});setTimeout(()=>document.getElementById('ai-input').focus(),100)}else if(!fromPop&&history.state&&history.state.ai){suppressPop=true;history.back()}}
 function addAIMessage(text,who='bot'){const box=document.getElementById('ai-messages');const item=document.createElement('div');item.className='ai-msg '+who;item.textContent=text;box.appendChild(item);box.scrollTop=box.scrollHeight}
 function aiReply(){
 const input=document.getElementById('ai-input'),question=input.value.trim();if(!question)return;
