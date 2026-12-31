@@ -1,0 +1,16 @@
+{
+  "name": "Aikins Data Bundle",
+  "short_name": "Aikins Data",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#050002",
+  "theme_color": "#20050d",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
