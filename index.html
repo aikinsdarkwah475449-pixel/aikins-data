@@ -14,6 +14,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
 html{background:#050002;overscroll-behavior:none;scroll-behavior:smooth}
 body{background:#050002;background-image:radial-gradient(ellipse at top,#650018,#20000b 45%,#050002);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:92px}
 #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -151,6 +153,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <button id="navOrders" onclick="showPage('admin')"><span class="nav-icon">▤</span><span>My Orders</span></button>
 <button id="navProfile" onclick="openProfile()"><span class="nav-icon">♙</span><span>Profile</span></button>
 </nav>
+
 <!-- IMPORTANT: announcement popup from Firebase announcements/current -->
 <div class="modal" id="announcementModal" onclick="if(event.target===this)closeModal('announcementModal')"><div class="modalBox" style="text-align:center">
 <div class="successIcon">📢</div>
@@ -158,6 +161,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <p id="announcementMessage" style="margin-top:12px;white-space:pre-wrap"></p>
 <button class="payRed" style="margin-top:18px" onclick="closeModal('announcementModal')">OK, I Understand</button>
 </div></div>
+
 <div class="modal" id="successModal"><div class="modalBox" style="text-align:center">
 <div class="successIcon" id="successIcon">🚀</div>
 <h2 id="successTitle">Your data is on the way!</h2>
@@ -165,13 +169,16 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <button class="payRed" style="margin-top:18px" onclick="closeModal('successModal');showPage('admin')">📦 Check My Orders</button>
 <button class="closeBtn" onclick="closeModal('successModal')">OK</button>
 </div></div>
+
 <div class="sheet" id="detailSheet" onclick="if(event.target===this)closeSheet()"><div class="sheetBox"><div class="grab"></div><div id="detailContent"></div></div></div>
+
 <div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')"><div class="modalBox" style="text-align:center">
 <h2 id="profileTitle">👤 Profile</h2><img class="profilePic" id="bigProfileImg"><p id="profileInfo"></p>
 <button class="googleBtn" id="googleBtn" onclick="googleSignIn()">G &nbsp; Sign up / Sign in with Google</button>
 <button class="menuBtn" id="myOrdersBtn" style="display:none" onclick="closeModal('profileModal');showPage('admin')">📦 See Your Orders</button>
 <button class="closeBtn" id="signOutBtn" style="display:none" onclick="googleSignOut()">Sign Out</button>
 <button class="closeBtn" onclick="closeModal('profileModal')">Close ✕</button></div></div>
+
 <div class="modal" id="howModal" onclick="if(event.target===this)closeModal('howModal')"><div class="modalBox"><h2>▶ How to Buy</h2>
 <div class="stepRow"><div class="stepNum">1</div><p><b>Choose network</b><br>Explore MTN, Telecel or AT.</p></div>
 <div class="stepRow"><div class="stepNum">2</div><p><b>Pick bundle</b><br>Tap Select.</p></div>
@@ -179,6 +186,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <div class="stepRow"><div class="stepNum">4</div><p><b>Pay</b><br>MoMo or Card. Delivery processing starts.</p></div>
 <button class="payRed" onclick="closeModal('howModal');openNetwork('MTN')">Start Buying →</button>
 <button class="closeBtn" onclick="closeModal('howModal')">Close ✕</button></div></div>
+
 <div class="modal" id="menuModal" onclick="if(event.target===this)closeModal('menuModal')"><div class="modalBox"><h2>☰ Menu</h2>
 <button class="menuBtn" onclick="closeModal('menuModal');showPage('home')">🛒 Shop</button>
 <button class="menuBtn" onclick="closeModal('menuModal');openAllBundles()">▥ All Bundles Mixed</button>
@@ -189,6 +197,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <button class="menuBtn" onclick="closeModal('menuModal');showPage('admin')">📦 See Your Orders</button>
 <a class="menuBtn" href="https://wa.me/233530806153" target="_blank">💬 WhatsApp</a>
 <button class="closeBtn" onclick="closeModal('menuModal')">Close ✕</button></div></div>
+
 <button id="ai-btn" type="button" onclick="toggleAI()">✦</button>
 <div id="ai-chat">
 <div class="ai-header"><span>AIKINS AI 📶</span><button type="button" onclick="toggleAI()">✕</button></div>
@@ -196,6 +205,7 @@ input{width:100%;padding:15px;border-radius:15px;border:1px solid #ff477b;font-s
 <div class="ai-input-row"><input id="ai-input" placeholder="Ask about data bundles..."><button type="button" onclick="aiReply()">Send</button></div>
 <div class="ai-note">Aikins shop assistant • Bundle help and selection</div>
 </div>
+
 <script>
 firebase.initializeApp({
 apiKey:"AIzaSyCeadu8agNT5Yhj3arTXz6A7etuPcJZETA",
@@ -206,103 +216,304 @@ messagingSenderId:"903098721471",
 appId:"1:903098721471:web:87802be9aa9a7f00b8120a",
 measurementId:"G-FTF792P1VQ"
 });
+
 const auth=firebase.auth(),db=firebase.firestore();
-/* IMPORTANT IMPORTANT: auto sign-in must be fast, no delay, no everyday sign in */
-auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
-let currentUser=null,signingIn=false,afterLogin=null,authChecked=false;
+
+/* GOOGLE SIGN-IN FIX:
+   Wait for Firebase LOCAL persistence before signing in.
+   Prevent duplicate login completion from popup, redirect and auth-state events.
+   Keep the existing Firebase project and Firestore paths unchanged.
+*/
+const persistenceReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+let currentUser=null;
+let signingIn=false;
+let afterLogin=null;
+let authChecked=false;
+let completedLoginUid=null;
+let loginCompletionPromise=null;
+
 try{
 let cached=JSON.parse(localStorage.getItem('aikins_profile')||'null');
 if(cached&&(cached.name||cached.photo)){
 profileText.innerText=cached.name?cached.name.split(' ')[0]:"Profile";
-if(cached.photo){profileImg.src=cached.photo;profileImg.style.display='block';bigProfileImg.src=cached.photo;bigProfileImg.style.display='block'}
+if(cached.photo){
+profileImg.src=cached.photo;
+profileImg.style.display='block';
+bigProfileImg.src=cached.photo;
+bigProfileImg.style.display='block';
+}
 }
 }catch(e){}
+
 const PROFILE_MSG="Sign in with your Google account to place an order and to see your order history.<br><br>Your orders are saved safely to your account, so even if you change your phone, sign in with the same Google account and all your order details will be here waiting for you.";
+
 function openProfile(){
-if(!currentUser){profileTitle.innerText="👤 Profile";profileInfo.innerHTML=PROFILE_MSG}
+if(!currentUser){
+profileTitle.innerText="👤 Profile";
+profileInfo.innerHTML=PROFILE_MSG;
+}
 openModal('profileModal');
 }
+
 function requireSignIn(title,msg,action){
 afterLogin=action||null;
 profileTitle.innerText=title;
 profileInfo.innerHTML=msg;
 openModal('profileModal');
 }
+
 function updateAuthUI(user){
-currentUser=user;
-const nameInput=document.getElementById('name');
-if(user){
+currentUser=user||null;
 authChecked=true;
-try{localStorage.setItem('aikins_profile',JSON.stringify({name:user.displayName||'',email:user.email||'',photo:user.photoURL||''}))}catch(e){}
+
+const nameInput=document.getElementById('name');
+
+if(user){
+try{
+localStorage.setItem('aikins_profile',JSON.stringify({
+name:user.displayName||'',
+email:user.email||'',
+photo:user.photoURL||''
+}));
+}catch(e){}
+
 profileTitle.innerText="👤 Profile";
 profileText.innerText=user.displayName?user.displayName.split(' ')[0]:"Profile";
-if(user.photoURL){profileImg.src=user.photoURL;profileImg.style.display='block';bigProfileImg.src=user.photoURL;bigProfileImg.style.display='block'}
-profileInfo.innerHTML=`<b>${user.displayName||''}</b><br>${user.email||''}<br>Orders will sync to this account.`;
-googleBtn.style.display='none';signOutBtn.style.display='block';myOrdersBtn.style.display='block';
-if(user.displayName&&nameInput&&!nameInput.value)nameInput.value=user.displayName;
+
+if(user.photoURL){
+profileImg.src=user.photoURL;
+profileImg.style.display='block';
+bigProfileImg.src=user.photoURL;
+bigProfileImg.style.display='block';
 }else{
-if(!authChecked){
-authChecked=true;
-setTimeout(()=>{if(!auth.currentUser)updateAuthUI(null)},2500);
+profileImg.style.display='none';
+bigProfileImg.style.display='none';
+}
+
+profileInfo.innerHTML=`<b>${user.displayName||''}</b><br>${user.email||''}<br>Orders will sync to this account.`;
+
+googleBtn.style.display='none';
+googleBtn.disabled=false;
+signOutBtn.style.display='block';
+myOrdersBtn.style.display='block';
+
+if(user.displayName&&nameInput&&!nameInput.value){
+nameInput.value=user.displayName;
+}
+
+}else{
+try{
+localStorage.removeItem('aikins_profile');
+}catch(e){}
+
+profileText.innerText="👤 Profile";
+profileImg.style.display='none';
+bigProfileImg.style.display='none';
+profileInfo.innerHTML=PROFILE_MSG;
+
+googleBtn.style.display='block';
+googleBtn.disabled=false;
+googleBtn.innerHTML="G &nbsp; Sign up / Sign in with Google";
+
+signOutBtn.style.display='none';
+myOrdersBtn.style.display='none';
+}
+}
+
+/* Complete a successful login only once, even if Firebase reports it
+   through more than one event. */
+async function finishLogin(user){
+if(!user)return;
+
+if(completedLoginUid===user.uid&&!loginCompletionPromise){
+updateAuthUI(user);
 return;
 }
-try{localStorage.removeItem('aikins_profile')}catch(e){}
-profileText.innerText="👤 Profile";profileImg.style.display='none';bigProfileImg.style.display='none';
-profileInfo.innerHTML=PROFILE_MSG;
-googleBtn.style.display='block';googleBtn.disabled=false;googleBtn.innerHTML="G &nbsp; Sign up / Sign in with Google";
-signOutBtn.style.display='none';myOrdersBtn.style.display='none';
-}}
-async function finishLogin(user){
+
+if(loginCompletionPromise){
+return loginCompletionPromise;
+}
+
+loginCompletionPromise=(async()=>{
 updateAuthUI(user);
 closeModal('profileModal');
+
 await loadCloudOrders();
+
 let saved=sessionStorage.getItem('pendingPayment');
+
 if(saved){
 sessionStorage.removeItem('pendingPayment');
+
 try{
 let p=JSON.parse(saved);
-selected=p.selected;pendingPhone=p.phone;pendingName=p.name;
+selected=p.selected;
+pendingPhone=p.phone;
+pendingName=p.name;
+
 document.getElementById('phone').value=pendingPhone;
 document.getElementById('name').value=pendingName;
+
 await continueToPayment();
-return;
-}catch(e){}
+}catch(e){
+console.log("Could not restore pending payment:",e);
 }
-if(afterLogin){let fn=afterLogin;afterLogin=null;fn()}
-else if(!document.getElementById('adminPage').classList.contains('hidden'))renderOrders();
 }
+
+if(afterLogin){
+let fn=afterLogin;
+afterLogin=null;
+fn();
+}else if(!document.getElementById('adminPage').classList.contains('hidden')){
+renderOrders();
+}
+
+completedLoginUid=user.uid;
+})();
+
+try{
+await loginCompletionPromise;
+}finally{
+loginCompletionPromise=null;
+}
+}
+
+/* Firebase is the source of truth for the signed-in account. */
 auth.onAuthStateChanged(async user=>{
 updateAuthUI(user);
-if(user&&(afterLogin||sessionStorage.getItem('pendingPayment')))await finishLogin(user);
-else if(user)await loadCloudOrders();
+
+if(user){
+await finishLogin(user);
+}else{
+completedLoginUid=null;
+}
 });
-auth.getRedirectResult().then(async r=>{if(r&&r.user)await finishLogin(r.user)}).catch(e=>console.log(e));
+
+/* Complete redirect sign-in if Firebase returns a redirect result.
+   The finishLogin guard prevents duplicate processing. */
+auth.getRedirectResult().then(async result=>{
+if(result&&result.user){
+await finishLogin(result.user);
+}
+}).catch(error=>{
+console.log("Google redirect sign-in:",error);
+if(error.code!=='auth/no-auth-event'){
+googleBtn.disabled=false;
+googleBtn.innerHTML="G &nbsp; Sign up / Sign in with Google";
+}
+});
+
 async function googleSignIn(){
 if(signingIn||currentUser)return;
+
 signingIn=true;
-googleBtn.disabled=true;googleBtn.innerText="⏳ Signing in...";
-let provider=new firebase.auth.GoogleAuthProvider();
+googleBtn.disabled=true;
+googleBtn.innerText="⏳ Signing in...";
+
+const provider=new firebase.auth.GoogleAuthProvider();
 provider.setCustomParameters({prompt:'select_account'});
+
 try{
-let result=await auth.signInWithPopup(provider);
-signingIn=false;
+/* Ensure local persistence is ready before opening Google sign-in. */
+await persistenceReady;
+
+const result=await auth.signInWithPopup(provider);
+
+if(result&&result.user){
 await finishLogin(result.user);
-}catch(e){
-signingIn=false;
-if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'){
-updateAuthUI(auth.currentUser);return;
 }
+
+}catch(error){
+console.log("Google popup sign-in:",error);
+
+const redirectErrors=[
+'auth/popup-blocked',
+'auth/operation-not-supported-in-this-environment',
+'auth/web-storage-unsupported'
+];
+
+if(error.code==='auth/popup-closed-by-user'||
+error.code==='auth/cancelled-popup-request'){
+updateAuthUI(auth.currentUser);
+signingIn=false;
+return;
+}
+
+if(redirectErrors.includes(error.code)){
 try{
 googleBtn.innerText="⏳ Opening Google...";
 await auth.signInWithRedirect(provider);
-}catch(e2){
-alert("Google sign-in failed: "+e2.message);
-updateAuthUI(auth.currentUser);
+return;
+}catch(redirectError){
+console.log("Google redirect sign-in failed:",redirectError);
+alert("Google sign-in failed: "+redirectError.message);
 }
-}}
-async function googleSignOut(){authChecked=true;try{localStorage.removeItem('aikins_profile')}catch(e){}await auth.signOut();updateAuthUI(null);alert("Signed out")}
-async function loadCloudOrders(){if(!currentUser||!navigator.onLine)return;try{let snap=await db.collection('users').doc(currentUser.uid).collection('orders').orderBy('createdAt','desc').get();orders=snap.docs.map(d=>({id:d.id,...d.data()}));localStorage.setItem('aikin_orders',JSON.stringify(orders))}catch(e){console.log(e)}}
-async function saveCloudOrder(o){if(!currentUser)return;try{await db.collection('users').doc(currentUser.uid).collection('orders').add({...o,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){alert("Order paid but cloud save failed.")}}
+}else{
+alert("Google sign-in failed: "+error.message);
+}
+
+updateAuthUI(auth.currentUser);
+
+}finally{
+signingIn=false;
+
+if(!auth.currentUser){
+googleBtn.disabled=false;
+googleBtn.innerHTML="G &nbsp; Sign up / Sign in with Google";
+}
+}
+}
+
+async function googleSignOut(){
+authChecked=true;
+try{
+localStorage.removeItem('aikins_profile');
+}catch(e){}
+
+try{
+await auth.signOut();
+currentUser=null;
+completedLoginUid=null;
+loginCompletionPromise=null;
+afterLogin=null;
+updateAuthUI(null);
+alert("Signed out");
+}catch(e){
+alert("Sign out failed: "+e.message);
+}
+}
+
+async function loadCloudOrders(){
+if(!currentUser||!navigator.onLine)return;
+
+try{
+let snap=await db.collection('users')
+.doc(currentUser.uid)
+.collection('orders')
+.orderBy('createdAt','desc')
+.get();
+
+orders=snap.docs.map(d=>({id:d.id,...d.data()}));
+localStorage.setItem('aikin_orders',JSON.stringify(orders));
+}catch(e){
+console.log(e);
+}
+}
+
+async function saveCloudOrder(o){
+if(!currentUser)return;
+
+try{
+await db.collection('users')
+.doc(currentUser.uid)
+.collection('orders')
+.add({...o,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+}catch(e){
+alert("Order paid but cloud save failed.");
+}
+}
+
 /* IMPORTANT: announcement from Firestore announcements/current, only if active is true */
 db.collection('announcements').doc('current').get().then(doc=>{
 if(!doc.exists)return;
@@ -312,17 +523,28 @@ announcementTitle.innerText=d.title||"📢 Announcement";
 announcementMessage.innerText=d.message||d.Message||"";
 openModal('announcementModal');
 }).catch(e=>console.log(e));
+
 const PAYSTACK_KEY="pk_test_122939c113cdf1a66433ab978322f2406aa8ef94";
 const SHEET_URL2="https://script.google.com/macros/s/AKfycbybr3ChM7C20dmBg-nfHv_x1Bs-re7TtSbRU3DWM8VgC7M3c05bpkV8S0g16sFVIWU/exec";
+
 let currentNetwork="MTN",selected=null,pendingName="",pendingPhone="",recipientName="";
 let orders=JSON.parse(localStorage.getItem('aikin_orders')||'[]');
-const bundles=[["1GB",5,"MTN"],["2GB",10,"MTN"],["5GB",25,"MTN"],["8GB",40,"MTN"],["10GB",50,"MTN"],["15GB",75,"MTN"],["20GB",100,"MTN"],["30GB",150,"MTN"],["50GB",250,"MTN"],["1GB",5,"Telecel"],["2GB",9,"Telecel"],["5GB",22,"Telecel"],["10GB",42,"Telecel"],["15GB",62,"Telecel"],["1GB",5,"AT"],["2GB",9,"AT"],["5GB",20,"AT"],["10GB",40,"AT"],["15GB",58,"AT"]].map(x=>({gb:x[0],price:x[1],network:x[2],pado_code:(x[2]==="Telecel"?"TELECEL":x[2])+"_"+x[0]}));
+
+const bundles=[
+["1GB",5,"MTN"],["2GB",10,"MTN"],["5GB",25,"MTN"],["8GB",40,"MTN"],["10GB",50,"MTN"],["15GB",75,"MTN"],["20GB",100,"MTN"],["30GB",150,"MTN"],["50GB",250,"MTN"],
+["1GB",5,"Telecel"],["2GB",9,"Telecel"],["5GB",22,"Telecel"],["10GB",42,"Telecel"],["15GB",62,"Telecel"],
+["1GB",5,"AT"],["2GB",9,"AT"],["5GB",20,"AT"],["10GB",40,"AT"],["15GB",58,"AT"]
+].map(x=>({gb:x[0],price:x[1],network:x[2],pado_code:(x[2]==="Telecel"?"TELECEL":x[2])+"_"+x[0]}));
+
 let h=new Date().getHours(),g=document.createElement("div");
 g.textContent=h<12?"☀️ Good Morning, Welcome!":h<17?"🌤️ Good Afternoon, Welcome!":"🌙 Good Evening, Welcome!";
 g.style="margin:6px 0;padding:10px;border:1px solid #ff477b;border-radius:999px;color:#ff8fab;background:#1a050d;font-weight:700;text-align:center";
 document.querySelector(".topbar").after(g);
+
 const bubbleSeq=["1GB • GH₵5","2GB • GH₵10","Very Fast ⚡","Fast Delivery 🚀","5GB • GH₵25","8GB • GH₵40","Very Fast ⚡","Best Prices 💰","10GB • GH₵50","1GB • GH₵5","Very Fast ⚡","Order Now 🛒","2GB • GH₵10","5GB • GH₵25","Very Fast ⚡","Data Without Limits 📶","8GB • GH₵40","10GB • GH₵50","Very Fast ⚡","Fast Delivery 🚀"];
+
 let bubbleIndex=0;
+
 function blowBubble(){
 const wrap=document.getElementById('magWrap');
 if(!wrap||document.getElementById('homePage').classList.contains('hidden'))return;
@@ -334,8 +556,10 @@ bubbleIndex++;
 wrap.appendChild(b);
 setTimeout(()=>b.remove(),3000);
 }
+
 blowBubble();
 setInterval(blowBubble,3400);
+
 function fmtDate(o){
 let d=null;
 if(o&&o.createdAt&&o.createdAt.toDate)d=o.createdAt.toDate();
@@ -343,101 +567,205 @@ else if(o&&o.date)d=new Date(o.date);
 if(!d||isNaN(d))return (o&&o.date)||'';
 return d.toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
 }
+
 /* IMPORTANT IMPORTANT: phone back button must work like back button inside website, everywhere */
 let currentPageName='home',fromPop=false,suppressPop=false;
-try{history.replaceState({page:'home'},'')}catch(e){}
-function pushNav(state){if(fromPop)return;try{history.pushState(state,'')}catch(e){}}
+
+try{
+history.replaceState({page:'home'},'');
+}catch(e){}
+
+function pushNav(state){
+if(fromPop)return;
+try{
+history.pushState(state,'');
+}catch(e){}
+}
+
 function openModal(id){
 let el=document.getElementById(id);
 if(el.style.display==='flex')return;
 el.style.display='flex';
 pushNav({page:currentPageName,modal:id});
 }
+
 function closeModal(id){
 let el=document.getElementById(id);
 if(el.style.display!=='flex')return;
 el.style.display='none';
-if(!fromPop&&history.state&&history.state.modal===id){suppressPop=true;history.back()}
+if(!fromPop&&history.state&&history.state.modal===id){
+suppressPop=true;
+history.back();
 }
+}
+
 function closeSheet(){
 let el=document.getElementById('detailSheet');
 if(el.style.display!=='flex')return;
 el.style.display='none';
-if(!fromPop&&history.state&&history.state.sheet){suppressPop=true;history.back()}
+if(!fromPop&&history.state&&history.state.sheet){
+suppressPop=true;
+history.back();
 }
+}
+
 window.addEventListener('popstate',e=>{
-if(suppressPop){suppressPop=false;return}
+if(suppressPop){
+suppressPop=false;
+return;
+}
+
 fromPop=true;
+
 let ai=document.getElementById('ai-chat');
-if(ai&&getComputedStyle(ai).display!=='none'){ai.style.display='none';fromPop=false;return}
+if(ai&&getComputedStyle(ai).display!=='none'){
+ai.style.display='none';
+fromPop=false;
+return;
+}
+
 let sheet=document.getElementById('detailSheet');
-if(sheet&&sheet.style.display==='flex'){sheet.style.display='none';fromPop=false;return}
+if(sheet&&sheet.style.display==='flex'){
+sheet.style.display='none';
+fromPop=false;
+return;
+}
+
 let open=[...document.querySelectorAll('.modal')].find(m=>m.style.display==='flex');
-if(open){open.style.display='none';fromPop=false;return}
+if(open){
+open.style.display='none';
+fromPop=false;
+return;
+}
+
 let p=(e.state&&e.state.page)||'home';
 showPage(p);
 fromPop=false;
 });
+
 function showPage(p){
 ['homePage','bundlesPage','orderPage','paymentPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-let m={home:'homePage',bundles:'bundlesPage',order:'orderPage',payment:'paymentPage',admin:'adminPage',adminLogin:'adminPage'};
+
+let m={
+home:'homePage',
+bundles:'bundlesPage',
+order:'orderPage',
+payment:'paymentPage',
+admin:'adminPage',
+adminLogin:'adminPage'
+};
+
 document.getElementById(m[p]).classList.remove('hidden');
+
 if(p==='admin'||p==='adminLogin')renderOrders();
+
 ['navHome','navBundles','navOrders','navProfile'].forEach(id=>document.getElementById(id).classList.remove('active'));
+
 let a={home:'navHome',bundles:'navBundles',adminLogin:'navOrders',admin:'navOrders'}[p];
 if(a)document.getElementById(a).classList.add('active');
+
 window.scrollTo(0,0);
+
 if(!fromPop&&p!==currentPageName)pushNav({page:p});
 currentPageName=p;
 }
-function openNetwork(n){currentNetwork=n;bundleTitle.innerHTML=n+' <em>bundles</em>';bundleSub.innerText=n+' bundles';search.value="";render(bundles.filter(b=>b.network===n));showPage('bundles')}
+
+function openNetwork(n){
+currentNetwork=n;
+bundleTitle.innerHTML=n+' <em>bundles</em>';
+bundleSub.innerText=n+' bundles';
+search.value="";
+render(bundles.filter(b=>b.network===n));
+showPage('bundles');
+}
+
 function openAllBundles(){
 currentNetwork="All";
 bundleTitle.innerHTML='All <em>bundles</em>';
 bundleSub.innerText='MTN • Telecel • AT mixed together';
 search.value="";
 let mixed=[...bundles].sort((a,b)=>parseFloat(a.gb)-parseFloat(b.gb));
-render(mixed);showPage('bundles');
+render(mixed);
+showPage('bundles');
 }
+
 function render(list){
 document.getElementById('bundles').innerHTML=list.length?list.map(b=>`<div class="bundleCard"><div class="label">${b.gb} DATA • ${b.network.toUpperCase()}</div><div class="bundleRow"><h3>${b.gb}</h3><div class="miniLogo ${b.network==='MTN'?'miniMTN':b.network==='Telecel'?'miniTele':'miniAT'}">${b.network}</div></div><div class="divider"></div><div class="bottomRow"><div class="price2">GH₵${b.price}.00</div><button class="selectBtn" onclick="selectBundle('${b.gb}',${b.price},'${b.pado_code}','${b.network}')">Select ↗</button></div></div>`).join(''):'<p style="padding:15px;color:#e0bdc8">No matching bundles found.</p>';
 }
-function selectBundle(gb,price,pado_code,network){selected={gb,price,pado_code,network};recipientName="";document.getElementById('recipientInfo').innerText="";document.getElementById('selected').innerHTML=`Selected: <b>${gb} ${network} — GH₵${price}</b>`;showPage('order')}
+
+function selectBundle(gb,price,pado_code,network){
+selected={gb,price,pado_code,network};
+recipientName="";
+document.getElementById('recipientInfo').innerText="";
+document.getElementById('selected').innerHTML=`Selected: <b>${gb} ${network} — GH₵${price}</b>`;
+showPage('order');
+}
+
 function filterBundles(){
 let q=search.value.toLowerCase();
 let base=currentNetwork==="All"?[...bundles].sort((a,b)=>parseFloat(a.gb)-parseFloat(b.gb)):bundles.filter(b=>b.network===currentNetwork);
 render(base.filter(b=>b.gb.toLowerCase().includes(q)||b.network.toLowerCase().includes(q)));
 }
+
 async function goToPayment(){
 if(!selected)return alert("Please select a bundle first.");
+
 const phoneInput=document.getElementById('phone');
 const nameInput=document.getElementById('name');
 const raw=phoneInput.value.trim();
+
 if(raw.replace(/\D/g,'').length<10)return alert("Enter valid number");
 if(!nameInput.value.trim())return alert("Enter name");
-pendingPhone=raw;pendingName=nameInput.value.trim();
+
+pendingPhone=raw;
+pendingName=nameInput.value.trim();
+
 if(!currentUser){
-sessionStorage.setItem('pendingPayment',JSON.stringify({selected:selected,phone:pendingPhone,name:pendingName}));
-requireSignIn("🔐 Sign In First","Please sign in with your Google account first to buy this bundle and proceed to payment.<br><br>After signing in, we will bring you straight back here to complete your order.",null);
+sessionStorage.setItem('pendingPayment',JSON.stringify({
+selected:selected,
+phone:pendingPhone,
+name:pendingName
+}));
+
+requireSignIn(
+"🔐 Sign In First",
+"Please sign in with your Google account first to buy this bundle and proceed to payment.<br><br>After signing in, we will bring you straight back here to complete your order.",
+null
+);
 return;
 }
+
 await continueToPayment();
 }
+
 async function continueToPayment(){
 recipientInfo.innerText="Checking recipient...";
+
 try{
-let d=await(await fetch("/api/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:pendingPhone,network:selected.network})})).json();
+let d=await(await fetch("/api/lookup",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({phone:pendingPhone,network:selected.network})
+})).json();
+
 /* IMPORTANT: full recipient name, do not cut it */
 recipientName=d.name||d.fullName||d.recipientName||d.accountName||"";
 recipientInfo.innerText=recipientName?("Recipient: "+recipientName):"Recipient name not found. Check number well.";
-if(d.verified===false && !confirm("This number may not be eligible for this bundle. Continue anyway?"))return;
-}catch(e){recipientInfo.innerText="Could not check recipient. Check number well."}
+
+if(d.verified===false&&!confirm("This number may not be eligible for this bundle. Continue anyway?"))return;
+
+}catch(e){
+recipientInfo.innerText="Could not check recipient. Check number well.";
+}
+
 payDetails.innerHTML=`${pendingName}<br>${pendingPhone}${recipientName?("<br>Recipient: <b>"+recipientName+"</b>"):""}<br><b>${selected.gb} ${selected.network} GH₵${selected.price}</b>`;
 showPage('payment');
 }
+
 function payWithPaystack(){
 if(!selected)return alert("Please select a bundle first.");
 if(typeof PaystackPop==="undefined")return alert("Paystack no load. Check internet, refresh page.");
+
 try{
 let handler=PaystackPop.setup({
 key:PAYSTACK_KEY,
@@ -445,84 +773,194 @@ email:currentUser&&currentUser.email?currentUser.email:"customer@gmail.com",
 amount:selected.price*100,
 currency:"GHS",
 ref:'ADB-'+Date.now(),
-metadata:{phone:pendingPhone,bundle:selected.pado_code,bundle_name:selected.gb,network:selected.network},
+metadata:{
+phone:pendingPhone,
+bundle:selected.pado_code,
+bundle_name:selected.gb,
+network:selected.network
+},
 callback:function(r){handlePayment(r)},
 onClose:function(){alert("Payment window closed")}
 });
+
 handler.openIframe();
-}catch(e){alert("Paystack error: "+e.message)}
+
+}catch(e){
+alert("Paystack error: "+e.message);
 }
+}
+
 async function handlePayment(r){
-showPage('home');orderBox.style.display='block';orderStatus.innerText="⏳ PAID, PROCESSING...";
+showPage('home');
+orderBox.style.display='block';
+orderStatus.innerText="⏳ PAID, PROCESSING...";
+
 let status="PROCESSING",pado_order_id=null;
+
 try{
-let d=await(await fetch("/api/deliver",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:pendingName,phone:pendingPhone,bundle:selected.pado_code,bundle_name:selected.gb,network:selected.network,amount:selected.price,reference:r.reference})})).json();
+let d=await(await fetch("/api/deliver",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name:pendingName,
+phone:pendingPhone,
+bundle:selected.pado_code,
+bundle_name:selected.gb,
+network:selected.network,
+amount:selected.price,
+reference:r.reference
+})
+})).json();
+
 status=d.status||(d.success?"PROCESSING":"REJECTED");
 pado_order_id=d.pado_order_id||null;
+
 orderStatus.innerText=status==="DELIVERED"?"✅ DELIVERED":status==="REJECTED"?"❌ REJECTED - Contact support on WhatsApp":"⏳ PAID, PROCESSING";
-}catch(e){orderStatus.innerText="⏳ PAID, PROCESSING"}
-let o={date:new Date().toISOString(),name:pendingName,phone:pendingPhone,gb:selected.gb+" "+selected.network,price:selected.price,status:status,reference:r.reference,pado_order_id:pado_order_id};
-orders.unshift({id:Date.now(),...o});localStorage.setItem('aikin_orders',JSON.stringify(orders));
+
+}catch(e){
+orderStatus.innerText="⏳ PAID, PROCESSING";
+}
+
+let o={
+date:new Date().toISOString(),
+name:pendingName,
+phone:pendingPhone,
+gb:selected.gb+" "+selected.network,
+price:selected.price,
+status:status,
+reference:r.reference,
+pado_order_id:pado_order_id
+};
+
+orders.unshift({id:Date.now(),...o});
+localStorage.setItem('aikin_orders',JSON.stringify(orders));
+
 await saveCloudOrder(o);
-fetch(SHEET_URL2,{method:'POST',mode:'no-cors',body:JSON.stringify({phone:pendingPhone,network:selected.network,bundle:selected.gb,amount:selected.price,ref:r.reference})}).catch(()=>{});
+
+fetch(SHEET_URL2,{
+method:'POST',
+mode:'no-cors',
+body:JSON.stringify({
+phone:pendingPhone,
+network:selected.network,
+bundle:selected.gb,
+amount:selected.price,
+ref:r.reference
+})
+}).catch(()=>{});
+
 if(status==="DELIVERED"){
-successIcon.innerText="✅";successTitle.innerText="Data delivered!";
+successIcon.innerText="✅";
+successTitle.innerText="Data delivered!";
 successText.innerHTML=`Your <b>${selected.gb} ${selected.network}</b> has been delivered to <b>${pendingPhone}</b>. Enjoy! 🎉`;
+
 }else if(status==="REJECTED"||status==="FAILED"){
-successIcon.innerText="⚠️";successTitle.innerText="Order needs attention";
+successIcon.innerText="⚠️";
+successTitle.innerText="Order needs attention";
 successText.innerHTML=`Payment received, but delivery could not go through yet. Please contact us on WhatsApp with your number <b>${pendingPhone}</b> and we will sort it out.`;
+
 }else{
-successIcon.innerText="🚀";successTitle.innerText="Your data is on the way!";
+successIcon.innerText="🚀";
+successTitle.innerText="Your data is on the way!";
 successText.innerHTML=`Payment successful ✅<br>Your <b>${selected.gb} ${selected.network}</b> is being delivered to <b>${pendingPhone}</b>.<br><br>Please wait a few minutes. You can follow the delivery in <b>My Orders</b>.`;
 }
+
 openModal('successModal');
 }
+
 async function refreshStatus(i){
 let o=orders[i];
 if(!o||!o.pado_order_id)return alert("No order ID for this old order");
+
 try{
 let d=await(await fetch("/api/status?id="+encodeURIComponent(o.pado_order_id))).json();
-if(d.success){orders[i].status=d.status;localStorage.setItem('aikin_orders',JSON.stringify(orders));renderOrders();openDetail(i)}
-else alert(d.message||"Status check failed");
-}catch(e){alert("Status check failed")}
+
+if(d.success){
+orders[i].status=d.status;
+localStorage.setItem('aikin_orders',JSON.stringify(orders));
+renderOrders();
+openDetail(i);
+}else{
+alert(d.message||"Status check failed");
 }
-addEventListener('online',()=>{if(!document.getElementById('adminPage').classList.contains('hidden'))renderOrders()});
-addEventListener('offline',()=>{if(!document.getElementById('adminPage').classList.contains('hidden'))renderOrders()});
-function netOf(o){let s=String(o.gb||'');return s.includes('Telecel')?'Telecel':s.includes('AT')?'AT':'MTN'}
-function iconCls(n){return n==='MTN'?'miniMTN':n==='Telecel'?'miniTele':'miniAT'}
-function stInfo(o){let s=String(o.status||'PROCESSING').toUpperCase();
+
+}catch(e){
+alert("Status check failed");
+}
+}
+
+addEventListener('online',()=>{
+if(!document.getElementById('adminPage').classList.contains('hidden'))renderOrders();
+});
+
+addEventListener('offline',()=>{
+if(!document.getElementById('adminPage').classList.contains('hidden'))renderOrders();
+});
+
+function netOf(o){
+let s=String(o.gb||'');
+return s.includes('Telecel')?'Telecel':s.includes('AT')?'AT':'MTN';
+}
+
+function iconCls(n){
+return n==='MTN'?'miniMTN':n==='Telecel'?'miniTele':'miniAT';
+}
+
+function stInfo(o){
+let s=String(o.status||'PROCESSING').toUpperCase();
+
 if(s.includes('DELIVER'))return{label:'DELIVERED',cls:'stDel',icon:'✅',title:'Order Delivered'};
 if(s.includes('REJECT')||s.includes('FAIL'))return{label:s,cls:'stBad',icon:'⚠️',title:'Order '+s.charAt(0)+s.slice(1).toLowerCase()};
-return{label:'PROCESSING',cls:'stProc',icon:'⏳',title:'Order Processing'}}
+
+return{label:'PROCESSING',cls:'stProc',icon:'⏳',title:'Order Processing'};
+}
+
 async function renderOrders(){
 if(!currentUser){
 orderSource.innerText="";
 orderStats.style.display='none';
+
 ordersList.innerHTML=`<div class="orderCard" style="text-align:center;padding:28px 20px"><div style="font-size:44px">🔐</div><h3 style="margin:10px 0">Sign in to see your order history</h3><p style="color:#e0bdc8;line-height:1.7">Your orders are saved to your Google account. Sign in with the same account you used to buy, and all your orders will show here.</p><button class="googleBtn" onclick="requireSignIn('🔐 Sign In First','Please sign in with your Google account to see your order history.',function(){showPage('admin')})">G &nbsp; Sign in with Google</button></div>`;
+
 return;
 }
+
 orderStats.style.display='grid';
 orderSource.innerText="☁️ Synced to "+currentUser.email;
+
 totalOrders.innerText=orders.length;
 totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);
 pendingOrders.innerText=orders.filter(o=>String(o.status).toUpperCase().includes("PROCESSING")).length;
+
 if(!navigator.onLine){
 ordersList.innerHTML=`<div class="orderCard" style="text-align:center"><div style="font-size:40px">📡</div><b>No internet connection</b><p style="color:#e0bdc8;line-height:1.6;margin:8px 0">Please turn on your data or connect to Wi-Fi to see your orders.</p><button class="payRed" onclick="renderOrders()">↻ Tap to Refresh</button></div>`;
 return;
 }
+
 await loadCloudOrders();
+
 totalOrders.innerText=orders.length;
 totalSales.innerText="GH₵"+orders.reduce((s,o)=>s+Number(o.price||0),0);
 pendingOrders.innerText=orders.filter(o=>String(o.status).toUpperCase().includes("PROCESSING")).length;
-ordersList.innerHTML=orders.length?orders.map((o,i)=>{let n=netOf(o),st=stInfo(o);return `<div class="orderCard"><div class="orderTop"><div class="orderIcon ${iconCls(n)}">${n}</div><div><b>${o.gb||''} Data</b><div class="orderMeta">${o.phone||''}<br>Ordered ${fmtDate(o)}</div></div><span class="stPill ${st.cls}">${st.label}</span></div><div class="divider"></div><div class="bottomRow"><b>GH₵${Number(o.price||0).toFixed(2)}</b><button class="detailsBtn" onclick="openDetail(${i})">Details ›</button></div></div>`}).join(''):'<div class="orderCard" style="text-align:center;color:#e0bdc8">No orders yet.<br>Buy a bundle and it will show here.</div>';
-}
-function openDetail(i){
-let o=orders[i];if(!o)return;
+
+ordersList.innerHTML=orders.length?orders.map((o,i)=>{
 let n=netOf(o),st=stInfo(o);
+return `<div class="orderCard"><div class="orderTop"><div class="orderIcon ${iconCls(n)}">${n}</div><div><b>${o.gb||''} Data</b><div class="orderMeta">${o.phone||''}<br>Ordered ${fmtDate(o)}</div></div><span class="stPill ${st.cls}">${st.label}</span></div><div class="divider"></div><div class="bottomRow"><b>GH₵${Number(o.price||0).toFixed(2)}</b><button class="detailsBtn" onclick="openDetail(${i})">Details ›</button></div></div>`;
+}).join(''):'<div class="orderCard" style="text-align:center;color:#e0bdc8">No orders yet.<br>Buy a bundle and it will show here.</div>';
+}
+
+function openDetail(i){
+let o=orders[i];
+if(!o)return;
+
+let n=netOf(o),st=stInfo(o);
+
 let meaning=st.label==='DELIVERED'?'Your data has been delivered successfully. Check your balance to confirm.'
 :st.cls==='stBad'?'This order could not be delivered. Please contact support on WhatsApp and we will help you.'
 :'Your payment is confirmed and your data is being delivered. This usually takes a few minutes. Please wait, no need to buy again.';
+
 let waMsg=encodeURIComponent(`Hello Aikins Data Bundle, my order is delayed. Bundle: ${o.gb}, Number: ${o.phone}, Reference: ${o.reference||''}`);
+
 detailContent.innerHTML=`
 <div class="bigIcon">${st.icon}</div>
 <h2 style="text-align:center">${st.title}</h2>
@@ -544,36 +982,122 @@ ${st.label==='PROCESSING'?`<div class="meanBox" style="text-align:center"><b>Del
 ${o.pado_order_id?`<button class="copyBtn" onclick="refreshStatus(${i})">↻ Refresh Status</button>`:''}
 </div>
 <button class="closeBtn" onclick="closeSheet()">Close ✕</button>`;
+
 document.getElementById('detailSheet').style.display='flex';
 pushNav({page:currentPageName,sheet:true});
 }
-function toggleAI(){const c=document.getElementById('ai-chat');let opening=getComputedStyle(c).display==='none';c.style.display=opening?'block':'none';if(opening){pushNav({page:currentPageName,ai:true});setTimeout(()=>document.getElementById('ai-input').focus(),100)}else if(!fromPop&&history.state&&history.state.ai){suppressPop=true;history.back()}}
-function addAIMessage(text,who='bot'){const box=document.getElementById('ai-messages');const item=document.createElement('div');item.className='ai-msg '+who;item.textContent=text;box.appendChild(item);box.scrollTop=box.scrollHeight}
+
+function toggleAI(){
+const c=document.getElementById('ai-chat');
+let opening=getComputedStyle(c).display==='none';
+c.style.display=opening?'block':'none';
+
+if(opening){
+pushNav({page:currentPageName,ai:true});
+setTimeout(()=>document.getElementById('ai-input').focus(),100);
+}else if(!fromPop&&history.state&&history.state.ai){
+suppressPop=true;
+history.back();
+}
+}
+
+function addAIMessage(text,who='bot'){
+const box=document.getElementById('ai-messages');
+const item=document.createElement('div');
+item.className='ai-msg '+who;
+item.textContent=text;
+box.appendChild(item);
+box.scrollTop=box.scrollHeight;
+}
+
 function aiReply(){
-const input=document.getElementById('ai-input'),question=input.value.trim();if(!question)return;
-addAIMessage(question,'user');input.value='';
+const input=document.getElementById('ai-input'),question=input.value.trim();
+if(!question)return;
+
+addAIMessage(question,'user');
+input.value='';
+
 const q=question.toLowerCase();
 const networkMatch=q.includes('telecel')?'Telecel':(q.includes('airtel')||q.includes('airteltigo'))?'AT':q.includes('mtn')?'MTN':(currentNetwork==="All"?'MTN':currentNetwork);
-const sizeMatch=q.match(/(\d+(?:\.\d+)?)\s*gb/i);let reply='';
-if(/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q))reply="Hello! 👋 Welcome to Aikins Data Bundle. Which network and data size do you need?";
-else if(sizeMatch){
+const sizeMatch=q.match(/(\d+(?:\.\d+)?)\s*gb/i);
+let reply='';
+
+if(/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q)){
+reply="Hello! 👋 Welcome to Aikins Data Bundle. Which network and data size do you need?";
+}else if(sizeMatch){
 const wanted=sizeMatch[1].replace(/\.0$/,'')+'GB';
 const b=bundles.find(x=>x.gb===wanted&&x.network===networkMatch);
-if(b){addAIMessage(`${b.network} ${b.gb} costs GH₵${Number(b.price).toFixed(2)}. Tap below to select it.`,'bot');const btn=document.createElement('button');btn.className='ai-select';btn.textContent='Select '+b.network+' '+b.gb;btn.onclick=()=>{selectBundle(b.gb,b.price,b.pado_code,b.network);toggleAI()};document.getElementById('ai-messages').appendChild(btn);return}
-reply=`I couldn't find ${wanted} for ${networkMatch}. Available: ${bundles.filter(b=>b.network===networkMatch).map(b=>b.gb).join(', ')}.`;
+
+if(b){
+addAIMessage(`${b.network} ${b.gb} costs GH₵${Number(b.price).toFixed(2)}. Tap below to select it.`,'bot');
+const btn=document.createElement('button');
+btn.className='ai-select';
+btn.textContent='Select '+b.network+' '+b.gb;
+btn.onclick=()=>{
+selectBundle(b.gb,b.price,b.pado_code,b.network);
+toggleAI();
+};
+document.getElementById('ai-messages').appendChild(btn);
+return;
 }
-else if(q.includes('price')||q.includes('cost'))reply=`${networkMatch} prices: `+bundles.filter(b=>b.network===networkMatch).map(b=>`${b.gb} GH₵${b.price}`).join(' • ');
-else if(q.includes('pay')||q.includes('momo'))reply="Select a bundle, enter recipient number and your name, then tap Proceed to Payment.";
-else if(q.includes('deliver'))reply="Delivery processing starts after successful payment.";
-else if(q.includes('whatsapp')||q.includes('support'))reply="WhatsApp support: https://wa.me/233530806153";
-else reply="Ask me like: How much is 5GB on MTN?";
+
+reply=`I couldn't find ${wanted} for ${networkMatch}. Available: ${bundles.filter(b=>b.network===networkMatch).map(b=>b.gb).join(', ')}.`;
+
+}else if(q.includes('price')||q.includes('cost')){
+reply=`${networkMatch} prices: `+bundles.filter(b=>b.network===networkMatch).map(b=>`${b.gb} GH₵${b.price}`).join(' • ');
+}else if(q.includes('pay')||q.includes('momo')){
+reply="Select a bundle, enter recipient number and your name, then tap Proceed to Payment.";
+}else if(q.includes('deliver')){
+reply="Delivery processing starts after successful payment.";
+}else if(q.includes('whatsapp')||q.includes('support')){
+reply="WhatsApp support: https://wa.me/233530806153";
+}else{
+reply="Ask me like: How much is 5GB on MTN?";
+}
+
 addAIMessage(reply,'bot');
 }
-document.getElementById('ai-input').addEventListener('keydown',e=>{if(e.key==='Enter')aiReply()});
-const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
-function resizeStars(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:160},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.8+.3,o:Math.random()*6,s:Math.random()*.3+.05,c:['#ff174f','#ff6b81','#fff'][Math.floor(Math.random()*3)]}))}
-function drawStars(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(p=>{p.o+=.035;p.y+=p.s;if(p.y>canvas.height)p.y=0;ctx.globalAlpha=.3+Math.abs(Math.sin(p.o))*.7;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});requestAnimationFrame(drawStars)}
-resizeStars();drawStars();addEventListener('resize',resizeStars);
+
+document.getElementById('ai-input').addEventListener('keydown',e=>{
+if(e.key==='Enter')aiReply();
+});
+
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+let stars=[];
+
+function resizeStars(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+stars=Array.from({length:160},()=>({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*1.8+.3,
+o:Math.random()*6,
+s:Math.random()*.3+.05,
+c:['#ff174f','#ff6b81','#fff'][Math.floor(Math.random()*3)]
+}));
+}
+
+function drawStars(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+stars.forEach(p=>{
+p.o+=.035;
+p.y+=p.s;
+if(p.y>canvas.height)p.y=0;
+ctx.globalAlpha=.3+Math.abs(Math.sin(p.o))*.7;
+ctx.fillStyle=p.c;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,7);
+ctx.fill();
+});
+
+requestAnimationFrame(drawStars);
+}
+
+resizeStars();
+drawStars();
+addEventListener('resize',resizeStars);
 </script>
 </body>
 </html>
