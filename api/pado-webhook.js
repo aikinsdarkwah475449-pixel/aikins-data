@@ -31,15 +31,21 @@ async function readRaw(req){
 }
 
 export default async function handler(req,res){
-  if(req.method!=='POST')return res.status(405).json({success:false});
+  if(req.method!=='POST')return res.json({success:true,message:'webhook alive'});
   try{
     const rawBody=await readRaw(req);
     const secret=process.env.PADO_WEBHOOK_SECRET;
-    const signature=req.headers['x-pado-signature']||req.headers['x-signature']||req.headers['x-webhook-signature'];
+    const signature=req.headers['x-pado-signature']||req.headers['x-signature']||'';
     if(secret&&signature){
-      const expected=crypto.createHmac('sha256',secret).update(rawBody).digest('hex');
-      const clean=String(signature).replace(/^sha256=/,'');
-      if(clean!==expected)console.log('PADO webhook signature mismatch');
+      const parts={};
+      String(signature).split(',').forEach(p=>{
+        const i=p.indexOf('=');
+        if(i>0)parts[p.slice(0,i).trim()]=p.slice(i+1).trim();
+      });
+      if(parts.t&&parts.v1){
+        const expected=crypto.createHmac('sha256',secret).update(parts.t+'.'+rawBody).digest('hex');
+        if(expected!==parts.v1)console.log('PADO webhook signature mismatch');
+      }
     }
     const body=JSON.parse(rawBody||'{}');
     console.log('PADO webhook:',JSON.stringify(body));
@@ -54,7 +60,7 @@ export default async function handler(req,res){
     else if(rawStatus.includes('reject'))status='REJECTED';
     else if(rawStatus.includes('fail'))status='FAILED';
     else if(rawStatus.includes('process')||rawStatus.includes('pending'))status='PROCESSING';
-    if(!status)return res.json({success:true,skipped:true});
+    if(!status)return res.json({success:true,message:'webhook alive',skipped:true});
 
     const db=getDb();
     const found=new Map();
