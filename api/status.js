@@ -18,6 +18,17 @@ export default async function handler(req, res) {
     const raw = found.toLowerCase();
     const status = /deliver|success|complete/.test(raw) ? 'DELIVERED'
       : /reject|fail|cancel/.test(raw) ? 'REJECTED' : 'PROCESSING';
+
+    if (status !== 'PROCESSING') {
+      const d = j.data || j.order || j;
+      const phone = d.phone || d.recipient || '';
+      const time = new Date().toLocaleString('en-GB',{timeZone:'Africa/Accra',day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+      await fetch('https://ntfy.sh/aikins-walet-7392', {
+        method:'POST',
+        headers:{'Title':'Status Changed','Priority':'high','Tags':'bell'},
+        body:`📦 Status changed from PROCESSING to ${status}\n📱 ${phone}\n🆔 ${id}\n🕐 ${time}`
+      }).catch(()=>{});
+    }
     return res.json({success:true, status, raw:found, pado:j});
   } catch(e) {
     return res.json({success:false, message:e.message});
